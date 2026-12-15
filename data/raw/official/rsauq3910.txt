@@ -1,0 +1,150 @@
+                        GOVERNMENT OF INDIA
+                  MINISTRY OF HEAVY INDUSTRIES
+
+                               RAJYA SABHA
+                  UNSTARRED QUESTION NO. 3910
+
+                        ANSWERED ON 27.03.2026
+
+      STATUS AND EXPANSION OF EV CHARGING INFRASTRUCTURE
+
+3910. MS. SWATI MALIWAL:
+
+Will the Minister of Heavy Industries be pleased to state:
+
+(a) the total number of public Electric Vehicle (EV) charging stations sanctioned, installed
+and operational during the last five years, State-wise and year-wise;
+
+(b) the funds allocated, released and utilised for EV charging infrastructure under various
+scheme, State-wise;
+
+(c) whether Government has assessed the adequacy of charging infrastructure vis-à-vis
+registered electric vehicles, if so, the EV-to-charger ratio, State-wise;
+
+(d) the number of charging stations installed in Tier-2 and Tier-3 cities and along national
+highways, along with the criteria for site selection; and
+
+(e) the roadmap and targets for expansion of EV charging infrastructure over the next three
+years, including private sector participation?
+
+                                     ANSWER
+      THE MINISTER OF STATE FOR HEAVY INDUSTRIES
+
+            (SHRI BHUPATHIRAJU SRINIVASA VARMA)
+
+(a): Setting up of electric vehicle charging stations is an unlicensed activity and private
+entrepreneurs can also participate in the activity. Further, as per information provided by Oil
+Marketing Companies (OMCs), the state-wise and year-wise details of Electric Vehicle public
+charging stations (EV PCS) till 01.03.2026 are provided at Annexure.
+
+(b): The details of amount sanctioned, released and utilised under the FAME-II Scheme, as on
+18th March, 2026 are as under:
+
+          Scheme  Amount Sanctioned  Amount Released              (Rs. in crore)
+      FAME-II            912.50            895.48
+                                                            Amount Utilised
+                                                                 655.43
+
+      There is no state-wise allocation of grant for EV PCS under FAME-II scheme.
+
+         Further, an allocation of Rs.2,000 crore has been made under the PM E-DRIVE Scheme,
+for deployment of EV PCS on pan India basis. As on 24/03/2026, no fund has been released for
+EV PCS under the PM E-DRIVE scheme.
+
+(c):  No such assessment has been carried out by MHI.
+                                                        -2-
+
+(d) & (e): Setting up of electric vehicle charging stations is an unlicensed activity and private
+entrepreneurs can also participate in the activity. Data regarding EV Public Charging Stations
+(EVPCS) in Tier-2 and Tier-3 cities, as well as along national highways, is not centrally
+maintained by MHI.
+
+         At present, no specific roadmap or targets have been set for the expansion of EV charging
+infrastructure over the next three years, including private sector participation. However, an
+allocation of Rs.2,000 crore has been done under the PM E-DRIVE scheme for deployment of
+EVPCS on pan India basis.
+
+                                                     *******
+                                                                                                                             ANNEXURE
+
+State-wise details of EV PCS installed and operationalised (in numbers) by Oil Marketing Companies (OMCs) as on 01.03.2026.
+
+           State   FY20-21  FY21-22 FY22-23 FY23-24 FY24-25  FY25-26 (upto 01.03.26)    Total EVPCS                          Total EVPCS
+                                                                                        installed in last                     operational
+Andaman & Nicobar      0    2    0    1    2                 Installed  Decommissioned
+Andhra Pradesh         1                                                          1        five years                                3
+Arunachal Pradesh      2    133  143  360  624                   3                                                                1082
+Assam                  7                                        123              15             8                                   46
+Bihar                  4    6    23   19   6                     0                5           1384                                 461
+Chandigarh             6                                         2                              55                                 676
+Chhattisgarh           0    39   119  186  173                   16                            526                                  23
+Delhi                  35                                        5                             762                                 524
+Goa                    8    66   139  179  358                   46                             24                                 542
+Gujarat                11                                        79                            607                                  59
+Haryana                26   4    4    1    4                     18                            653                                1118
+Himachal Pradesh       7                                         80                             87                                1167
+Jammu & Kashmir        0    68   82   187  224                   23                           1488                                 147
+Jharkand               4                                         2                            1387                                 140
+Karnataka              36   37   58   100  344                   0                             190                                 324
+Kerala                 19                                        19                            220                                2039
+Ladakh                 0    19   6    22   14                   157                            427                                 776
+Leh                    0                                         56                           2400                                  23
+Lakshwadeep            0    146  334  343  574                   8                             976
+Madhya Pradesh         10                                        0                              24                                   0
+Maharashtra            9    115  205  344  674                   0                                                                   1
+Manipur                1                                        144                             0                                 1291
+Meghalaya              1    10   37   54   80                   166                             1                                 1786
+Mizoram                0                                         0                            1417                                  64
+Nagaland               2    22   65   53   95                    1                            2243                                  44
+Odisha                 0                                         1                              71                                  15
+Pondicherry            0    44   73   91   196                   0                              80                                  44
+                                                                 30                             30                                 618
+                            153  542  478  1034                  4                              53                                  24
+                                                                                               766
+                            67   154  265  415                                                  58
+
+                            2    0    0    14
+
+                            0    0    0    5
+
+                            1    0    0    0
+
+                            149  181  512  421
+
+                            129  465  517  957
+
+                            15   17   19   19
+
+                            7    19   14   38
+
+                            0    2    11   16
+
+                            4    8    22   17
+
+                            90   121  268  257
+
+                            4    7    16   27
+           State    FY20-21  FY21-22 FY22-23 FY23-24 FY24-25  FY25-26 (upto 01.03.26)    Total EVPCS        Total EVPCS
+                                                                                         installed in last   operational
+Punjab                  7    95    197   267   558            Installed  Decommissioned
+Rajasthan               47                                                        21        five years            908
+Sikkim                  0    201   314   622   681                41                                             1740
+Tamil Nadu              21                                       120                           1165                12
+Telangana               24   0     2     10    1                  0                            1985              1677
+Tripura                 2                                         55                             13              1173
+UT of D&NH and D&D      0    187   257   702   1064              137                           2286                55
+Uttar Pradesh           19                                        0                            1524
+Uttarakhand             5    98    155   380   730                3                              63                 8
+West Bengal             0                                        171                             18              2893
+Total                  314   13    16    24    8                  8                            3284               211
+                                                                  29                            254              1039
+                             1     5     4     5                1547                           1208             22,753
+                                                                                              27,737
+                             252   649   1159  1034
+
+                             24    43    93    81
+
+                             141   216   326   496
+
+                             2344  4658  7649  11246
+

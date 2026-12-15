@@ -1,0 +1,51 @@
+key,low,base,high,unit,type,source,note
+stock_2w_2025,310000.0,385000.0,460000.0,vehicles,derived (state total),"Down To Earth 'India on e-wheels' (Aug 2026) citing VAHAN: UP ~17.7 lakh EVs incl. ~11.5 lakh e-rickshaws, ~1.06 lakh cars/cabs; 2W = total minus 3W, cars, buses, goods",~5.0 lakh in Aug 2026 back-cast one year; +-20%
+stock_3w_2025,820000.0,1030000.0,1240000.0,vehicles,measured (state total),"Down To Earth 'India on e-wheels' (Aug 2026) citing VAHAN: UP ~17.7 lakh EVs incl. ~11.5 lakh e-rickshaws, ~1.06 lakh cars/cabs",Aug-2026 stock 11.5 lakh back-cast one year at base growth; low/high +-20%
+stock_4w_2025,70000.0,82000.0,100000.0,vehicles,measured (state total),"Down To Earth 'India on e-wheels' (Aug 2026) citing VAHAN: UP ~17.7 lakh EVs incl. ~11.5 lakh e-rickshaws, ~1.06 lakh cars/cabs",1.06 lakh cars/cabs Aug 2026 back-cast one year
+growth_2w,0.15,0.22,0.3,per year,derived,"AutocarPro (VAHAN-based) CY2024 UP: 2.66 lakh e3W, 0.96 lakh e2W sold: ~0.96 lakh/yr sales on ~4-5 lakh stock",Stock growth rate
+growth_3w,0.08,0.12,0.16,per year,derived,"AutocarPro (VAHAN-based) CY2024 UP: 2.66 lakh e3W, 0.96 lakh e2W sold; net of e-rickshaw retirement (~5-yr life)",Stock growth rate
+growth_4w,0.15,0.22,0.3,per year,derived,"VAHAN-based Q1 FY26: 5,658 e-cars in a quarter (~23k/yr) on ~1 lakh stock",Stock growth rate
+km_day_2w,25.0,30.0,35.0,km/day,assumed,TEAM TO VERIFY: travel surveys,
+km_day_3w,70.0,90.0,110.0,km/day,assumed,TEAM TO VERIFY: e-rickshaw studies,
+km_day_4w,30.0,40.0,50.0,km/day,assumed,TEAM TO VERIFY: travel surveys,
+kwh_km_2w,0.025,0.03,0.035,kWh/km,assumed,TEAM TO VERIFY: manufacturer specs,
+kwh_km_3w,0.06,0.07,0.08,kWh/km,assumed,TEAM TO VERIFY: e-rickshaw specs,
+kwh_km_4w,0.13,0.15,0.17,kWh/km,assumed,TEAM TO VERIFY: manufacturer specs,
+public_share_2w_metro,0.2,0.25,0.3,share,assumed,TEAM TO VERIFY: home-charging studies / NFHS-5 housing,Share of charging done in public (1 - home share)
+public_share_2w_city,0.15,0.2,0.25,share,assumed,TEAM TO VERIFY,
+public_share_2w_town,0.1,0.15,0.2,share,assumed,TEAM TO VERIFY,
+public_share_3w_metro,0.15,0.2,0.25,share,assumed,TEAM TO VERIFY: e-rickshaw charging studies,Formal public chargers only - most e-rickshaws charge at informal points or depots
+public_share_3w_city,0.1,0.15,0.2,share,assumed,TEAM TO VERIFY,
+public_share_3w_town,0.05,0.1,0.15,share,assumed,TEAM TO VERIFY,
+public_share_4w_metro,0.3,0.35,0.4,share,assumed,TEAM TO VERIFY,
+public_share_4w_city,0.25,0.3,0.35,share,assumed,TEAM TO VERIFY,
+public_share_4w_town,0.2,0.25,0.3,share,assumed,TEAM TO VERIFY,
+corridor_kwh_day_2025,30.0,60.0,120.0,kWh/day per corridor point,assumed,TEAM TO VERIFY: expressway traffic counts x EV share,Through-traffic demand at each expressway point
+corridor_spacing_km,25.0,25.0,25.0,km,assumed,MoP charging guidelines suggest highway chargers at regular spacing - TEAM TO VERIFY,Distance between candidate points on expressways
+station_capex,3500000.0,4500000.0,6000000.0,INR,assumed,TEAM TO VERIFY: operator / tender cost data,"Standard hub: 2 x 60 kW DC + 6 x 3.3 kW AC, incl. civil works and grid connection"
+station_capacity_kwh_day,900.0,900.0,900.0,kWh/day,assumed,Derived: 2x60kWx6h + 6x3.3kWx10h,Practical daily energy the hub can deliver
+tariff,16.0,18.0,22.0,INR/kWh,assumed,TEAM TO VERIFY: operator public tariffs,Price paid by EV users
+energy_cost,7.0,8.0,9.0,INR/kWh,assumed,TEAM TO VERIFY: UPPCL EV charging tariff incl. demand charges,
+opex_per_year,300000.0,400000.0,500000.0,INR/year,assumed,TEAM TO VERIFY,"Land lease, staff, maintenance"
+discount_rate,0.1,0.1,0.1,per year,assumed,TEAM TO VERIFY,
+station_life,10.0,10.0,10.0,years,assumed,TEAM TO VERIFY,
+existing_kw_default,15.0,15.0,15.0,kW,assumed,Our assumption,Power of a listed charger when the source gives none
+existing_hours,8.0,8.0,8.0,hours/day,assumed,Our assumption,Effective full-power hours per day for existing chargers
+radius_metro_km,10.0,10.0,10.0,km,assumed,Our assumption,Catchment radius around a site
+radius_city_km,6.0,6.0,6.0,km,assumed,Our assumption,
+radius_town_km,4.0,4.0,4.0,km,assumed,Our assumption,
+corridor_radius_km,12.0,12.0,12.0,km,assumed,Our assumption,Existing chargers counted for an expressway point
+need_gap_share,0.25,0.25,0.25,share of hub capacity,assumed,Our assumption,A site is 'needed' if unmet demand exceeds this share of one hub
+default_pop_city,150000.0,150000.0,150000.0,people,assumed,Our assumption,When OSM has no population tag
+default_pop_town,25000.0,25000.0,25000.0,people,assumed,Our assumption,When OSM has no population tag
+baseline_subsidy_share,1.0,1.0,1.0,share of capex,assumed,Capital subsidy model (FAME-II style) - TEAM TO VERIFY,Ratio-based plan pays this share of capex per site
+grid_ef,0.71,0.71,0.71,kgCO2/kWh,assumed,TEAM TO VERIFY: CEA CO2 Baseline Database (cite version),
+ice_co2_km_2w,0.046,0.046,0.046,kgCO2/km,assumed,TEAM TO VERIFY: petrol 2.3 kgCO2/l / 50 km/l,
+ice_co2_km_3w,0.07,0.07,0.07,kgCO2/km,assumed,TEAM TO VERIFY: CNG/diesel auto,
+ice_co2_km_4w,0.15,0.15,0.15,kgCO2/km,assumed,TEAM TO VERIFY: petrol 2.3 kgCO2/l / 15 km/l,
+hub_capture_share,0.15,0.25,0.35,share,assumed,Our assumption (Huff-lite) - TEAM TO VERIFY with operator utilisation data,Share of local public demand one new hub attracts (rest goes to other / informal options); 1.0 on expressways
+ramp_year1,0.5,0.5,0.5,share,assumed,Our assumption,New station reaches this share of steady usage in year 1
+ramp_year2,0.75,0.75,0.75,share,assumed,Our assumption,... and this share in year 2
+ev_growth_after_2032_factor,0.5,0.5,0.5,share,assumed,Our assumption,Growth rate after 2032 is multiplied by this (adoption slows)
+official_station_kw,14.0,14.0,14.0,kW,derived,"MHI Lok Sabha USQ 2567 (16.12.2025): 8,805 fast / 20,346 slow nationally -> ~30% fast; 30% x 30 kW + 70% x 7.4 kW",Average power of an official charger whose location is not mapped
+official_station_trust,0.49,0.49,0.49,share,measured,MHI Rajya Sabha USQ 3911 (27.03.2026): UP FAME-II 456 operational of 937 approved,Probability an official (unmapped) charger is working
