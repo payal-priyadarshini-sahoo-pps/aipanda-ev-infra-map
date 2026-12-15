@@ -1,0 +1,12 @@
+{
+ "mapped_public_stations": 47,
+ "mapped_outside_all_catchments": 7,
+ "official_total": 2326.0,
+ "official_residual": 2276.0,
+ "official_residual_outside_all_catchments": 960.3067530275306,
+ "official_residual_in_districts_without_fuel_data": 56.0,
+ "official_residual_no_fuel_placed_in_towns": 7.402715601244916,
+ "fuel_stations": 968,
+ "availability_weight_official": 0.49,
+ "kw_official": 14.0
+}

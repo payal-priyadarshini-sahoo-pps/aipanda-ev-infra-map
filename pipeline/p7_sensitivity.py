@@ -1,69 +1,81 @@
-"""Step 7: one-at-a-time sensitivity analysis (validation test V4).
+"""Step 7: one-at-a-time sensitivity (tornado).
 
-Each key assumption is set to its low and its high value (all else at base). For each run we
-record the headline X (ratio-plan money going where the market builds anyway, per Rs 100), the
-number of Mandate sites and the total subsidy needed. Output: processed/sensitivity.json
+Each assumption is moved to its low and its high value (everything else at base); the whole chain is recomputed
+(sites -> economics -> default plan). Recorded for each run: number of Mandate sites, total shortfall (capital-eligible),
+and what the default budget buys (sites, energy, first-time access).
+Output: processed/sensitivity.json
 """
-import numpy as np
 import pandas as pd
 
 import common
-from common import PROC, A, assumptions_table, cfg, write_json
+import p3_sites
 import p4_viability
-import p5_optimise
+import plan as P
+from common import PROC, assumptions_table, cfg, write_json
 
-PARAMS = {
+# parameters used in the economics only (step 4)
+ECON = {
     "hub_capture_share": "Share of local demand a new hub attracts",
     "tariff": "Charging price (Rs/kWh)",
     "energy_cost": "Electricity cost (Rs/kWh)",
-    "station_capex": "Station cost",
-    "opex_per_year": "Running cost per year",
-    "growth_4w": "Car EV growth rate",
-    "growth_2w": "Scooter EV growth rate",
-    "corridor_kwh_day_2025": "Expressway demand",
+    "station_capex": "Standard hub cost",
+    "small_capex": "Neighbourhood point cost",
+    "opex_per_year": "Standard hub running cost",
+    "growth_3w": "E-rickshaw growth rate",
+    "growth_2w": "E-scooter growth rate",
+    "growth_4w": "E-car growth rate",
 }
-DEMAND_SCALE = {"low": 0.6, "high": 1.4}   # EV numbers +-40 % (stand-in for VAHAN uncertainty)
+# parameters that change the site table (step 3) - the table is rebuilt
+SITES = {
+    "official_station_trust": "Working share of unmapped official chargers",
+    "urban_ev_multiplier_3w": "E-rickshaws concentrated in towns",
+    "corridor_kwh_day_2025": "Expressway charging demand",
+}
 
 
 def run(base_sites, budget):
-    s = p4_viability.compute(base_sites)
-    r = p5_optimise.compare(s, budget, "base")
-    return dict(X=r["wasted_per_100"], mandate=int((s.cls_base == "Mandate").sum()),
-                subsidy_cr=float(s.vgf_base.sum() / 1e7), new_towns=r["new_towns"], extra_kwh=r["ours_extra_kwh"])
+    s = p4_viability.compute(base_sites, cases=False)
+    p = P.make_plan(s, budget, "base")
+    m = P.summarise(P.plan_view(s, p), p)
+    elig = s.operating_gap_base <= 0
+    return dict(mandate=int((s.cls_base == "Mandate").sum()), market=int((s.cls_base == "Market").sum()),
+                shortfall_cr=float(s.loc[elig, "shortfall_base"].sum() / 1e7),
+                plan_sites=m["sites"], plan_energy=m["energy"], plan_access=m["access"])
 
 
 def main():
-    base_sites = pd.read_csv(PROC / "sites_base.csv")
     budget = cfg()["default_budget_crore"] * 1e7
+    tab = assumptions_table()
     common.OVERRIDES.clear()
+    base_sites = pd.read_csv(PROC / "sites_base.csv")
     base = run(base_sites, budget)
     rows = []
-    tab = assumptions_table()
-    for key, label in PARAMS.items():
+    for key, label in {**ECON, **SITES}.items():
         for side in ("low", "high"):
             common.OVERRIDES.clear()
-            sites = base_sites
-            if key == "corridor_kwh_day_2025":      # applied in step 3, so change the site table directly
+            if key == "corridor_kwh_day_2025":
                 sites = base_sites.copy()
                 for sc in ("low", "base", "high"):
                     sites.loc[sites.kind == "corridor", f"d_4w_{sc}"] = tab.loc[key, side]
+            elif key in SITES:
+                common.OVERRIDES[key] = tab.loc[key, side]
+                sites, _ = p3_sites.build()
             else:
+                sites = base_sites
                 common.OVERRIDES[key] = tab.loc[key, side]
             rows.append(dict(param=key, label=label, side=side, value=float(tab.loc[key, side]), **run(sites, budget)))
-    for side, f in DEMAND_SCALE.items():
-        common.OVERRIDES.clear()
+            common.OVERRIDES.clear()
+    for side, f in {"low": 0.6, "high": 1.4}.items():   # EV numbers +-40% (stand-in for district VAHAN uncertainty)
         scaled = base_sites.copy()
-        for c in [c for c in scaled.columns if c.startswith("d_")]:
+        for c in [c for c in scaled.columns if c.startswith(("d_", "evs_"))]:
             scaled[c] = scaled[c] * f
-        rows.append(dict(param="ev_numbers", label="Number of EVs (+-40 %)", side=side, value=f, **run(scaled, budget)))
-    common.OVERRIDES.clear()
+        rows.append(dict(param="ev_numbers", label="Number of EVs (+-40%)", side=side, value=f, **run(scaled, budget)))
     df = pd.DataFrame(rows)
-    df["swing_X"] = df.groupby("param").X.transform(lambda x: x.max() - x.min())
-    write_json("sensitivity.json", {"base": base, "runs": df.to_dict(orient="records"),
-                                    "X_min": float(df.X.min()), "X_max": float(df.X.max())})
-    print(f"sensitivity: base X={base['X']:.0f}, X across all runs {df.X.min():.0f}-{df.X.max():.0f}; "
-          f"Mandate sites {df.mandate.min()}-{df.mandate.max()}; biggest driver of subsidy: "
-          f"{df.assign(sw=df.groupby('param').subsidy_cr.transform(lambda x: x.max()-x.min())).sort_values('sw').param.iloc[-1]}")
+    write_json("sensitivity.json", {"base": base, "runs": df.to_dict(orient="records")})
+    sw = df.groupby("label").shortfall_cr.agg(lambda x: x.max() - x.min()).sort_values()
+    print(f"sensitivity: {len(df)} runs; Mandate {df.mandate.min()}-{df.mandate.max()} (base {base['mandate']}); "
+          f"shortfall Rs {df.shortfall_cr.min():.1f}-{df.shortfall_cr.max():.1f} cr (base {base['shortfall_cr']:.1f}); "
+          f"biggest driver: {sw.index[-1]}")
 
 
 if __name__ == "__main__":

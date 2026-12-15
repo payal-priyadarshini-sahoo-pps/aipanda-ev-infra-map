@@ -13,8 +13,28 @@ PROC = ROOT / "data" / "processed"
 CONFIG = ROOT / "config"
 PROC.mkdir(parents=True, exist_ok=True)
 
-SCENARIOS = ["low", "base", "high"]
+SCENARIOS = ["low", "base", "high"]          # DEMAND scenarios (EV numbers, growth, public-charging share, capture)
 SEGMENTS = ["2w", "3w", "4w"]
+
+# One definition of "trusted" used everywhere (pipeline, map colours, tests)
+TRUST_MEDIUM = 0.45
+TRUST_HIGH = 0.65
+
+
+def trust_band(t):
+    """low < 0.45 <= medium < 0.65 <= high  (vectorised for pandas Series)."""
+    t = pd.Series(t)
+    return pd.Series(np.select([t >= TRUST_HIGH, t >= TRUST_MEDIUM], ["high", "medium"], "low"), index=t.index)
+
+
+def is_trusted(t):
+    return np.asarray(t) >= TRUST_MEDIUM
+
+
+# Open Charge Map usage types counted as PUBLIC supply (others are kept on the map but not counted)
+OCM_PUBLIC_USAGE = {0: "unknown", 1: "public", 4: "public - membership", 5: "public - pay at location", 7: "public - notice required"}
+OCM_RESTRICTED_USAGE = {2: "private - restricted", 3: "privately owned - notice required", 6: "private - staff/visitors/customers"}
+MAX_CONNECTOR_KW = 400      # above this a single connector rating is not physically plausible for public charging in India
 
 
 @lru_cache

@@ -1,0 +1,111 @@
+{
+ "runs": [
+  {
+   "w_equity": 0,
+   "capital_only": true,
+   "status": "Optimal",
+   "sites": 108,
+   "energy": 7540.944110881959,
+   "access": 18969.79288348821,
+   "asp_sites": 6,
+   "asp_access_share": 0.11693277396181358
+  },
+  {
+   "w_equity": 0.5,
+   "capital_only": true,
+   "status": "Optimal",
+   "sites": 108,
+   "energy": 7540.944110881959,
+   "access": 18969.79288348821,
+   "asp_sites": 6,
+   "asp_access_share": 0.11693277396181358
+  },
+  {
+   "w_equity": 1,
+   "capital_only": true,
+   "status": "Optimal",
+   "sites": 108,
+   "energy": 7540.944110881959,
+   "access": 18969.79288348821,
+   "asp_sites": 6,
+   "asp_access_share": 0.11693277396181358
+  },
+  {
+   "w_equity": 2,
+   "capital_only": true,
+   "status": "Optimal",
+   "sites": 108,
+   "energy": 7540.944110881959,
+   "access": 18969.79288348821,
+   "asp_sites": 6,
+   "asp_access_share": 0.11693277396181358
+  },
+  {
+   "w_equity": 4,
+   "capital_only": true,
+   "status": "Optimal",
+   "sites": 108,
+   "energy": 7540.944110881959,
+   "access": 18969.79288348821,
+   "asp_sites": 6,
+   "asp_access_share": 0.11693277396181358
+  },
+  {
+   "w_equity": 0,
+   "capital_only": false,
+   "status": "Optimal",
+   "sites": 111,
+   "energy": 7476.274798381894,
+   "access": 19661.216399881487,
+   "asp_sites": 6,
+   "asp_access_share": 0.11282061385381616
+  },
+  {
+   "w_equity": 0.5,
+   "capital_only": false,
+   "status": "Optimal",
+   "sites": 111,
+   "energy": 7476.274798381894,
+   "access": 19661.216399881487,
+   "asp_sites": 6,
+   "asp_access_share": 0.11282061385381616
+  },
+  {
+   "w_equity": 1,
+   "capital_only": false,
+   "status": "Optimal",
+   "sites": 111,
+   "energy": 7476.274798381894,
+   "access": 19661.216399881487,
+   "asp_sites": 6,
+   "asp_access_share": 0.11282061385381616
+  },
+  {
+   "w_equity": 2,
+   "capital_only": false,
+   "status": "Optimal",
+   "sites": 111,
+   "energy": 7476.274798381894,
+   "access": 19661.216399881487,
+   "asp_sites": 6,
+   "asp_access_share": 0.11282061385381616
+  },
+  {
+   "w_equity": 4,
+   "capital_only": false,
+   "status": "Optimal",
+   "sites": 111,
+   "energy": 7476.274798381894,
+   "access": 19661.216399881487,
+   "asp_sites": 6,
+   "asp_access_share": 0.11282061385381616
+  }
+ ],
+ "aspirational_sites": 31,
+ "aspirational_by_class": {
+  "Market": 16,
+  "Covered": 9,
+  "Mandate": 6
+ },
+ "aspirational_redesign": 0
+}

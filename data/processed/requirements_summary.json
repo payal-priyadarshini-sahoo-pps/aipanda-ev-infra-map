@@ -1,0 +1,75 @@
+{
+ "by_scenario_year": {
+  "base": {
+   "2026": {
+    "demand_mwh_day": 495.48100795870494,
+    "gap_mwh_day": 433.50871917550234,
+    "hubs_total": 737,
+    "hubs_private": 583,
+    "hubs_public_support": 147
+   },
+   "2027": {
+    "demand_mwh_day": 566.5752642990658,
+    "gap_mwh_day": 502.789391235407,
+    "hubs_total": 815,
+    "hubs_private": 656,
+    "hubs_public_support": 147
+   },
+   "2030": {
+    "demand_mwh_day": 854.3340113916748,
+    "gap_mwh_day": 785.078618285032,
+    "hubs_total": 1099,
+    "hubs_private": 926,
+    "hubs_public_support": 147
+   }
+  },
+  "high": {
+   "2026": {
+    "demand_mwh_day": 914.4105885371156,
+    "gap_mwh_day": 842.7601021242589,
+    "hubs_total": 1123,
+    "hubs_private": 1116,
+    "hubs_public_support": 2
+   },
+   "2027": {
+    "demand_mwh_day": 1089.6869295256124,
+    "gap_mwh_day": 1015.7929351999841,
+    "hubs_total": 1315,
+    "hubs_private": 1300,
+    "hubs_public_support": 2
+   },
+   "2030": {
+    "demand_mwh_day": 1872.008309722678,
+    "gap_mwh_day": 1791.835420066242,
+    "hubs_total": 2211,
+    "hubs_private": 2180,
+    "hubs_public_support": 2
+   }
+  },
+  "low": {
+   "2026": {
+    "demand_mwh_day": 234.3973696316079,
+    "gap_mwh_day": 188.31245324748198,
+    "hubs_total": 491,
+    "hubs_private": 190,
+    "hubs_public_support": 224
+   },
+   "2027": {
+    "demand_mwh_day": 257.88575578884064,
+    "gap_mwh_day": 210.1980270858893,
+    "hubs_total": 512,
+    "hubs_private": 210,
+    "hubs_public_support": 225
+   },
+   "2030": {
+    "demand_mwh_day": 345.18431463240654,
+    "gap_mwh_day": 291.70335593485885,
+    "hubs_total": 607,
+    "hubs_private": 287,
+    "hubs_public_support": 231
+   }
+  }
+ },
+ "hub_kwh_day": 900.0,
+ "note": "Hub equivalents of 900 kWh/day (2 x 60 kW DC + 6 x 3.3 kW AC). Existing supply held at today's level. Physical need, not a funding commitment."
+}

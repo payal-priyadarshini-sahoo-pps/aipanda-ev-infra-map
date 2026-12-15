@@ -1,0 +1,72 @@
+{
+ "V1_district": {
+  "n": 75,
+  "spearman_model_demand_vs_official_chargers": 0.5407607808717267,
+  "spearman_population_vs_official_chargers": 0.6420484383219014,
+  "spearman_evs_vs_official_chargers": 0.6451091335224338,
+  "reading": "District EV estimate ranks districts about as well as population (both ~0.65). Town-level public demand ranks lower (~0.54) because rural EVs are deliberately kept out of town catchments and official counts also include highway and rural stations.",
+  "note": "Official counts are independent measurements (BEE/MoP). Higher = our demand ranks districts the way operators actually built."
+ },
+ "V2_revealed_market": {
+  "sites": 368,
+  "sites_with_mapped_charger": 12,
+  "auc_npv_without_supply": 0.8014981273408239,
+  "auc_population_only": 0.831811797752809,
+  "share_with_charger_predicted_market": 0.9166666666666666,
+  "share_without_charger_predicted_market": 0.7443820224719101,
+  "note": "Small sample (mapped chargers are sparse); read as directional evidence, not proof."
+ },
+ "V3_registrations": {
+  "implied_net_stock_growth": 226340.0,
+  "implied_3w_replacements": 206000.0,
+  "implied_gross_additions": 432340.0,
+  "morth_reported_2024": 378400,
+  "ratio": 1.1425475687103595,
+  "note": "Registrations count new vehicles incl. replacements; stock growth is net. Same order of magnitude = consistent."
+ },
+ "influence": {
+  "records_tested": 47,
+  "records_that_change_a_class": 5,
+  "top": [
+   {
+    "name": "Bundelkhand Expressway 188 Km Rest Area",
+    "test": "removed",
+    "sites_changing_class": 1,
+    "changes": "Bundelkhand Expressway km 225: Covered -> Mandate"
+   },
+   {
+    "name": "Tata PowerYamuna Expressway Mathura RHS",
+    "test": "removed",
+    "sites_changing_class": 1,
+    "changes": "Mant: Covered -> Market"
+   },
+   {
+    "name": "Tata Power Yamuna Expressway Mathura Exit LHS",
+    "test": "removed",
+    "sites_changing_class": 1,
+    "changes": "Raya: Covered -> Mandate"
+   },
+   {
+    "name": "GLIDA JANESHWAR MISHRA PARK ",
+    "test": "raw power restored",
+    "sites_changing_class": 1,
+    "changes": "Lucknow: Market -> Covered"
+   },
+   {
+    "name": "Savoy Suites Charging Station",
+    "test": "removed",
+    "sites_changing_class": 1,
+    "changes": "Greater Noida: Covered -> Market"
+   }
+  ]
+ },
+ "allocation_tests": {
+  "official chargers placed by population": 102,
+  "official chargers not placed (mapped only)": 91,
+  "working share of unmapped official chargers 25%": 26,
+  "working share of unmapped official chargers 75%": 22
+ },
+ "verify_first_sites": 294,
+ "verify_high": 139,
+ "verify_first_funded_or_invited": 225
+}

@@ -1,0 +1,82 @@
+corridor,scenario,year,points,points_needing_capacity,hubs,gap_mwh_day
+Agra-Lucknow Expressway,base,2026,11,7,7,0.45840000000000003
+Agra-Lucknow Expressway,base,2027,11,8,8,0.5855956363636364
+Agra-Lucknow Expressway,base,2030,11,8,8,1.168463554699636
+Agra-Lucknow Expressway,high,2026,11,8,8,1.1191636363636361
+Agra-Lucknow Expressway,high,2027,11,8,8,1.4935636363636364
+Agra-Lucknow Expressway,high,2030,11,10,10,3.673482909090911
+Agra-Lucknow Expressway,low,2026,11,6,6,0.207
+Agra-Lucknow Expressway,low,2027,11,6,6,0.23804999999999998
+Agra-Lucknow Expressway,low,2030,11,7,7,0.36838500937499985
+Bundelkhand Expressway,base,2026,11,9,9,0.6588000000000002
+Bundelkhand Expressway,base,2027,11,9,9,0.803736
+Bundelkhand Expressway,base,2030,11,9,9,1.4594624081279999
+Bundelkhand Expressway,high,2026,11,9,9,1.404
+Bundelkhand Expressway,high,2027,11,9,9,1.8252000000000002
+Bundelkhand Expressway,high,2030,11,9,9,4.009964400000002
+Bundelkhand Expressway,low,2026,11,9,9,0.3105
+Bundelkhand Expressway,low,2027,11,9,9,0.357075
+Bundelkhand Expressway,low,2030,11,9,9,0.5430664406249999
+Delhi-Meerut Expressway,base,2026,2,0,0,0.0
+Delhi-Meerut Expressway,base,2027,2,0,0,0.0
+Delhi-Meerut Expressway,base,2030,2,0,0,0.0
+Delhi-Meerut Expressway,high,2026,2,0,0,0.0
+Delhi-Meerut Expressway,high,2027,2,0,0,0.0
+Delhi-Meerut Expressway,high,2030,2,1,1,0.005235320930232831
+Delhi-Meerut Expressway,low,2026,2,0,0,0.0
+Delhi-Meerut Expressway,low,2027,2,0,0,0.0
+Delhi-Meerut Expressway,low,2030,2,0,0,0.0
+Eastern Peripheral Expressway,base,2026,3,0,0,0.0
+Eastern Peripheral Expressway,base,2027,3,0,0,0.0
+Eastern Peripheral Expressway,base,2030,3,0,0,0.0
+Eastern Peripheral Expressway,high,2026,3,0,0,0.0
+Eastern Peripheral Expressway,high,2027,3,0,0,0.0
+Eastern Peripheral Expressway,high,2030,3,1,1,0.21582136744186067
+Eastern Peripheral Expressway,low,2026,3,0,0,0.0
+Eastern Peripheral Expressway,low,2027,3,0,0,0.0
+Eastern Peripheral Expressway,low,2030,3,0,0,0.0
+Ganga Expressway,base,2026,23,16,16,1.119978666666667
+Ganga Expressway,base,2027,23,16,16,1.377642666666667
+Ganga Expressway,base,2030,23,18,18,2.629890149589333
+Ganga Expressway,high,2026,23,18,18,2.518965333333333
+Ganga Expressway,high,2027,23,19,19,3.399525333333334
+Ganga Expressway,high,2030,23,21,21,8.32301026666667
+Ganga Expressway,low,2026,23,15,15,0.5175
+Ganga Expressway,low,2027,23,15,15,0.5951249999999999
+Ganga Expressway,low,2030,23,16,16,0.9142301166666664
+Gorakhpur Link Expressway,base,2026,3,2,2,0.1464
+Gorakhpur Link Expressway,base,2027,3,2,2,0.17860800000000002
+Gorakhpur Link Expressway,base,2030,3,2,2,0.324324979584
+Gorakhpur Link Expressway,high,2026,3,2,2,0.312
+Gorakhpur Link Expressway,high,2027,3,2,2,0.4056
+Gorakhpur Link Expressway,high,2030,3,2,2,0.8911032000000003
+Gorakhpur Link Expressway,low,2026,3,2,2,0.069
+Gorakhpur Link Expressway,low,2027,3,2,2,0.07934999999999999
+Gorakhpur Link Expressway,low,2030,3,2,2,0.12068143124999996
+Kanpur-Lucknow Expressway,base,2026,2,1,1,0.0732
+Kanpur-Lucknow Expressway,base,2027,2,1,1,0.08930400000000001
+Kanpur-Lucknow Expressway,base,2030,2,1,1,0.162162489792
+Kanpur-Lucknow Expressway,high,2026,2,1,1,0.156
+Kanpur-Lucknow Expressway,high,2027,2,1,1,0.2028
+Kanpur-Lucknow Expressway,high,2030,2,1,1,0.44555160000000016
+Kanpur-Lucknow Expressway,low,2026,2,1,1,0.0345
+Kanpur-Lucknow Expressway,low,2027,2,1,1,0.039674999999999995
+Kanpur-Lucknow Expressway,low,2030,2,1,1,0.06034071562499998
+Purvanchal Expressway,base,2026,13,11,11,0.8052000000000001
+Purvanchal Expressway,base,2027,13,11,11,0.9823439999999999
+Purvanchal Expressway,base,2030,13,11,11,1.783787387712
+Purvanchal Expressway,high,2026,13,11,11,1.716
+Purvanchal Expressway,high,2027,13,11,11,2.2308000000000003
+Purvanchal Expressway,high,2030,13,13,13,5.248466800000001
+Purvanchal Expressway,low,2026,13,11,11,0.3795
+Purvanchal Expressway,low,2027,13,11,11,0.436425
+Purvanchal Expressway,low,2030,13,11,11,0.6637478718749998
+Yamuna Expressway,base,2026,6,2,2,0.11581114754098362
+Yamuna Expressway,base,2027,6,2,2,0.14801914754098364
+Yamuna Expressway,base,2030,6,2,2,0.2937361271249836
+Yamuna Expressway,high,2026,6,2,2,0.2814111475409836
+Yamuna Expressway,high,2027,6,2,2,0.37501114754098364
+Yamuna Expressway,high,2030,6,4,4,1.103705002243314
+Yamuna Expressway,low,2026,6,2,2,0.03841114754098361
+Yamuna Expressway,low,2027,6,2,2,0.04876114754098361
+Yamuna Expressway,low,2030,6,2,2,0.09009257879098358

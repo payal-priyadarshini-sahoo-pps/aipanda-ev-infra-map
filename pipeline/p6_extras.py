@@ -1,16 +1,15 @@
-"""Step 6: extras on top of the plan.
+"""Step 6: evidence badges, carbon, grid and host land, the look-back diagnostic and data provenance.
 
-confidence label, carbon per rupee, nearest substation, possible host land (fuel stations,
-bus stations), top-3 reasons per site, data provenance, field-check sample and summary.
-Outputs: processed/sites.csv (updated), provenance.json, fieldcheck_sample.csv, fieldcheck_summary.json
+Evidence is kept in separate badges (GPT review): local charger evidence, population evidence, EV-data evidence,
+grid distance. Model stability (P(Market)) and the verify-first flag are added by steps 8 and 9.
+Outputs: processed/sites.csv (updated), lookback.json, provenance.json
 """
 import json
-from datetime import date
 
 import numpy as np
 import pandas as pd
 
-from common import PROC, RAW, SEGMENTS, A, haversine_km, read_json, write_json
+from common import PROC, RAW, SCENARIOS, SEGMENTS, A, haversine_km, read_json, write_json
 
 
 def osm_points(name):
@@ -36,57 +35,29 @@ def nearest(s, pts):
     return d.min(axis=1), pts.name.values[i], d
 
 
-def fmt_inr(x):
-    return f"Rs {x/1e5:,.1f} lakh" if abs(x) < 1e7 else f"Rs {x/1e7:,.2f} crore"
-
-
-def reasons(r):
-    out = []
-    if r.kind == "corridor":
-        out.append(f"Expressway point on {r['name'].split(' km')[0]}: nearest listed charger {r.nearest_charger_km:,.0f} km away (OSM/OCM)")
-    else:
-        out.append(f"About {r.evs_nearby_base:,.0f} EVs in the catchment; about {r.trusted_expected:,.1f} working public charger(s) expected within {r.radius_km:.0f} km "
-                   f"({int(r.chargers_in_radius)} mapped + {r.official_expected:,.1f} from the official district count)")
-    out.append(f"Public charging demand {r.demand_base:,.0f} kWh/day in 2026, unmet {r.gap_base:,.0f} kWh/day (model)")
-    if r.cls == "Mandate":
-        tip = f"; profitable without support from {int(r.tipping_year)}" if pd.notna(r.tipping_year) else "; not profitable before 2033"
-        out.append(f"Operator NPV {fmt_inr(r.npv_base)}: needs {fmt_inr(r.vgf_base)} support{tip}")
-    elif r.cls == "Market":
-        out.append(f"Operator NPV {fmt_inr(r.npv_base)}: profitable, the private market can build it")
-    else:
-        out.append("Existing chargers already cover demand")
-    return out
-
-
 def main():
     s = pd.read_csv(PROC / "sites.csv")
-    ch = pd.read_csv(PROC / "chargers.csv")
     meta = read_json("demand_meta.json")
+    vahan = meta["stock_source"] == "VAHAN"
 
-    # confidence: scenario agreement x data quality
-    trust_near = []
-    for _, r in s.iterrows():
-        d = haversine_km(r.lat, r.lon, ch.lat.values, ch.lon.values) if len(ch) else np.array([])
-        near = ch.trust.values[d <= r.radius_km] if len(d) else np.array([])
-        trust_near.append(near.mean() if len(near) else np.nan)
-    s["data_trust"] = trust_near
-    data_ok = meta["stock_source"] == "VAHAN"
-    s["confidence"] = np.select(
-        [(s.scenario_count == 3) & data_ok, s.scenario_count >= 2],
-        ["High", "Medium"], "Low")
+    # ---- evidence badges (kept separate on purpose)
+    s["ev_local_chargers"] = np.select(
+        [s.chargers_in_radius > 0, s.official_expected > 0.05],
+        ["Mapped public charger in reach", "Official district count only (location modelled)"], "No charger evidence in reach")
+    s["ev_population"] = np.where(s.kind == "corridor", "Expressway point (traffic assumption)",
+                                  np.where(s.pop_source == "OSM", "OSM population tag", "Default population (no reliable tag)"))
+    s["ev_vehicles"] = "VAHAN by district" if vahan else "State total (VAHAN-based) split by population (estimate)"
 
-    # carbon: CO2 avoided per year by the energy a new hub delivers, split by segment shares
-    co2 = np.zeros(len(s))
-    tot = sum(s[f"d_{seg}_base"] for seg in SEGMENTS).replace(0, np.nan)
-    for seg in SEGMENTS:
-        share = (s[f"d_{seg}_base"] / tot).fillna(0)
-        km = s.served_base * share / A(f"kwh_km_{seg}")
-        co2 += 365 * km * (A(f"ice_co2_km_{seg}") - A(f"kwh_km_{seg}") * A("grid_ef"))
-    s["co2_t_per_year"] = co2 / 1000
-    life = A("station_life")
-    s["co2_t_per_crore"] = np.where(s.vgf_base > 0, s.co2_t_per_year * life / (s.vgf_base / 1e7), np.nan)
+    # ---- carbon per scenario: potential operational CO2 savings if the energy displaces petrol/diesel/CNG km
+    for sc in SCENARIOS:
+        tot = sum(s[f"d_{seg}_{sc}"] for seg in SEGMENTS).replace(0, np.nan)
+        co2 = np.zeros(len(s))
+        for seg in SEGMENTS:
+            km = s[f"served_{sc}"] * (s[f"d_{seg}_{sc}"] / tot).fillna(0) / A(f"kwh_km_{seg}")
+            co2 += 365 * km * (A(f"ice_co2_km_{seg}") - A(f"kwh_km_{seg}") * A("grid_ef"))
+        s[f"co2_t_year_{sc}"] = co2 / 1000
 
-    # grid and host land
+    # ---- grid and host land
     sub = osm_points("osm_substations")
     s["substation_km"], s["substation_name"], _ = nearest(s, sub)
     fuel, bus = osm_points("osm_fuel"), osm_points("osm_bus")
@@ -95,48 +66,29 @@ def main():
     s["fuel_within_2km"] = (dfu <= 2).sum(axis=1) if dfu.size else 0
     s["grid_flag"] = s.substation_km > 10
 
-    # look-back: where do today's public chargers sit, compared with our Market / Mandate map?
-    off_total = float(pd.read_csv(RAW / "official" / "up_district_pcs_2025.csv").pcs.sum())
-    existing = s.official_expected + s.chargers_in_radius
-    by_cls = existing.groupby(s.cls).sum()
-    look = {"official_total": off_total,
-            "share_in_market_or_covered": float((by_cls.get("Market", 0) + by_cls.get("Covered", 0)) / max(existing.sum(), 1)),
-            "share_in_mandate": float(by_cls.get("Mandate", 0) / max(existing.sum(), 1)),
-            "mandate_sites_without_working_charger": int(((s.cls == "Mandate") & (s.trusted_expected < 0.5)).sum()),
-            "mandate_sites": int((s.cls == "Mandate").sum()),
-            "fame2_up_approved": 937, "fame2_up_operational": 456,
-            "fame2_source": "MHI Rajya Sabha USQ 3911 (27.03.2026)"}
+    # ---- look-back (INTERNAL DIAGNOSTIC, not validation): where do today's public chargers sit relative to our classes?
+    # Every station is counted once: mapped stations and the official residual are shared between overlapping
+    # catchments (step 3) and those outside every catchment are reported separately.
+    sm = read_json("supply_meta.json")
+    owned = s.mapped_station_share + s.official_capacity_share
+    by_cls = owned.groupby(s.cls_base).sum()
+    total = float(sm["official_total"])
+    outside = total - float(owned.sum())
+    look = {
+        "denominator": "official public stations in UP (2,326); each counted once",
+        "official_total": total,
+        "in_market_sites": float(by_cls.get("Market", 0)), "in_covered_sites": float(by_cls.get("Covered", 0)),
+        "in_mandate_sites": float(by_cls.get("Mandate", 0)), "in_low_demand_sites": float(by_cls.get("Low demand", 0)),
+        "outside_candidate_catchments": outside,
+        "mandate_sites_without_working_charger": int(((s.cls_base == "Mandate") & (s.trusted_expected < 0.5)).sum()),
+        "mandate_sites": int((s.cls_base == "Mandate").sum()),
+        "fame2_up_approved": 937, "fame2_up_operational": 456,
+        "fame2_statement": "456 of 937 approved FAME-II chargers in UP were reported operational (MHI, Rajya Sabha USQ 3911, data as on 1 Mar 2026). "
+                           "This is a programme statistic, not an uptime measure of all stations.",
+        "caveat": "Model-dependent: existing supply also helps decide the class, so this is a diagnostic, not independent validation.",
+    }
     write_json("lookback.json", look)
-
-    rs = s.apply(reasons, axis=1)
-    for i in range(3):
-        s[f"reason_{i+1}"] = rs.str[i]
     s.to_csv(PROC / "sites.csv", index=False)
-
-    # field check: every mapped charger + named fuel stations in the biggest cities (tests the 49% working rate
-    # used for official chargers placed at fuel stations). Call using the phone number on Google Maps.
-    mapped = ch[["station_id", "name", "operator", "district", "lat", "lon", "trust", "trust_band"]].assign(kind="mapped charger")
-    fuel_pts = osm_points("osm_fuel")
-    fuel_pts = fuel_pts[fuel_pts.name.str.len() > 2]
-    big = s[s.area == "metro"][["name", "lat", "lon", "district"]]
-    near = haversine_km(fuel_pts.lat.values[:, None], fuel_pts.lon.values[:, None], big.lat.values[None, :], big.lon.values[None, :])
-    fuel_pts = fuel_pts.assign(district=big.district.values[near.argmin(axis=1)])[near.min(axis=1) <= 10]
-    fuel_pick = fuel_pts.groupby("district", group_keys=False).head(2).head(max(0, 30 - len(mapped)) + 4)
-    fuel_pick = fuel_pick.assign(station_id=[f"FUEL-{i:03d}" for i in range(len(fuel_pick))], operator="",
-                                 trust=A("official_station_trust"), trust_band="official (fuel station)",
-                                 kind="fuel station - ask: working EV charger?")
-    sample = pd.concat([mapped, fuel_pick[mapped.columns]], ignore_index=True)
-    sample.assign(result="", charger_type_found="", method="", date_time="", notes="").to_csv(
-        PROC / "fieldcheck_sample.csv", index=False)
-    fc = RAW / "fieldcheck.csv"
-    if fc.exists():
-        f = pd.read_csv(fc)
-        f = f[f.result.notna() & (f.result != "No answer")]
-        summ = {band: {"n": int(len(g)), "working_pct": round(100 * (g.result == "Working").mean(), 1)}
-                for band, g in f.groupby("trust_band")}
-        write_json("fieldcheck_summary.json", {"bands": summ, "n_total": int(len(f)), "status": "measured"})
-    else:
-        write_json("fieldcheck_summary.json", {"status": "pending", "note": "Fill data/raw/fieldcheck.csv"})
 
     fetched = {}
     for n in ["osm_chargers", "osm_places", "osm_substations", "osm_fuel", "osm_bus", "osm_expressways"]:
@@ -144,24 +96,28 @@ def main():
         if f.exists():
             fetched[n] = json.loads(f.read_text(encoding="utf-8")).get("_fetched", "")
     prov = [
-        {"layer": "Chargers (OpenStreetMap)", "source": "OpenStreetMap via Overpass API", "date": fetched.get("osm_chargers", ""), "licence": "ODbL", "type": "measured"},
-        {"layer": "Chargers (Open Charge Map)", "source": "openchargemap.io API", "date": str(date.today()) if (RAW / 'ocm_chargers.json').exists() else "not yet added", "licence": "CC BY 4.0", "type": "measured"},
-        {"layer": "Chargers (official district counts)", "source": "MoP data via MHI Rajya Sabha USQ 2319 (08.08.2025): 2,326 public chargers in UP by district; unmapped ones placed at OSM fuel stations of the district", "date": "2025-08-01", "licence": "Government of India", "type": "measured (count) / modelled (location)"},
-        {"layer": "Charger reliability", "source": "MHI Rajya Sabha USQ 3911 (27.03.2026): UP FAME-II 456 operational of 937 approved = 49%", "date": "2026-03-01", "licence": "Government of India", "type": "measured"},
-        {"layer": "Chargers (team lists)", "source": "Operator apps, collected by team", "date": "see files", "licence": "own collection", "type": "measured"},
-        {"layer": "EV registrations", "source": "VAHAN dashboard (MoRTH)" if data_ok else "PROXY: state totals in assumptions.csv split by population and density", "date": "", "licence": "public", "type": "measured" if data_ok else "assumed"},
-        {"layer": "District boundaries", "source": "geoBoundaries gbOpen IND ADM2", "date": "", "licence": "ODbL 1.0", "type": "measured"},
+        {"layer": "Public chargers - district counts (UP)", "source": "BEE/MoP data in MHI Rajya Sabha USQ 2319 (08.08.2025), Annexure B: 2,326 PCS by district, as on 01.08.2025", "date": "2025-08-01", "licence": "Government of India", "type": "measured (count)"},
+        {"layer": "Public chargers - state counts (India)", "source": "MoRTH Lok Sabha USQ 3172 (07.08.2025), Annexure II: 29,277 PCS by state/UT, as on 01.08.2025 (BEE)", "date": "2025-08-01", "licence": "Government of India", "type": "measured (count)"},
+        {"layer": "EV registrations by state (India)", "source": "MoRTH Lok Sabha USQ 3172 (07.08.2025), Annexure I: EVs registered in 2023 and 2024 (VAHAN; Telangana not on VAHAN)", "date": "2025-08-07", "licence": "Government of India", "type": "measured (annual flow)"},
+        {"layer": "Fast / slow split", "source": "MHI Lok Sabha USQ 2567: 29,151 EVCS installed in 5 years, 8,805 fast / 20,346 slow; UP 2,316 (540 fast / 1,776 slow)", "date": "2025-12", "licence": "Government of India", "type": "measured"},
+        {"layer": "FAME-II operational rate (UP)", "source": "MHI Rajya Sabha USQ 3911 (27.03.2026): 456 operational of 937 approved", "date": "2026-03-01", "licence": "Government of India", "type": "measured (programme)"},
+        {"layer": "OMC charger installations", "source": "MHI Rajya Sabha USQ 3910 (27.03.2026), Annexure: oil-company EVPCS by state and year", "date": "2026-03-01", "licence": "Government of India", "type": "measured"},
+        {"layer": "Charger locations (OpenStreetMap)", "source": "OpenStreetMap via Overpass API", "date": fetched.get("osm_chargers", ""), "licence": "ODbL", "type": "measured (sample)"},
+        {"layer": "Charger locations (Open Charge Map)", "source": "Open Charge Map export (github.com/openchargemap/ocm-export), India folder", "date": "2026-04-22", "licence": "per data provider (see reference data)", "type": "measured (sample)"},
+        {"layer": "EV stock UP (state totals)", "source": "Down To Earth 'India on e-wheels' (Aug 2026, citing VAHAN) and AutocarPro VAHAN-based sales (CY2024); back-cast to 2025", "date": "2026-08", "licence": "press (cited)", "type": "derived"},
+        {"layer": "EV stock by district", "source": "VAHAN by district" if vahan else "ESTIMATE: state totals split by population and density (VAHAN district data pending)", "date": "", "licence": "", "type": "measured" if vahan else "estimated"},
+        {"layer": "District boundaries", "source": "geoBoundaries gbOpen IND ADM1/ADM2", "date": "", "licence": "ODbL 1.0", "type": "measured"},
         {"layer": "District population", "source": "Census 2011 (via Wikipedia list of UP districts)", "date": "2011", "licence": "CC BY-SA", "type": "measured"},
-        {"layer": "Towns and cities", "source": "OpenStreetMap place=city/town", "date": fetched.get("osm_places", ""), "licence": "ODbL", "type": "measured"},
+        {"layer": "Towns and cities", "source": "OpenStreetMap place=city/town (placeholder population tags replaced by defaults and flagged)", "date": fetched.get("osm_places", ""), "licence": "ODbL", "type": "measured"},
         {"layer": "Expressways", "source": "OpenStreetMap highway=motorway", "date": fetched.get("osm_expressways", ""), "licence": "ODbL", "type": "measured"},
-        {"layer": "Substations", "source": "OpenStreetMap power=substation", "date": fetched.get("osm_substations", ""), "licence": "ODbL", "type": "measured"},
-        {"layer": "Fuel / bus stations", "source": "OpenStreetMap", "date": fetched.get("osm_fuel", ""), "licence": "ODbL", "type": "measured"},
-        {"layer": "Demand, profit, subsidy, tipping year", "source": "Our model (pipeline p2-p5)", "date": str(date.today()), "licence": "own", "type": "modelled"},
-        {"layer": "Costs, tariffs, usage, growth", "source": "config/assumptions.csv (each row has a source column)", "date": "", "licence": "", "type": "assumed"},
+        {"layer": "Substations, fuel and bus stations", "source": "OpenStreetMap", "date": fetched.get("osm_substations", ""), "licence": "ODbL", "type": "measured (incomplete)"},
+        {"layer": "Demand, viability, shortfall, plans", "source": "Our model (pipeline steps 2-10)", "date": "", "licence": "own", "type": "modelled"},
+        {"layer": "Costs, tariffs, usage, growth", "source": "config/assumptions.csv (each row: low/base/high, source, note)", "date": "", "licence": "", "type": "assumed"},
     ]
     write_json("provenance.json", prov)
-    print(f"extras: confidence {s.confidence.value_counts().to_dict()}, grid flags {int(s.grid_flag.sum())}, "
-          f"field-check sample {len(sample)} stations")
+    print(f"extras: grid flags {int(s.grid_flag.sum())}; local evidence {s.ev_local_chargers.value_counts().to_dict()}; "
+          f"look-back: of {total:,.0f} official stations, {look['in_market_sites']:.0f} in Market, {look['in_covered_sites']:.0f} Covered, "
+          f"{look['in_mandate_sites']:.0f} Mandate sites, {outside:.0f} outside all candidate catchments")
 
 
 if __name__ == "__main__":

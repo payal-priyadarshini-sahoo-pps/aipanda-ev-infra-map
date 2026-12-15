@@ -1,0 +1,14 @@
+{
+ "states": 36,
+ "stations_parsed": 36,
+ "stations_sum": 29277,
+ "stations_total_reported": 29277,
+ "registrations_parsed": 35,
+ "up_registrations_2024": 378400,
+ "fast_slow_parsed": 36,
+ "sources": {
+  "registrations_and_stations": "MoRTH Lok Sabha USQ 3172 (07.08.2025), Annexures I and II",
+  "fast_slow": "MHI Lok Sabha USQ 2567",
+  "listings": "Open Charge Map export (sample, not a count)"
+ }
+}

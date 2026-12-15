@@ -1,49 +1,77 @@
 [
  {
-  "layer": "Chargers (OpenStreetMap)",
-  "source": "OpenStreetMap via Overpass API",
-  "date": "2026-12-15",
-  "licence": "ODbL",
-  "type": "measured"
- },
- {
-  "layer": "Chargers (Open Charge Map)",
-  "source": "openchargemap.io API",
-  "date": "2026-12-15",
-  "licence": "CC BY 4.0",
-  "type": "measured"
- },
- {
-  "layer": "Chargers (official district counts)",
-  "source": "MoP data via MHI Rajya Sabha USQ 2319 (08.08.2025): 2,326 public chargers in UP by district; unmapped ones placed at OSM fuel stations of the district",
+  "layer": "Public chargers - district counts (UP)",
+  "source": "BEE/MoP data in MHI Rajya Sabha USQ 2319 (08.08.2025), Annexure B: 2,326 PCS by district, as on 01.08.2025",
   "date": "2025-08-01",
   "licence": "Government of India",
-  "type": "measured (count) / modelled (location)"
+  "type": "measured (count)"
  },
  {
-  "layer": "Charger reliability",
-  "source": "MHI Rajya Sabha USQ 3911 (27.03.2026): UP FAME-II 456 operational of 937 approved = 49%",
+  "layer": "Public chargers - state counts (India)",
+  "source": "MoRTH Lok Sabha USQ 3172 (07.08.2025), Annexure II: 29,277 PCS by state/UT, as on 01.08.2025 (BEE)",
+  "date": "2025-08-01",
+  "licence": "Government of India",
+  "type": "measured (count)"
+ },
+ {
+  "layer": "EV registrations by state (India)",
+  "source": "MoRTH Lok Sabha USQ 3172 (07.08.2025), Annexure I: EVs registered in 2023 and 2024 (VAHAN; Telangana not on VAHAN)",
+  "date": "2025-08-07",
+  "licence": "Government of India",
+  "type": "measured (annual flow)"
+ },
+ {
+  "layer": "Fast / slow split",
+  "source": "MHI Lok Sabha USQ 2567: 29,151 EVCS installed in 5 years, 8,805 fast / 20,346 slow; UP 2,316 (540 fast / 1,776 slow)",
+  "date": "2025-12",
+  "licence": "Government of India",
+  "type": "measured"
+ },
+ {
+  "layer": "FAME-II operational rate (UP)",
+  "source": "MHI Rajya Sabha USQ 3911 (27.03.2026): 456 operational of 937 approved",
+  "date": "2026-03-01",
+  "licence": "Government of India",
+  "type": "measured (programme)"
+ },
+ {
+  "layer": "OMC charger installations",
+  "source": "MHI Rajya Sabha USQ 3910 (27.03.2026), Annexure: oil-company EVPCS by state and year",
   "date": "2026-03-01",
   "licence": "Government of India",
   "type": "measured"
  },
  {
-  "layer": "Chargers (team lists)",
-  "source": "Operator apps, collected by team",
-  "date": "see files",
-  "licence": "own collection",
-  "type": "measured"
+  "layer": "Charger locations (OpenStreetMap)",
+  "source": "OpenStreetMap via Overpass API",
+  "date": "2026-12-15",
+  "licence": "ODbL",
+  "type": "measured (sample)"
  },
  {
-  "layer": "EV registrations",
-  "source": "PROXY: state totals in assumptions.csv split by population and density",
+  "layer": "Charger locations (Open Charge Map)",
+  "source": "Open Charge Map export (github.com/openchargemap/ocm-export), India folder",
+  "date": "2026-04-22",
+  "licence": "per data provider (see reference data)",
+  "type": "measured (sample)"
+ },
+ {
+  "layer": "EV stock UP (state totals)",
+  "source": "Down To Earth 'India on e-wheels' (Aug 2026, citing VAHAN) and AutocarPro VAHAN-based sales (CY2024); back-cast to 2025",
+  "date": "2026-08",
+  "licence": "press (cited)",
+  "type": "derived"
+ },
+ {
+  "layer": "EV stock by district",
+  "source": "ESTIMATE: state totals split by population and density (VAHAN district data pending)",
   "date": "",
-  "licence": "public",
-  "type": "assumed"
+  "licence": "",
+  "type": "estimated"
  },
  {
   "layer": "District boundaries",
-  "source": "geoBoundaries gbOpen IND ADM2",
+  "source": "geoBoundaries gbOpen IND ADM1/ADM2",
   "date": "",
   "licence": "ODbL 1.0",
   "type": "measured"
@@ -57,7 +85,7 @@
  },
  {
   "layer": "Towns and cities",
-  "source": "OpenStreetMap place=city/town",
+  "source": "OpenStreetMap place=city/town (placeholder population tags replaced by defaults and flagged)",
   "date": "2026-12-15",
   "licence": "ODbL",
   "type": "measured"
@@ -70,29 +98,22 @@
   "type": "measured"
  },
  {
-  "layer": "Substations",
-  "source": "OpenStreetMap power=substation",
-  "date": "2026-12-15",
-  "licence": "ODbL",
-  "type": "measured"
- },
- {
-  "layer": "Fuel / bus stations",
+  "layer": "Substations, fuel and bus stations",
   "source": "OpenStreetMap",
   "date": "2026-12-15",
   "licence": "ODbL",
-  "type": "measured"
+  "type": "measured (incomplete)"
  },
  {
-  "layer": "Demand, profit, subsidy, tipping year",
-  "source": "Our model (pipeline p2-p5)",
-  "date": "2026-12-15",
+  "layer": "Demand, viability, shortfall, plans",
+  "source": "Our model (pipeline steps 2-10)",
+  "date": "",
   "licence": "own",
   "type": "modelled"
  },
  {
   "layer": "Costs, tariffs, usage, growth",
-  "source": "config/assumptions.csv (each row has a source column)",
+  "source": "config/assumptions.csv (each row: low/base/high, source, note)",
   "date": "",
   "licence": "",
   "type": "assumed"

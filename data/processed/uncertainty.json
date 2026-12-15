@@ -1,0 +1,40 @@
+{
+ "draws": 400,
+ "params": [
+  "hub_capture_share",
+  "tariff",
+  "energy_cost",
+  "station_capex",
+  "small_capex",
+  "opex_per_year",
+  "small_opex_per_year",
+  "growth_2w",
+  "growth_3w",
+  "growth_4w",
+  "ev_scale (0.6-1.4)",
+  "availability of unmapped official chargers (0.25-0.75)",
+  "expressway demand"
+ ],
+ "default_plan_support_cr_p10_p50_p90": [
+  2.1680919713741296,
+  7.133212187511784,
+  13.82773847724538
+ ],
+ "p_default_plan_over_budget": 0.3175,
+ "total_capital_shortfall_cr_p10_p50_p90": [
+  3.417909363965418,
+  14.854534763663146,
+  27.455997752719806
+ ],
+ "sites_by_stability": {
+  "Stable": 279,
+  "Mostly stable": 118,
+  "Uncertain": 45
+ },
+ "funded_sites_by_stability": {
+  "Mostly stable": 37,
+  "Stable": 36,
+  "Uncertain": 35
+ },
+ "funded_sites_p_mandate_median": 0.7275
+}

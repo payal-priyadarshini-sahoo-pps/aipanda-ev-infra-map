@@ -1,0 +1,261 @@
+{
+ "budget_cr": 10.0,
+ "cases": {
+  "base": "Base",
+  "demand_low": "Low demand scenario",
+  "slow_3w": "Slower e-rickshaw growth (8%/yr)",
+  "low_3w_public": "Fewer e-rickshaws charge in public",
+  "acdc_split": "Slow and fast plugs cannot be shared (AC/DC split)",
+  "cost_high": "Higher build and running cost",
+  "margin_low": "Lower charging margin (price down, power cost up)",
+  "combined": "Combined: slower e-rickshaw growth + fewer public + AC/DC split"
+ },
+ "default_plan": {
+  "summary": {
+   "sites": 108,
+   "towns": 93,
+   "corridor": 15,
+   "spent_cr": 9.88742189599379,
+   "energy": 7540.944110881959,
+   "access": 18969.79288348821,
+   "asp_share": 0.006277465503334258,
+   "asp_sites": 6,
+   "asp_access_share": 0.11693277396181358,
+   "invite": 225,
+   "not_now": 34,
+   "redesign": 5,
+   "status": "Optimal",
+   "note": ""
+  },
+  "by_case": [
+   {
+    "case": "base",
+    "label": "Base",
+    "support_cr": 9.88742189599379,
+    "still_mandate": 108,
+    "turn_market": 0,
+    "recheck_need": 0
+   },
+   {
+    "case": "demand_low",
+    "label": "Low demand scenario",
+    "support_cr": 9.091814693476765,
+    "still_mandate": 48,
+    "turn_market": 0,
+    "recheck_need": 60
+   },
+   {
+    "case": "slow_3w",
+    "label": "Slower e-rickshaw growth (8%/yr)",
+    "support_cr": 11.736742174623869,
+    "still_mandate": 104,
+    "turn_market": 0,
+    "recheck_need": 4
+   },
+   {
+    "case": "low_3w_public",
+    "label": "Fewer e-rickshaws charge in public",
+    "support_cr": 13.140064334299485,
+    "still_mandate": 84,
+    "turn_market": 0,
+    "recheck_need": 24
+   },
+   {
+    "case": "acdc_split",
+    "label": "Slow and fast plugs cannot be shared (AC/DC split)",
+    "support_cr": 9.904840965664995,
+    "still_mandate": 108,
+    "turn_market": 0,
+    "recheck_need": 0
+   },
+   {
+    "case": "cost_high",
+    "label": "Higher build and running cost",
+    "support_cr": 20.566330666002173,
+    "still_mandate": 108,
+    "turn_market": 0,
+    "recheck_need": 0
+   },
+   {
+    "case": "margin_low",
+    "label": "Lower charging margin (price down, power cost up)",
+    "support_cr": 16.2507187399599,
+    "still_mandate": 108,
+    "turn_market": 0,
+    "recheck_need": 0
+   },
+   {
+    "case": "combined",
+    "label": "Combined: slower e-rickshaw growth + fewer public + AC/DC split",
+    "support_cr": 13.797690000445352,
+    "still_mandate": 82,
+    "turn_market": 0,
+    "recheck_need": 26
+   }
+  ]
+ },
+ "robust_plan": {
+  "summary": {
+   "sites": 71,
+   "towns": 66,
+   "corridor": 5,
+   "spent_cr": 9.998381046851323,
+   "energy": 4938.697593326991,
+   "access": 18617.55549166491,
+   "asp_share": 0.06942058251464414,
+   "asp_sites": 6,
+   "asp_access_share": 0.11914509959916231,
+   "invite": 225,
+   "not_now": 71,
+   "redesign": 5,
+   "status": "Optimal",
+   "note": ""
+  },
+  "cases_used": [
+   "base",
+   "slow_3w",
+   "low_3w_public",
+   "acdc_split",
+   "combined"
+  ],
+  "by_case": [
+   {
+    "case": "base",
+    "label": "Base",
+    "support_cr": 4.596522480955238,
+    "still_mandate": 71,
+    "turn_market": 0,
+    "recheck_need": 0
+   },
+   {
+    "case": "demand_low",
+    "label": "Low demand scenario",
+    "support_cr": 9.091814693476765,
+    "still_mandate": 48,
+    "turn_market": 0,
+    "recheck_need": 23
+   },
+   {
+    "case": "slow_3w",
+    "label": "Slower e-rickshaw growth (8%/yr)",
+    "support_cr": 6.338543733063122,
+    "still_mandate": 71,
+    "turn_market": 0,
+    "recheck_need": 0
+   },
+   {
+    "case": "low_3w_public",
+    "label": "Fewer e-rickshaws charge in public",
+    "support_cr": 8.768225858273222,
+    "still_mandate": 65,
+    "turn_market": 0,
+    "recheck_need": 6
+   },
+   {
+    "case": "acdc_split",
+    "label": "Slow and fast plugs cannot be shared (AC/DC split)",
+    "support_cr": 4.613941550626443,
+    "still_mandate": 71,
+    "turn_market": 0,
+    "recheck_need": 0
+   },
+   {
+    "case": "cost_high",
+    "label": "Higher build and running cost",
+    "support_cr": 10.981457981123015,
+    "still_mandate": 71,
+    "turn_market": 0,
+    "recheck_need": 0
+   },
+   {
+    "case": "margin_low",
+    "label": "Lower charging margin (price down, power cost up)",
+    "support_cr": 8.660176193405237,
+    "still_mandate": 71,
+    "turn_market": 0,
+    "recheck_need": 0
+   },
+   {
+    "case": "combined",
+    "label": "Combined: slower e-rickshaw growth + fewer public + AC/DC split",
+    "support_cr": 9.570302476232047,
+    "still_mandate": 65,
+    "turn_market": 0,
+    "recheck_need": 6
+   }
+  ],
+  "chosen": [
+   "S-0005",
+   "S-0008",
+   "S-0011",
+   "S-0016",
+   "S-0018",
+   "S-0023",
+   "S-0028",
+   "S-0036",
+   "S-0050",
+   "S-0062",
+   "S-0064",
+   "S-0065",
+   "S-0109",
+   "S-0112",
+   "S-0115",
+   "S-0117",
+   "S-0122",
+   "S-0124",
+   "S-0127",
+   "S-0141",
+   "S-0159",
+   "S-0160",
+   "S-0162",
+   "S-0177",
+   "S-0180",
+   "S-0190",
+   "S-0204",
+   "S-0206",
+   "S-0207",
+   "S-0213",
+   "S-0217",
+   "S-0219",
+   "S-0233",
+   "S-0237",
+   "S-0239",
+   "S-0251",
+   "S-0252",
+   "S-0259",
+   "S-0267",
+   "S-0268",
+   "S-0270",
+   "S-0277",
+   "S-0281",
+   "S-0282",
+   "S-0287",
+   "S-0289",
+   "S-0292",
+   "S-0293",
+   "S-0297",
+   "S-0299",
+   "S-0301",
+   "S-0304",
+   "S-0306",
+   "S-0310",
+   "S-0313",
+   "S-0315",
+   "S-0316",
+   "S-0317",
+   "S-0321",
+   "S-0326",
+   "S-0335",
+   "S-0343",
+   "S-0347",
+   "S-0357",
+   "S-0364",
+   "S-0365",
+   "S-0382",
+   "S-0390",
+   "S-0394",
+   "S-0409",
+   "S-0431"
+  ]
+ }
+}

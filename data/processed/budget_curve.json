@@ -1,0 +1,82 @@
+[
+ {
+  "budget_cr": 2,
+  "sites": 29,
+  "energy": 2430.6241251575148,
+  "access": 8238.61536069788,
+  "spent_cr": 1.9889442229197904,
+  "status": "Optimal"
+ },
+ {
+  "budget_cr": 4,
+  "sites": 67,
+  "energy": 4835.886161392783,
+  "access": 17889.516324124474,
+  "spent_cr": 3.9758376633697123,
+  "status": "Optimal"
+ },
+ {
+  "budget_cr": 6,
+  "sites": 93,
+  "energy": 6225.337439171739,
+  "access": 18788.20808348821,
+  "spent_cr": 5.987275634561887,
+  "status": "Optimal"
+ },
+ {
+  "budget_cr": 8,
+  "sites": 103,
+  "energy": 6928.405153345006,
+  "access": 18860.842003488207,
+  "spent_cr": 7.963137855283284,
+  "status": "Optimal"
+ },
+ {
+  "budget_cr": 10,
+  "sites": 108,
+  "energy": 7540.944110881959,
+  "access": 18969.79288348821,
+  "spent_cr": 9.88742189599379,
+  "status": "Optimal"
+ },
+ {
+  "budget_cr": 12,
+  "sites": 114,
+  "energy": 8194.649390881958,
+  "access": 19078.743763488215,
+  "spent_cr": 11.924985856882062,
+  "status": "Optimal"
+ },
+ {
+  "budget_cr": 15,
+  "sites": 123,
+  "energy": 9175.207310881959,
+  "access": 19242.170083488214,
+  "spent_cr": 14.981331798214475,
+  "status": "Optimal"
+ },
+ {
+  "budget_cr": 20,
+  "sites": 137,
+  "energy": 10768.30418841891,
+  "access": 19514.54728348822,
+  "spent_cr": 19.96196178025739,
+  "status": "Optimal"
+ },
+ {
+  "budget_cr": 25,
+  "sites": 142,
+  "energy": 11161.874397306761,
+  "access": 19566.42021081518,
+  "spent_cr": 21.258353335487598,
+  "status": "Optimal"
+ },
+ {
+  "budget_cr": 30,
+  "sites": 142,
+  "energy": 11161.874397306761,
+  "access": 19566.42021081518,
+  "spent_cr": 21.258353335487598,
+  "status": "Optimal"
+ }
+]

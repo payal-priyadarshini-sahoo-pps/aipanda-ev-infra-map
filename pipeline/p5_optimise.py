@@ -1,142 +1,111 @@
-"""Step 5: budget optimiser, ratio-based baseline, no-regret groups and the headline number.
+"""Step 5: default plans, fair comparison, fixed-plan stress test, robust plan, equity frontier, budget curve.
 
-Our plan (Market vs Mandate):
-  Market sites need no public money (enable with permits / land); the budget pays the
-  subsidy (VGF) of Mandate sites only. Choose Mandate sites x_s in {0,1} to
-      maximise  sum x_s * benefit_s      subject to  sum x_s * VGF_s <= budget
-  benefit = w_energy * served / mean(served) + w_access * new_access / mean(new_access)
-
-Ratio-based plan (what a simple EV-per-charger rule would do):
-  Rank districts by EVs per charger (worst first); in each round give the largest
-  not-yet-funded town in each district a capital subsidy (share of capex), until the budget is used.
-
-Headline: money the ratio plan puts into sites the market already serves or will build
-(Market or Covered), and towns our plan reaches that the ratio plan does not.
-Outputs: processed/sites.csv, processed/headline.json, processed/plans.json
+All plans come from plan.make_plan (one engine for pipeline and app).
+Outputs: processed/sites.csv, headline.json, comparison.json, stress.json, frontier.json, budget_curve.json
 """
-import numpy as np
 import pandas as pd
-import pulp
 
-from common import PROC, SCENARIOS, A, cfg, write_json
+import plan as P
+from common import PROC, SCENARIOS, cfg, write_json
+from p4_viability import stress_cases
 
-
-def load_sites():
-    return pd.read_csv(PROC / "sites_viability.csv")
-
-
-def optimise(s, budget, sc="base", w_energy=0.5, exclude=(), force=(), w_equity=0.0, corridor_reserve=None):
-    """Return list of site_ids funded by our plan."""
-    cand = s[(s[f"cls_{sc}"] == "Mandate") & ~s.site_id.isin(exclude)]
-    if cand.empty:
-        return []
-    srv = cand[f"served_{sc}"]
-    acc = cand.new_access_evs
-    benefit = w_energy * srv / max(srv.mean(), 1e-9) + (1 - w_energy) * acc / max(acc.mean(), 1e-9)
-    benefit = benefit * (1 + w_equity * cand.aspirational.astype(float))   # optional priority for Aspirational Districts
-    cost = cand[f"vgf_{sc}"]
-    prob = pulp.LpProblem("plan", pulp.LpMaximize)
-    x = {i: pulp.LpVariable(f"x_{i}", cat="Binary") for i in cand.site_id}
-    prob += pulp.lpSum(benefit.loc[k] * x[i] for k, i in zip(cand.index, cand.site_id))
-    prob += pulp.lpSum(cost.loc[k] * x[i] for k, i in zip(cand.index, cand.site_id)) <= budget
-    # policy choice: reserve a share of the budget for expressway coverage (MoP guidelines: chargers at regular spacing on highways)
-    if corridor_reserve is None:
-        corridor_reserve = cfg().get("corridor_reserve", 0.0)
-    cor = cand[cand.kind == "corridor"]
-    if corridor_reserve > 0 and len(cor):
-        target = min(corridor_reserve * budget, cost.loc[cor.index].sum()) - cost.loc[cor.index].max()
-        if target > 0:
-            prob += pulp.lpSum(cost.loc[k] * x[i] for k, i in zip(cor.index, cor.site_id)) >= target
-    for i in force:
-        if i in x:
-            prob += x[i] == 1
-    prob.solve(pulp.PULP_CBC_CMD(msg=0, timeLimit=20))
-    return [i for i, v in x.items() if (v.value() or 0) > 0.5]
-
-
-def ratio_plan(s, budget):
-    """Return list of (site_id, cost) funded by the EV-per-charger ratio rule."""
-    dd = pd.read_csv(PROC / "district_demand.csv").sort_values("evs_per_charger", ascending=False)
-    cost = A("station_capex") * A("baseline_subsidy_share")
-    towns = s[s.kind == "town"].sort_values("pop", ascending=False)
-    queues = {d: list(towns[towns.district == d].site_id) for d in dd.district}
-    chosen, spent = [], 0.0
-    while spent + cost <= budget and any(queues.values()):
-        for d in dd.district:
-            if queues[d] and spent + cost <= budget:
-                chosen.append(queues[d].pop(0))
-                spent += cost
-    return chosen, cost
-
-
-def compare(s, budget, sc="base", w_energy=0.5, exclude=(), force=(), w_equity=0.0, corridor_reserve=None):
-    ours = optimise(s, budget, sc, w_energy, exclude, force, w_equity, corridor_reserve)
-    naive, unit = ratio_plan(s, budget)
-    si = s.set_index("site_id")
-    o, n = si.loc[ours], si.loc[naive]
-    wasted = n[n[f"cls_{sc}"].isin(["Market", "Covered"])]
-    extra = n[n[f"cls_{sc}"] == "Mandate"]          # ratio-plan sites that would NOT exist without public money
-    new_towns = set(o[o.kind == "town"].index) - set(n.index)
-    return dict(
-        budget_cr=budget / 1e7, scenario=sc, ours=ours, naive=naive,
-        ours_spent_cr=float(o[f"vgf_{sc}"].sum() / 1e7), naive_spent_cr=len(naive) * unit / 1e7,
-        naive_wasted_cr=len(wasted) * unit / 1e7,
-        wasted_per_100=100 * len(wasted) / max(len(naive), 1),
-        ours_sites=len(ours), naive_sites=len(naive),
-        ours_towns=int((o.kind == "town").sum()), ours_corridor=int((o.kind == "corridor").sum()),
-        new_towns=len(new_towns),
-        # additional = charging that would not exist without the public money (Market/Covered sites happen anyway)
-        ours_extra_kwh=float(o[f"served_{sc}"].sum()),
-        naive_extra_kwh=float(extra[f"served_{sc}"].sum()),
-        ours_new_access=float(o.new_access_evs.sum()),
-        naive_new_access=float(extra.new_access_evs.sum()),
-        naive_gross_kwh=float(n[f"served_{sc}"].sum()),
-        ours_aspirational_share=float(o[o.aspirational][f"vgf_{sc}"].sum() / max(o[f"vgf_{sc}"].sum(), 1)),
-        naive_aspirational_share=float(n.aspirational.mean()) if len(n) else 0.0,
-    )
+ALL_CASES = [k for k in stress_cases() if k != "base"]
 
 
 def main():
-    s = load_sites()
+    s = pd.read_csv(PROC / "sites_viability.csv")
     budget = cfg()["default_budget_crore"] * 1e7
-    results = {sc: compare(s, budget, sc) for sc in SCENARIOS}
-    # a site is "recommended" in a scenario if the market will build it (Market) or our plan funds it
-    count = pd.Series(0, index=s.site_id)
+
+    # ---- default plan in each demand scenario (same settings) -> actions per scenario + no-regret groups
+    plans, views, summ = {}, {}, {}
     for sc in SCENARIOS:
-        rec = set(results[sc]["ours"]) | set(s.loc[s[f"cls_{sc}"] == "Market", "site_id"])
-        count.loc[list(rec)] += 1
-        s[f"action_{sc}"] = np.where(s.site_id.isin(results[sc]["ours"]), "Fund",
-                                     np.where(s[f"cls_{sc}"] == "Market", "Enable", "Not now"))
-    s["scenario_count"] = s.site_id.map(count).fillna(0).astype(int)
-    s["group"] = s.scenario_count.map({3: "Build now", 2: "Depends on assumptions", 1: "Wait and watch", 0: ""})
-    s["in_our_plan"] = s.site_id.isin(results["base"]["ours"])
-    s["in_naive_plan"] = s.site_id.isin(results["base"]["naive"])
+        plans[sc] = P.make_plan(s, budget, sc)
+        views[sc] = P.plan_view(s, plans[sc])
+        summ[sc] = P.summarise(views[sc], plans[sc])
+        s[f"action_{sc}"] = views[sc].action.values
+        s[f"support_{sc}"] = views[sc].support_allocated.values
+    rec = sum(s[f"action_{sc}"].isin(["Fund", "Invite"]).astype(int) for sc in SCENARIOS)
+    s["scenario_count"] = rec
+    s["group"] = rec.map({3: "Build now", 2: "Depends on assumptions", 1: "Wait and watch", 0: ""})
+    s["in_plan_base"] = s.action_base == "Fund"
+    flat, unit = P.flat_grant_ratio_plan(s, budget)
+    s["in_flat_ratio_plan"] = s.site_id.isin(flat)
     s.to_csv(PROC / "sites.csv", index=False)
 
-    b = results["base"]
+    # ---- fair comparison (base), with the private-entry assumption at 100% and 50%
+    comp = {}
+    for pe in (1.0, 0.5):
+        df, _ = P.comparison(s, budget, "base", private_entry=pe, plan=plans["base"])
+        comp[str(pe)] = df.reset_index(names="rule").to_dict(orient="records")
+    write_json("comparison.json", {"budget_cr": budget / 1e7, "by_private_entry": comp,
+                                   "note": ("All simple rules use the same eligible candidates (Mandate, capital-only) and the same "
+                                            "site-specific support as our optimiser. The flat-grant ratio rule gives Rs 45 lakh to the "
+                                            "largest towns of the districts with most EVs per listed charger. 'Additional' energy counts "
+                                            "Mandate sites fully, Market sites by (1 - private entry) and already-served sites as zero.")})
+
+    # ---- stress test of the FIXED default plan, and the robust alternative
+    fixed = P.fixed_plan_stress(s, plans["base"]["chosen"], ALL_CASES)
+    robust = P.make_plan(s, budget, "base", mode="robust")
+    rv = P.plan_view(s, robust)
+    robust_stress = P.fixed_plan_stress(s, robust["chosen"], ALL_CASES)
+    write_json("stress.json", {
+        "budget_cr": budget / 1e7,
+        "cases": {k: c["label"] for k, c in stress_cases().items()},
+        "default_plan": {"summary": summ["base"], "by_case": fixed.to_dict(orient="records")},
+        "robust_plan": {"summary": P.summarise(rv, robust), "cases_used": robust["cases"],
+                        "by_case": robust_stress.to_dict(orient="records"), "chosen": robust["chosen"]},
+    })
+
+    # ---- equity frontier: what extra priority for Aspirational Districts costs in energy and access.
+    # Measured in sites and first-time access (a money share is misleading because small sites are cheap).
+    fr = []
+    for cap_only in (True, False):
+        for w in [0, 0.5, 1, 2, 4]:
+            p = P.make_plan(s, budget, "base", w_equity=w, capital_only=cap_only)
+            m = P.summarise(P.plan_view(s, p), p)
+            fr.append(dict(w_equity=w, capital_only=cap_only, status=m["status"], sites=m["sites"], energy=m["energy"],
+                           access=m["access"], asp_sites=m["asp_sites"], asp_access_share=m["asp_access_share"]))
+    asp = s[s.aspirational]
+    write_json("frontier.json", {"runs": fr, "aspirational_sites": int(len(asp)),
+                                 "aspirational_by_class": asp.cls_base.value_counts().to_dict(),
+                                 "aspirational_redesign": int(((asp.cls_base == "Mandate") & (asp.operating_gap_base > 0)).sum())})
+
+    # ---- budget curve: what each extra crore buys
+    bc = []
+    for b in [2, 4, 6, 8, 10, 12, 15, 20, 25, 30]:
+        p = P.make_plan(s, b * 1e7, "base")
+        m = P.summarise(P.plan_view(s, p), p)
+        bc.append(dict(budget_cr=b, sites=m["sites"], energy=m["energy"], access=m["access"], spent_cr=m["spent_cr"],
+                       status=m["status"]))
+    write_json("budget_curve.json", bc)
+
+    # ---- headline (all numbers from the same default plan objects)
+    v = views["base"]
+    cg = P.corridor_gaps(s, v)
+    comp_df = pd.DataFrame(comp["1.0"]).set_index("rule")
+    flat_row = comp_df.loc[[r for r in comp_df.index if r.startswith("Flat-grant")][0]]
     headline = {
-        "budget_cr": b["budget_cr"],
-        "X_per_100": round(b["wasted_per_100"]),
-        "X_range": [round(results[sc]["wasted_per_100"]) for sc in SCENARIOS],
-        "naive_wasted_cr": b["naive_wasted_cr"],
-        "Y_new_towns": b["new_towns"],
-        "Y_range": [results[sc]["new_towns"] for sc in SCENARIOS],
-        "build_now": int((s.scenario_count == 3).sum()),
-        "build_now_fund": int(((s.scenario_count == 3) & (s.action_base == "Fund")).sum()),
-        "build_now_enable": int(((s.scenario_count == 3) & (s.action_base == "Enable")).sum()),
-        "depends": int((s.scenario_count == 2).sum()),
-        "wait": int((s.scenario_count == 1).sum()),
-        "market_sites": int((s.cls == "Market").sum()), "mandate_sites": int((s.cls == "Mandate").sum()),
-        "definition": ("Same budget and scenario for both plans. Ratio plan = capital subsidy for the largest towns "
-                       "in districts ranked by EVs per charger. X = share of ratio-plan money that goes to sites "
-                       "classed Market (profitable without subsidy) or Covered (already served). Y = towns funded "
-                       "by our plan that the ratio plan does not reach."),
-        "per_scenario": {sc: {k: v for k, v in r.items() if k not in ("ours", "naive")} for sc, r in results.items()},
+        "budget_cr": budget / 1e7,
+        "plan": summ["base"],
+        "per_scenario": summ,
+        "classes": {sc: s[f"cls_{sc}"].value_counts().to_dict() for sc in SCENARIOS},
+        "total_shortfall_cr": {sc: float(s[f"shortfall_{sc}"].sum() / 1e7) for sc in SCENARIOS},
+        "capital_eligible_shortfall_cr": {sc: float(s.loc[s[f"operating_gap_{sc}"] <= 0, f"shortfall_{sc}"].sum() / 1e7)
+                                          for sc in SCENARIOS},
+        "flat_rule": {"sites": int(flat_row.sites), "spent_cr": float(flat_row.spent_cr),
+                      "to_market_or_served_cr": float(flat_row.to_market_or_served_cr),
+                      "additional_energy": float(flat_row.additional_energy)},
+        "corridor_gaps": cg.to_dict(orient="records"),
+        "groups": {"build_now": int((rec == 3).sum()), "depends": int((rec == 2).sum()), "wait": int((rec == 1).sum())},
+        "fixed_plan_worst_case": fixed.sort_values("support_cr").iloc[-1].to_dict(),
     }
     write_json("headline.json", headline)
-    print(f"plan @ Rs {b['budget_cr']:.0f} cr: ours {b['ours_sites']} sites ({b['ours_towns']} towns, {b['ours_corridor']} expressway), "
-          f"ratio plan {b['naive_sites']} sites; X = {headline['X_per_100']} per 100 (range {headline['X_range']}); "
-          f"Y = {b['new_towns']} towns; groups: {headline['build_now']}/{headline['depends']}/{headline['wait']}")
+    b = summ["base"]
+    print(f"plan @ Rs {budget/1e7:.0f} cr (base): {b['sites']} sites ({b['towns']} towns, {b['corridor']} expressway), "
+          f"Rs {b['spent_cr']:.2f} cr, {b['energy']:,.0f} kWh/day (2028), {b['access']:,.0f} EV owners first access | "
+          f"flat-grant rule: {headline['flat_rule']['sites']} towns, Rs {headline['flat_rule']['to_market_or_served_cr']:.1f} cr "
+          f"of Rs {headline['flat_rule']['spent_cr']:.1f} cr to Market/served sites | groups {headline['groups']} | "
+          f"fixed plan worst case Rs {headline['fixed_plan_worst_case']['support_cr']:.1f} cr ({headline['fixed_plan_worst_case']['case']})")
 
 
 if __name__ == "__main__":

@@ -1,10 +1,15 @@
 {
+ "denominator": "official public stations in UP (2,326); each counted once",
  "official_total": 2326.0,
- "share_in_market_or_covered": 0.9328521598536588,
- "share_in_mandate": 0.0671478401463413,
- "mandate_sites_without_working_charger": 153,
- "mandate_sites": 177,
+ "in_market_sites": 645.5847939676017,
+ "in_covered_sites": 624.9684966630218,
+ "in_mandate_sites": 85.13995634184575,
+ "in_low_demand_sites": 0.0,
+ "outside_candidate_catchments": 970.3067530275307,
+ "mandate_sites_without_working_charger": 112,
+ "mandate_sites": 147,
  "fame2_up_approved": 937,
  "fame2_up_operational": 456,
- "fame2_source": "MHI Rajya Sabha USQ 3911 (27.03.2026)"
+ "fame2_statement": "456 of 937 approved FAME-II chargers in UP were reported operational (MHI, Rajya Sabha USQ 3911, data as on 1 Mar 2026). This is a programme statistic, not an uptime measure of all stations.",
+ "caveat": "Model-dependent: existing supply also helps decide the class, so this is a diagnostic, not independent validation."
 }

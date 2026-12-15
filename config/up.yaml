@@ -5,8 +5,8 @@ utm_epsg: 32644          # metric projection used for distances
 years: [2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036, 2037, 2038, 2039, 2040, 2041, 2042]
 plan_year: 2026          # year a recommended station opens
 tipping_years: [2026, 2027, 2028, 2029, 2030, 2031, 2032]
-default_budget_crore: 20
-corridor_reserve: 0.25    # share of the public budget reserved for expressway coverage (policy choice, slider in the app)
+default_budget_crore: 10
+corridor_max_gap_km: 100  # expressway rule: no stretch longer than this without a charger (policy choice, slider in the app)
 scenarios: [low, base, high]
 segments: ["2w", "3w", "4w"]
 # NITI Aayog Aspirational Districts in Uttar Pradesh (TEAM TO VERIFY against the official list)
