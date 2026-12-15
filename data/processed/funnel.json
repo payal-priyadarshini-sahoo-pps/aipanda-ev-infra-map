@@ -1,0 +1,14 @@
+{
+ "raw_by_source": {
+  "OCM": 1872,
+  "OSM": 24
+ },
+ "raw_total": 1896,
+ "valid_in_state": 53,
+ "unique_stations": 50,
+ "duplicates_removed": 3,
+ "high_trust": 0,
+ "medium_trust": 26,
+ "low_trust": 24,
+ "built": "2026-12-15 11:44"
+}

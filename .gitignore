@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.key
+.streamlit/secrets.toml
+data/raw/ocm_export/
+data/raw/fieldcheck_private*.csv

@@ -1,0 +1,51 @@
+station_id,name,operator,lat,lon,power_kw,power_known,sources,n_sources,n_records,status_bad,trust,trust_band,district
+CH-00000,Unnamed charger,,25.8275913,80.568888,15.0,False,OSM,1,1,False,0.4,low,Fatehpur
+CH-00001,FCS,,28.6680488,77.3739552,15.0,False,OSM,1,1,False,0.45,low,Ghaziabad
+CH-00002,FCS -2,AB,28.6699882,77.3792992,15.0,False,OSM,1,1,False,0.5,medium,Ghaziabad
+CH-00003,FCS,,28.6669889,77.3716593,15.0,False,OSM,1,1,False,0.45,low,Ghaziabad
+CH-00004,GBU- CHARGING STATION,AB,28.4245314,77.5209704,15.0,False,OSM,1,1,False,0.5,medium,Gautam Buddha Nagar
+CH-00005,BISRAKH FCS,AB,28.5747161,77.4453156,15.0,False,OSM,1,1,False,0.5,medium,Gautam Buddha Nagar
+CH-00006,BOTANICAL FCS,,28.5651948,77.3343937,15.0,False,OSM,1,1,False,0.45,low,Gautam Buddha Nagar
+CH-00007,ELECTRICITY HOUSE,,27.8943813,78.0735323,15.0,False,OSM,1,1,False,0.45,low,Aligarh
+CH-00008,Unnamed charger,,27.2708197,78.0407736,15.0,False,OSM,1,1,False,0.4,low,Agra
+CH-00009,Unnamed charger,Electriva,26.4783538,80.3149431,60.0,True,OSM,1,1,False,0.5,medium,Kanpur Nagar
+CH-00010,Unnamed charger,,29.1437683,78.2392668,15.0,False,OSM,1,1,False,0.4,low,Bijnor
+CH-00011,Unnamed charger,Ather energy,25.2815281,83.0032971,9.0,True,OSM,1,1,False,0.5,medium,Varanasi
+CH-00012,Unnamed charger,,29.5247059,77.7195645,15.0,False,OSM,1,1,False,0.4,low,Muzaffarnagar
+CH-00013,Unnamed charger,,28.5641298,77.333309,15.0,False,OSM,1,1,False,0.4,low,Gautam Buddha Nagar
+CH-00014,Unnamed charger,,27.54953225,77.75551375,15.0,False,OSM,1,2,False,0.4,low,Mathura
+CH-00015,Unnamed charger,Tata,28.319005750000002,77.55166550000001,15.0,False,OSM,1,2,False,0.45,low,Gautam Buddha Nagar
+CH-00016,Unnamed charger,,27.203849,78.1141208,15.0,False,OSM,1,1,False,0.4,low,Agra
+CH-00017,Unnamed charger,Adani,27.0572006,78.2727739,15.0,False,OSM,1,1,False,0.45,low,Agra
+CH-00018,Unnamed charger,Tajalli Tech Pvt Ltd,26.8887622,80.9460332,15.0,False,OSM,1,1,False,0.45,low,Lucknow
+CH-00019,Unnamed charger,,25.4161544,81.862514,15.0,False,OSM,1,1,False,0.4,low,Prayagraj
+CH-00020,Unnamed charger,EV charging station,26.5099261,80.2407412,15.0,False,OSM,1,1,False,0.45,low,Kanpur Nagar
+CH-00021,Unnamed charger,,28.5745564,77.3554084,15.0,False,OSM,1,1,False,0.4,low,Gautam Buddha Nagar
+CH-00022,Knowledge park,,28.46223750240044,77.49128580570192,2.5,True,OCM,1,1,False,0.45,low,Gautam Buddha Nagar
+CH-00023,Omaxe India Trade Centre,JIO BP Pulse (India),28.478099467287123,77.52147469500414,60.0,True,OCM,1,1,False,0.5,medium,Gautam Buddha Nagar
+CH-00024,Omaxe Connaught Place Mall,JIO BP Pulse (India),28.48878386342696,77.51396501181864,7.0,True,OCM,1,1,False,0.5,medium,Gautam Buddha Nagar
+CH-00025,Advant IT Park,,28.50091069973459,77.409924693363,60.0,True,OCM,1,1,False,0.45,low,Gautam Buddha Nagar
+CH-00026,Windsor IT Park,,28.544712416209663,77.3271934556941,180.0,True,OCM,1,1,False,0.45,low,Gautam Buddha Nagar
+CH-00027,Windsor Grand DC Charger,,28.54219545502093,77.34071382694901,240.0,True,OCM,1,1,False,0.45,low,Gautam Buddha Nagar
+CH-00028,DLF Mall Of India,,28.567208346058862,77.32153396083322,120.0,True,OCM,1,1,False,0.45,low,Gautam Buddha Nagar
+CH-00029,Wave One,,28.569778844167317,77.32328834017244,15.0,False,OCM,1,1,False,0.4,low,Gautam Buddha Nagar
+CH-00030,Savoy Suites Noida,,28.58017235100563,77.31546217299456,44.0,True,OCM,1,1,False,0.45,low,Gautam Buddha Nagar
+CH-00031,Asli Pappu Dhaba,,27.816316212144997,77.42763146414052,24.0,True,OCM,1,1,False,0.55,medium,Mathura
+CH-00032,Asli Pappu Dhaba (2),Statiq (IN),27.824045815012802,77.42540657118991,120.0,True,OCM,1,2,False,0.6,medium,Mathura
+CH-00033,Kosi Gulshan Dhaba,Statiq (IN),27.829224383124156,77.42106579590018,30.0,True,OCM,1,1,False,0.6,medium,Mathura
+CH-00034,Krishna Valley Vrindavan,,27.57529195154285,77.61453111592505,7.0,True,OCM,1,1,False,0.55,medium,Mathura
+CH-00035,EESL Charging Station ,EESL (IN),28.58796762381138,77.35208697620214,22.0,True,OCM,1,1,False,0.6,medium,Gautam Buddha Nagar
+CH-00036,Berger Tower Charging Station,Statiq (IN),28.5745444478665,77.3134826809137,240.0,True,OCM,1,1,False,0.6,medium,Gautam Buddha Nagar
+CH-00037,MLCP Zone3 Captive Charging Station,,28.56991650768512,77.32208501201194,240.0,True,OCM,1,1,False,0.55,medium,Gautam Buddha Nagar
+CH-00038,Savoy Suites Charging Station,Statiq (IN),28.464612993216704,77.50846718859088,240.0,True,OCM,1,1,False,0.6,medium,Gautam Buddha Nagar
+CH-00039,"Mercedes Benz Silver Arrows, Noida",Chargezone (India),28.596229451349316,77.33062463881606,90.0,True,OCM,1,1,False,0.6,medium,Gautam Buddha Nagar
+CH-00040,Mahalaxmi EV Charging STATION,,28.54753,77.44491,16.4,True,OCM,1,1,False,0.55,medium,Gautam Buddha Nagar
+CH-00041,Mansavi SuperCharge Point,,28.455186365944098,77.5035852134958,30.0,True,OCM,1,1,False,0.55,medium,Gautam Buddha Nagar
+CH-00042,GLIDA LOHIA PARK,GE WattStation (No longer active),26.85721068820618,80.98223515437166,960.0,True,OCM,1,1,False,0.6,medium,Lucknow
+CH-00043,GLIDA JANESHWAR MISHRA PARK ,GE WattStation (No longer active),26.837999215582457,80.98672704173009,10800.0,True,OCM,1,1,False,0.6,medium,Lucknow
+CH-00044,Statiq Jaypee Agra,Statiq (IN),27.153405340639026,78.07073593311952,240.0,True,OCM,1,1,False,0.65,medium,Agra
+CH-00045,Tata Power Yamuna Expressway Mathura Exit LHS,Tata Power,27.55039596637711,77.75506264207092,360.0,True,OCM,1,1,False,0.65,medium,Mathura
+CH-00046,Tata PowerYamuna Expressway Mathura RHS,Tata Power,27.61204701128193,77.74185073192439,480.0,True,OCM,1,1,False,0.65,medium,Mathura
+CH-00047,Tata Power Hotel Elite,Tata Power,26.838270570472844,80.85377711286401,30.0,True,OCM,1,1,False,0.65,medium,Lucknow
+CH-00048,Bundelkhand Expressway Chitrakoot Toll,Adani Gas-EV (TR),25.252444564396335,80.74364419320561,606.4,True,OCM,1,1,False,0.65,medium,Banda
+CH-00049,Bundelkhand Expressway 188 Km Rest Area,Adani Gas-EV (TR),26.33694245728,79.37007254737911,609.9,True,OCM,1,1,False,0.65,medium,Jalaun

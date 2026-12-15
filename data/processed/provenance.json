@@ -1,0 +1,100 @@
+[
+ {
+  "layer": "Chargers (OpenStreetMap)",
+  "source": "OpenStreetMap via Overpass API",
+  "date": "2026-12-15",
+  "licence": "ODbL",
+  "type": "measured"
+ },
+ {
+  "layer": "Chargers (Open Charge Map)",
+  "source": "openchargemap.io API",
+  "date": "2026-12-15",
+  "licence": "CC BY 4.0",
+  "type": "measured"
+ },
+ {
+  "layer": "Chargers (official district counts)",
+  "source": "MoP data via MHI Rajya Sabha USQ 2319 (08.08.2025): 2,326 public chargers in UP by district; unmapped ones placed at OSM fuel stations of the district",
+  "date": "2025-08-01",
+  "licence": "Government of India",
+  "type": "measured (count) / modelled (location)"
+ },
+ {
+  "layer": "Charger reliability",
+  "source": "MHI Rajya Sabha USQ 3911 (27.03.2026): UP FAME-II 456 operational of 937 approved = 49%",
+  "date": "2026-03-01",
+  "licence": "Government of India",
+  "type": "measured"
+ },
+ {
+  "layer": "Chargers (team lists)",
+  "source": "Operator apps, collected by team",
+  "date": "see files",
+  "licence": "own collection",
+  "type": "measured"
+ },
+ {
+  "layer": "EV registrations",
+  "source": "PROXY: state totals in assumptions.csv split by population and density",
+  "date": "",
+  "licence": "public",
+  "type": "assumed"
+ },
+ {
+  "layer": "District boundaries",
+  "source": "geoBoundaries gbOpen IND ADM2",
+  "date": "",
+  "licence": "ODbL 1.0",
+  "type": "measured"
+ },
+ {
+  "layer": "District population",
+  "source": "Census 2011 (via Wikipedia list of UP districts)",
+  "date": "2011",
+  "licence": "CC BY-SA",
+  "type": "measured"
+ },
+ {
+  "layer": "Towns and cities",
+  "source": "OpenStreetMap place=city/town",
+  "date": "2026-12-15",
+  "licence": "ODbL",
+  "type": "measured"
+ },
+ {
+  "layer": "Expressways",
+  "source": "OpenStreetMap highway=motorway",
+  "date": "2026-12-15",
+  "licence": "ODbL",
+  "type": "measured"
+ },
+ {
+  "layer": "Substations",
+  "source": "OpenStreetMap power=substation",
+  "date": "2026-12-15",
+  "licence": "ODbL",
+  "type": "measured"
+ },
+ {
+  "layer": "Fuel / bus stations",
+  "source": "OpenStreetMap",
+  "date": "2026-12-15",
+  "licence": "ODbL",
+  "type": "measured"
+ },
+ {
+  "layer": "Demand, profit, subsidy, tipping year",
+  "source": "Our model (pipeline p2-p5)",
+  "date": "2026-12-15",
+  "licence": "own",
+  "type": "modelled"
+ },
+ {
+  "layer": "Costs, tariffs, usage, growth",
+  "source": "config/assumptions.csv (each row has a source column)",
+  "date": "",
+  "licence": "",
+  "type": "assumed"
+ }
+]
