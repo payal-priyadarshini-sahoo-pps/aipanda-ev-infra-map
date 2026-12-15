@@ -1,11 +1,11 @@
 [theme]
 base = "light"
-primaryColor = "#0f9d74"
-backgroundColor = "#f6f7f9"
-secondaryBackgroundColor = "#eef1f5"
+primaryColor = "#141414"
+backgroundColor = "#eceef0"
+secondaryBackgroundColor = "#f3f4f5"
 textColor = "#0f172a"
-font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-baseRadius = "10px"
+font = "Manrope:https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+baseRadius = "12px"
 
 [client]
 toolbarMode = "minimal"
