@@ -16,20 +16,12 @@ sys.path.insert(0, str(ROOT / "app"))
 from common import PROC, CONFIG  # noqa: E402
 import p5_optimise as opt  # noqa: E402
 from sitefile import site_file_html  # noqa: E402
+from ui import (CSS, COL, PLOTLY_LAYOUT, header, banner, kpi_row, hero, section, compare_table,  # noqa: E402
+                group_cards, legend, steps_html, chip)
 
-st.set_page_config(page_title="EV Infra Map India - Market vs Mandate", page_icon="⚡", layout="wide")
-
-COL = {"Market": "#2b6cb0", "Mandate": "#dd6b20", "Covered": "#a0aec0",
-       "Build now": "#2f855a", "Depends on assumptions": "#d69e2e", "Wait and watch": "#a0aec0", "": "#cbd5e0",
-       "ours": "#2f855a", "naive": "#c53030", "high": "#2f855a", "medium": "#d69e2e", "low": "#c53030"}
-
-st.markdown("""<style>
- .block-container {padding-top: 1.2rem;}
- .hero {background:#0b6e4f; color:#fff; border-radius:10px; padding:16px 20px; margin-bottom:10px;}
- .hero .big {font-size:2.2rem; font-weight:800; line-height:1.1;}
- .hero p {margin:4px 0 0; font-size:1.05rem;}
- .note {background:#fff5e5; border-left:4px solid #9a5b00; padding:8px 12px; border-radius:4px; font-size:0.92rem;}
-</style>""", unsafe_allow_html=True)
+st.set_page_config(page_title="EV Infra Map · Market vs Mandate", page_icon="⚡", layout="wide",
+                   initial_sidebar_state="expanded")
+st.markdown(CSS, unsafe_allow_html=True)
 
 
 # ------------------------------------------------------------------ data
@@ -42,7 +34,8 @@ def load():
     d["geometry"] = d.geometry.simplify(0.01, preserve_topology=True)
     d = d.merge(dd[["district", "evs_base", "chargers_all", "evs_per_charger", "stock_source"]], on="district")
     rd = lambda n: json.loads((PROC / n).read_text(encoding="utf-8"))  # noqa: E731
-    return s, ch, d, dd, rd("funnel.json"), rd("headline.json"), rd("provenance.json"), rd("fieldcheck_summary.json"), rd("demand_meta.json")
+    return (s, ch, d, dd, rd("funnel.json"), rd("headline.json"), rd("provenance.json"), rd("fieldcheck_summary.json"),
+            rd("demand_meta.json"), rd("lookback.json"), rd("sensitivity.json"))
 
 
 @st.cache_data
@@ -51,225 +44,312 @@ def run_compare(budget_cr, sc, w_energy, w_equity, exclude, force, reserve):
     return opt.compare(s, budget_cr * 1e7, sc, w_energy, list(exclude), list(force), w_equity, reserve)
 
 
-s, ch, districts, dd, funnel, headline, prov, fieldcheck, meta = load()
+s, ch, districts, dd, funnel, headline, prov, fieldcheck, meta, lb, sens = load()
 proxy = meta["stock_source"] != "VAHAN"
 
-# ------------------------------------------------------------------ sidebar
+# ------------------------------------------------------------------ sidebar (control panel)
 with st.sidebar:
-    st.markdown("### ⚡ EV Infra Map India")
-    st.caption("Market vs Mandate · Uttar Pradesh pilot · Team AIPANDA")
+    st.markdown("<div class='sb-brand'><span class='logo'>⚡</span><div><b>EV Infra Map</b>"
+                "<small>Planning console · Uttar Pradesh</small></div></div>", unsafe_allow_html=True)
+    st.markdown("<div class='sb-h'>Budget & scenario</div>", unsafe_allow_html=True)
     budget = st.slider("Public budget (₹ crore)", 5, 100, int(headline["budget_cr"]), step=5)
-    sc = st.radio("Demand scenario", ["low", "base", "high"], index=1, horizontal=True)
-    w_energy = st.slider("Priority: new access ⟷ energy served", 0.0, 1.0, 0.5, 0.1,
+    sc = st.segmented_control("Demand scenario", ["low", "base", "high"], default="base",
+                              format_func=str.title) or "base"
+    st.markdown("<div class='sb-h'>Policy priorities</div>", unsafe_allow_html=True)
+    w_energy = st.slider("New access ⟷ energy served", 0.0, 1.0, 0.5, 0.1,
                          help="0 = maximise EV owners who get their first nearby charger; 1 = maximise kWh delivered")
-    w_equity = st.slider("Extra priority for Aspirational Districts", 0.0, 1.0, 0.0, 0.25)
-    reserve = st.slider("Budget reserved for expressways (%)", 0, 60, 25, 5,
+    w_equity = st.slider("Weight for Aspirational Districts", 0.0, 1.0, 0.0, 0.25)
+    reserve = st.slider("Reserved for expressways (%)", 0, 60, 25, 5,
                         help="Policy choice: chargers at regular spacing on highways (MoP guidelines)") / 100
-    st.divider()
-    st.markdown("**Officer override**")
+    st.markdown("<div class='sb-h'>Officer override</div>", unsafe_allow_html=True)
     names = s.set_index("site_id")["name"].to_dict()
-    label = lambda i: f"{names[i]} ({i})"  # noqa: E731
-    exclude = st.multiselect("Remove sites (e.g. no land / no grid)", list(s.site_id), format_func=label)
-    force = st.multiselect("Keep sites (already committed)", list(s[s[f"cls_{sc}"] == "Mandate"].site_id), format_func=label)
-    st.divider()
+    label = lambda i: f"{names[i]} · {i}"  # noqa: E731
+    exclude = st.multiselect("Remove sites", list(s.site_id), format_func=label, placeholder="No land / no grid…")
+    force = st.multiselect("Lock in sites", list(s[s[f"cls_{sc}"] == "Mandate"].site_id), format_func=label,
+                           placeholder="Already committed…")
+    st.markdown("<div class='sb-h'>Display</div>", unsafe_allow_html=True)
     online_tiles = st.toggle("Background map (needs internet)", value=True)
+    st.markdown("<div class='sb-foot'>Team AIPANDA · IIT Bombay</div>", unsafe_allow_html=True)
 
 res = run_compare(budget, sc, w_energy, w_equity, tuple(exclude), tuple(force), reserve)
 default = run_compare(budget, sc, w_energy, w_equity, (), (), reserve)
 ours, naive = set(res["ours"]), set(res["naive"])
+cls = s[f"cls_{sc}"]
+n_market, n_mandate, n_covered = int((cls == "Market").sum()), int((cls == "Mandate").sum()), int((cls == "Covered").sum())
 
+# ------------------------------------------------------------------ header
+st.markdown(header(budget, sc, proxy), unsafe_allow_html=True)
 if proxy:
-    st.markdown("<div class='note'><b>Data status:</b> UP EV totals by segment come from VAHAN-based reports; the split across districts "
-                "is <b>estimated</b> from population and density until district-level VAHAN data is added. Charger counts are official "
-                "(Ministry of Power, 75 districts). Costs, tariffs and usage are sourced assumptions listed in Data &amp; methods.</div>",
-                unsafe_allow_html=True)
+    st.markdown(banner(
+        "<b>Data status.</b> State EV totals come from VAHAN-based reports; the district split is <b>estimated</b> from "
+        "population and density until district-level VAHAN data is added. Charger counts are official (Ministry of Power, "
+        "75 districts). Costs and tariffs are sourced assumptions — see <i>Data &amp; methods</i>."), unsafe_allow_html=True)
 
 tab_over, tab_map, tab_plan, tab_file, tab_data = st.tabs(["Overview", "Map", "Budget planner", "Site file", "Data & methods"])
 
 # ------------------------------------------------------------------ overview
 with tab_over:
-    x100 = round(res["wasted_per_100"])
-    st.markdown(f"""<div class='hero'><div class='big'>₹{x100} of every ₹100</div>
-    <p>that a ratio-based plan spends would go to sites the private market already serves or will build.
-    With the same ₹{budget} crore, Market vs Mandate funds <b>{res['ours_sites']} sites</b>, including
-    <b>{res['new_towns']} towns</b> the ratio plan never reaches. <span style='opacity:.8'>({sc} scenario)</span></p></div>""",
-                unsafe_allow_html=True)
-    c = st.columns(5)
-    c[0].metric("Public chargers in UP (official)", f"{int(dd.chargers_official.sum()):,}", f"{funnel['unique_stations']} mapped points", delta_color="off")
-    c[1].metric("EVs in UP (2025)", f"{dd[f'stock_2w_{sc}'].sum() + dd[f'stock_3w_{sc}'].sum() + dd[f'stock_4w_{sc}'].sum():,.0f}", "VAHAN-based total · district split estimated" if proxy else "VAHAN by district", delta_color="off")
-    c[2].metric("Candidate sites", f"{len(s):,}", f"{(s.kind=='corridor').sum()} on expressways", delta_color="off")
-    c[3].metric("Market sites (no subsidy needed)", f"{(s[f'cls_{sc}']=='Market').sum():,}")
-    c[4].metric("Mandate sites (need support)", f"{(s[f'cls_{sc}']=='Mandate').sum():,}")
+    st.markdown(hero(round(res["wasted_per_100"]), budget, res, sc), unsafe_allow_html=True)
 
-    lb = json.loads((PROC / "lookback.json").read_text(encoding="utf-8"))
-    st.subheader("Reality check: what happened to past public charging")
-    r1, r2, r3 = st.columns(3)
-    r1.metric("FAME-II chargers in UP actually working", f"{100*lb['fame2_up_operational']/lb['fame2_up_approved']:.0f}%",
-              f"{lb['fame2_up_operational']} of {lb['fame2_up_approved']} approved", delta_color="off")
-    r2.metric("Today's chargers in areas the market already serves", f"{100*lb['share_in_market_or_covered']:.0f}%",
-              "Market or Covered sites (model)", delta_color="off")
-    r3.metric("Mandate sites with no working charger nearby", f"{lb['mandate_sites_without_working_charger']} of {lb['mandate_sites']}",
-              "where public money is really needed", delta_color="off")
-    st.caption(f"Sources: {lb['fame2_source']}; MoP district counts via MHI USQ 2319 (01.08.2025). MHI states no utilisation assessment of installed chargers has been done.")
+    evs = dd[f"stock_2w_{sc}"].sum() + dd[f"stock_3w_{sc}"].sum() + dd[f"stock_4w_{sc}"].sum()
+    st.markdown(kpi_row([
+        ("EVs on UP roads", f"{evs/1e5:,.1f} lakh", "VAHAN total · district split estimated" if proxy else "VAHAN by district", None),
+        ("Public chargers (official)", f"{int(dd.chargers_official.sum()):,}", f"{funnel['unique_stations']} mapped to exact points", None),
+        ("Candidate sites assessed", f"{len(s):,}", f"{(s.kind == 'corridor').sum()} on expressways", None),
+        ("Market — no subsidy needed", f"{n_market}", "private operators profit", COL["Market"]),
+        ("Mandate — need support", f"{n_mandate}", f"₹{s.loc[cls == 'Mandate', f'vgf_{sc}'].sum()/1e7:,.1f} cr to fund all", COL["Mandate"]),
+    ]), unsafe_allow_html=True)
 
-    st.subheader(f"Same budget, two plans (₹{budget} crore)")
-    comp = pd.DataFrame({
-        "Ratio-based plan": [res["naive_sites"], f"₹{res['naive_spent_cr']:.1f} cr", f"₹{res['naive_wasted_cr']:.1f} cr",
-                             f"{res['naive_extra_kwh']:,.0f}", f"{res['naive_new_access']:,.0f}", f"{100*res['naive_aspirational_share']:.0f}%"],
-        "Market vs Mandate (ours)": [res["ours_sites"], f"₹{res['ours_spent_cr']:.1f} cr", "₹0.0 cr",
-                                     f"{res['ours_extra_kwh']:,.0f}", f"{res['ours_new_access']:,.0f}", f"{100*res['ours_aspirational_share']:.0f}%"],
-    }, index=["Sites funded", "Public money spent", "…spent where the market builds anyway",
-              "Extra charging that would not exist otherwise (kWh/day)", "EV owners gaining first nearby access",
-              "Share of money in Aspirational Districts"])
-    st.table(comp.astype(str))
-    g1, g2, g3 = st.columns(3)
-    grp = s.scenario_count
-    g1.metric("🟢 Build now (recommended in all 3 scenarios)", int((grp == 3).sum()))
-    g2.metric("🟡 Depends on assumptions (2 of 3)", int((grp == 2).sum()))
-    g3.metric("⚪ Wait and watch (1 of 3)", int((grp == 1).sum()))
-    st.caption("Recommended = the market will build it (Enable) or our plan funds it (Fund). " + headline["definition"])
+    left, right = st.columns([1.15, 1], gap="large")
+    with left:
+        st.markdown(section("Same budget, two plans", f"₹{budget} crore · {sc} scenario"), unsafe_allow_html=True)
+        st.markdown(compare_table(res), unsafe_allow_html=True)
+    with right:
+        st.markdown(section("Who should build where", "Every candidate site, by 10-year operator profit"), unsafe_allow_html=True)
+        fig = go.Figure()
+        for k, v in (("Market", n_market), ("Mandate", n_mandate), ("Covered", n_covered)):
+            fig.add_bar(y=[""], x=[v], name=k, orientation="h", marker_color=COL[k], text=[f"<b>{v}</b>  {k}" if v > 80 else f"<b>{v}</b>"],
+                        textposition="inside", insidetextanchor="middle", textangle=0, textfont=dict(color="white", size=13),
+                        hovertemplate=f"{k}: %{{x}} sites<extra></extra>")
+        fig.update_layout(**PLOTLY_LAYOUT, barmode="stack", height=96, showlegend=False,
+                          xaxis=dict(visible=False), yaxis=dict(visible=False), margin=dict(l=0, r=0, t=0, b=0))
+        st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+        st.markdown(legend([("Market", "operator profits — enable with permits"), ("Mandate", "needed but unprofitable — fund"),
+                            ("Covered", "already served")]), unsafe_allow_html=True)
+
+        grp = s.scenario_count
+        st.markdown(section("How certain is each site?", "Recommended across low / base / high demand"), unsafe_allow_html=True)
+        st.markdown(group_cards(int((grp == 3).sum()), int((grp == 2).sum()), int((grp == 1).sum())), unsafe_allow_html=True)
+
+    st.markdown(section("Reality check", "What happened to past public charging in UP"), unsafe_allow_html=True)
+    st.markdown(kpi_row([
+        ("FAME-II chargers actually working", f"{100*lb['fame2_up_operational']/lb['fame2_up_approved']:.0f}%",
+         f"{lb['fame2_up_operational']} of {lb['fame2_up_approved']} approved", COL["naive"]),
+        ("Today's chargers where market already serves", f"{100*lb['share_in_market_or_covered']:.0f}%",
+         "Market or Covered sites", COL["Mandate"]),
+        ("Mandate sites with no working charger", f"{lb['mandate_sites_without_working_charger']} / {lb['mandate_sites']}",
+         "where public money is really needed", COL["ours"]),
+    ]), unsafe_allow_html=True)
+    st.caption(f"Sources: {lb['fame2_source']}; MoP district counts via MHI USQ 2319 (01.08.2025). "
+               "MHI states no utilisation assessment of installed chargers has been done. " + headline["definition"])
 
 # ------------------------------------------------------------------ map
 with tab_map:
-    mode = st.radio("Show", ["Market vs Mandate", "No-regret groups", "Our plan vs ratio plan", "Chargers by trust"], horizontal=True)
-    m = folium.Map(location=[26.9, 80.6], zoom_start=7, tiles="OpenStreetMap" if online_tiles else None, control_scale=True)
+    mode = st.segmented_control("Layer", ["Market vs Mandate", "No-regret groups", "Our plan vs ratio plan", "Chargers by trust"],
+                                default="Market vs Mandate") or "Market vs Mandate"
+    mcol, side = st.columns([3.2, 1], gap="medium")
+    m = folium.Map(location=[26.9, 80.6], zoom_start=7, tiles=None, control_scale=True, prefer_canvas=True)
+    if online_tiles:
+        folium.TileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+                         attr="Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors", name="Light", max_zoom=16).add_to(m)
     vmax = districts.evs_per_charger.quantile(0.95)
     folium.GeoJson(
         districts[["district", "evs_base", "chargers_all", "evs_per_charger", "geometry"]].to_json(),
         name="Districts",
-        style_function=lambda f: {"fillColor": "#c53030", "color": "#718096", "weight": 0.6,
-                                  "fillOpacity": 0.05 + 0.35 * min(f["properties"]["evs_per_charger"] / vmax, 1)},
+        style_function=lambda f: {"fillColor": "#0b1f3a", "color": "#94a3b8", "weight": 0.7,
+                                  "fillOpacity": 0.03 + 0.22 * min(f["properties"]["evs_per_charger"] / vmax, 1)},
+        highlight_function=lambda f: {"weight": 2, "color": "#0f9d74"},
         tooltip=folium.GeoJsonTooltip(["district", "evs_base", "chargers_all", "evs_per_charger"],
                                       aliases=["District", "EVs", "Chargers listed", "EVs per charger"], localize=True),
     ).add_to(m)
 
     def popup(r):
-        tip = f"{int(r.tipping_year)}" if pd.notna(r.tipping_year) else "-"
-        return folium.Popup(f"<b>{r['name']}</b> ({r.site_id})<br>{r.district} · {r.area}<br>"
-                            f"Class: <b>{r[f'cls_{sc}']}</b> · Action: {r.get(f'action_{sc}', '')}<br>"
-                            f"Demand 2026: {r[f'demand_{sc}']:,.0f} kWh/day<br>Operator NPV: ₹{r[f'npv_{sc}']/1e5:,.1f} lakh<br>"
-                            f"Support (VGF): ₹{r[f'vgf_{sc}']/1e5:,.1f} lakh · ceiling ₹{r.vgf_ceiling/1e5:,.1f} lakh<br>"
-                            f"Tipping year: {tip} · Confidence: {r.confidence}<br>Group: {r.group or '-'}", max_width=320)
+        tip = f"{int(r.tipping_year)}" if pd.notna(r.tipping_year) else "—"
+        c = r[f"cls_{sc}"]
+        return folium.Popup(
+            f"<div style='font-family:Inter,Segoe UI,sans-serif;min-width:240px'>"
+            f"<div style='font-size:11px;color:#64748b'>{r.site_id} · {r.district} · {r.area}</div>"
+            f"<div style='font-size:15px;font-weight:700;margin:2px 0 6px'>{r['name']}</div>"
+            f"<span style='background:{COL.get(c, '#999')};color:#fff;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:600'>{c}</span>"
+            f"<table style='margin-top:8px;font-size:12px;width:100%'>"
+            f"<tr><td style='color:#64748b'>Demand 2026</td><td align=right><b>{r[f'demand_{sc}']:,.0f}</b> kWh/day</td></tr>"
+            f"<tr><td style='color:#64748b'>Operator NPV</td><td align=right><b>₹{r[f'npv_{sc}']/1e5:,.1f}</b> lakh</td></tr>"
+            f"<tr><td style='color:#64748b'>Support (VGF)</td><td align=right><b>₹{r[f'vgf_{sc}']/1e5:,.1f}</b> lakh</td></tr>"
+            f"<tr><td style='color:#64748b'>Auction ceiling</td><td align=right>₹{r.vgf_ceiling/1e5:,.1f} lakh</td></tr>"
+            f"<tr><td style='color:#64748b'>Profitable from</td><td align=right>{tip}</td></tr>"
+            f"<tr><td style='color:#64748b'>Confidence</td><td align=right>{r.confidence}</td></tr></table></div>",
+            max_width=320)
 
     if mode == "Chargers by trust":
         for _, r in ch.iterrows():
-            folium.CircleMarker([r.lat, r.lon], radius=6, color=COL[r.trust_band], fill=True, fill_opacity=0.9,
-                                tooltip=f"{r['name']} · trust {r.trust} ({r.trust_band}) · {r.sources}").add_to(m)
-        legend = "🟢 high trust · 🟡 medium · 🔴 low"
+            folium.CircleMarker([r.lat, r.lon], radius=6, color="white", weight=1.5, fill=True, fill_color=COL[r.trust_band],
+                                fill_opacity=0.95, tooltip=f"{r['name']} · trust {r.trust} ({r.trust_band}) · {r.sources}").add_to(m)
+        items = [(f"{b.title()} trust", COL[b], int((ch.trust_band == b).sum())) for b in ("high", "medium", "low")]
     else:
-        for _, r in s.iterrows():
+        shown = []
+        for _, r in s.sort_values(f"demand_{sc}").iterrows():
             if mode == "Market vs Mandate":
-                colour, show = COL.get(r[f"cls_{sc}"], "#999"), True
+                key, show = r[f"cls_{sc}"], True
             elif mode == "No-regret groups":
-                colour, show = COL.get(r.group if isinstance(r.group, str) else "", "#cbd5e0"), isinstance(r.group, str) and r.group != ""
+                key = r.group if isinstance(r.group, str) else ""
+                show = key != ""
             else:
                 show = r.site_id in ours or r.site_id in naive
-                colour = COL["ours"] if r.site_id in ours else COL["naive"]
+                key = "ours" if r.site_id in ours else "naive"
             if not show:
                 continue
+            shown.append(key)
             rad = 4 + min(r[f"demand_{sc}"] / 1500, 10)
-            folium.CircleMarker([r.lat, r.lon], radius=rad, color=colour, weight=1, fill=True, fill_opacity=0.8,
-                                tooltip=f"{r['name']} · {r[f'cls_{sc}']}", popup=popup(r)).add_to(m)
+            folium.CircleMarker([r.lat, r.lon], radius=rad, color="white", weight=1, fill=True, fill_color=COL.get(key, "#999"),
+                                fill_opacity=0.88, tooltip=f"{r['name']} · {r[f'cls_{sc}']}", popup=popup(r)).add_to(m)
         for _, r in ch.iterrows():
-            folium.CircleMarker([r.lat, r.lon], radius=2.5, color="#1a202c", fill=True, fill_opacity=1,
+            folium.CircleMarker([r.lat, r.lon], radius=2.5, color="#0b1f3a", fill=True, fill_opacity=1,
                                 tooltip=f"Existing charger: {r['name']}").add_to(m)
-        legend = {"Market vs Mandate": "🔵 Market (private will build) · 🟠 Mandate (needs support) · ⚪ Covered · ⚫ existing charger",
-                  "No-regret groups": "🟢 Build now · 🟡 Depends on assumptions · ⚪ Wait and watch",
-                  "Our plan vs ratio plan": f"🟢 Our plan ({len(ours)} sites) · 🔴 Ratio-based plan ({len(naive)} sites), same ₹{budget} crore"}[mode]
-    st.caption(legend + " · District shading = EVs per listed charger (darker = worse). Circle size = demand.")
-    st_folium(m, height=620, width="stretch", returned_objects=[])
+        keys = {"Market vs Mandate": ["Market", "Mandate", "Covered"],
+                "No-regret groups": ["Build now", "Depends on assumptions", "Wait and watch"],
+                "Our plan vs ratio plan": ["ours", "naive"]}[mode]
+        names_map = {"ours": "Our plan", "naive": "Ratio-based plan"}
+        items = [(names_map.get(k, k), COL[k], shown.count(k)) for k in keys] + [("Existing charger", "#0b1f3a", len(ch))]
+
+    with mcol:
+        st_folium(m, height=640, width="stretch", returned_objects=[])
+    with side:
+        st.markdown("<div class='card'><div class='card-h'>On the map</div>" + "".join(
+            f"<div class='leg-row'><span class='dot' style='background:{c}'></span><span>{n}</span><b>{v}</b></div>"
+            for n, c, v in items) + "</div>", unsafe_allow_html=True)
+        st.markdown("<div class='card'><div class='card-h'>How to read it</div><p class='muted'>"
+                    "Circle size = public charging demand.<br>District shading = EVs per listed charger (darker = more underserved)."
+                    "<br>Click any site for its numbers.</p></div>", unsafe_allow_html=True)
+        top = s[s.site_id.isin(ours)].nlargest(5, f"served_{sc}")
+        st.markdown("<div class='card'><div class='card-h'>Top funded sites</div>" + "".join(
+            f"<div class='top-row'><span>{r['name']}<small>{r.district}</small></span><b>{r[f'served_{sc}']:,.0f}<small>kWh/day</small></b></div>"
+            for _, r in top.iterrows()) + "</div>", unsafe_allow_html=True)
 
 # ------------------------------------------------------------------ planner
 with tab_plan:
-    st.subheader(f"Recommended plan: ₹{budget} crore · {sc} scenario")
     p = s[s.site_id.isin(ours)].copy()
     p["support_lakh"] = p[f"vgf_{sc}"] / 1e5
     p["ceiling_lakh"] = p.vgf_ceiling / 1e5
     p = p.sort_values("support_lakh")
-    cols = {"site_id": "Site", "name": "Name", "district": "District", "kind": "Type", "support_lakh": "Support ₹ lakh",
-            "ceiling_lakh": "Auction ceiling ₹ lakh", "tipping_year": "Profitable from", f"served_{sc}": "kWh/day served",
-            "new_access_evs": "EV owners gaining access", "group": "Group", "confidence": "Confidence"}
-    st.dataframe(p[list(cols)].rename(columns=cols).round(1), width="stretch", hide_index=True, height=380)
-    a, b, c3 = st.columns(3)
-    a.metric("Sites funded", res["ours_sites"], f"{res['ours_towns']} towns · {res['ours_corridor']} expressway points", delta_color="off")
-    b.metric("Budget used", f"₹{res['ours_spent_cr']:.1f} cr")
-    c3.metric("Extra charging (kWh/day)", f"{res['ours_extra_kwh']:,.0f}")
+    st.markdown(section("Recommended plan", f"₹{budget} crore · {sc} scenario · optimised for new access and energy served"),
+                unsafe_allow_html=True)
+    st.markdown(kpi_row([
+        ("Sites funded", f"{res['ours_sites']}", f"{res['ours_towns']} towns · {res['ours_corridor']} expressway points", COL["ours"]),
+        ("Budget committed", f"₹{res['ours_spent_cr']:.1f} cr", f"of ₹{budget} cr available", None),
+        ("Extra charging", f"{res['ours_extra_kwh']:,.0f}", "kWh/day that would not exist otherwise", None),
+        ("EV owners gaining access", f"{res['ours_new_access']:,.0f}", "first public charger nearby", None),
+    ]), unsafe_allow_html=True)
+
     if exclude or force:
         added = set(res["ours"]) - set(default["ours"])
         removed = set(default["ours"]) - set(res["ours"])
-        st.markdown("#### What the override changed")
-        st.write(f"Removed: {', '.join(label(i) for i in removed) or '-'}")
-        st.write(f"Added instead: {', '.join(label(i) for i in added) or '-'}")
-        st.write(f"Extra charging: {default['ours_extra_kwh']:,.0f} → {res['ours_extra_kwh']:,.0f} kWh/day · "
-                 f"new access: {default['ours_new_access']:,.0f} → {res['ours_new_access']:,.0f} EV owners")
-    st.download_button("Download plan (CSV)", p[list(cols)].rename(columns=cols).to_csv(index=False), f"plan_{budget}cr_{sc}.csv")
-    with st.expander(f"Market sites: {(s[f'cls_{sc}']=='Market').sum()} sites the private sector can build (no subsidy, enable with permits)"):
-        mk = s[s[f"cls_{sc}"] == "Market"].sort_values(f"npv_{sc}", ascending=False)
+        st.markdown(banner(
+            f"<b>Officer override applied.</b> Removed: {', '.join(label(i) for i in removed) or '—'}. "
+            f"Added instead: {', '.join(label(i) for i in added) or '—'}. "
+            f"Extra charging {default['ours_extra_kwh']:,.0f} → <b>{res['ours_extra_kwh']:,.0f}</b> kWh/day · "
+            f"new access {default['ours_new_access']:,.0f} → <b>{res['ours_new_access']:,.0f}</b> EV owners.", kind="info"),
+            unsafe_allow_html=True)
+
+    cols = {"site_id": "Site", "name": "Name", "district": "District", "kind": "Type", "support_lakh": "Support (₹ lakh)",
+            "ceiling_lakh": "Auction ceiling (₹ lakh)", "tipping_year": "Profitable from", f"served_{sc}": "kWh/day served",
+            "new_access_evs": "New access (EVs)", "group": "Group", "confidence": "Confidence"}
+    table = p[list(cols)].rename(columns=cols)
+    st.dataframe(
+        table, width="stretch", hide_index=True, height=420,
+        column_config={
+            "Support (₹ lakh)": st.column_config.ProgressColumn(format="₹%.1f", min_value=0,
+                                                                max_value=float(max(table["Support (₹ lakh)"].max(), 1))),
+            "Auction ceiling (₹ lakh)": st.column_config.NumberColumn(format="₹%.1f"),
+            "Profitable from": st.column_config.NumberColumn(format="%d"),
+            "kWh/day served": st.column_config.NumberColumn(format="%.0f"),
+            "New access (EVs)": st.column_config.NumberColumn(format="%.0f"),
+            "Name": st.column_config.TextColumn(width="medium"),
+            "Group": st.column_config.TextColumn(width="medium"),
+        })
+    d1, d2, _ = st.columns([1, 1, 3])
+    d1.download_button("⬇  Download plan (CSV)", table.to_csv(index=False), f"plan_{budget}cr_{sc}.csv", type="primary",
+                       width="stretch")
+    with st.expander(f"Market sites — {n_market} sites the private sector can build without subsidy"):
+        mk = s[cls == "Market"].sort_values(f"npv_{sc}", ascending=False)
         st.dataframe(mk[["site_id", "name", "district", "area", f"demand_{sc}", f"npv_{sc}", "hubs_needed"]]
-                     .rename(columns={f"demand_{sc}": "Demand kWh/day", f"npv_{sc}": "Operator NPV ₹", "hubs_needed": "Hubs needed"}).round(0),
-                     width="stretch", hide_index=True)
+                     .rename(columns={"site_id": "Site", "name": "Name", "district": "District", "area": "Area",
+                                      f"demand_{sc}": "Demand (kWh/day)", f"npv_{sc}": "Operator NPV (₹)", "hubs_needed": "Hubs needed"}),
+                     width="stretch", hide_index=True,
+                     column_config={"Demand (kWh/day)": st.column_config.NumberColumn(format="%.0f"),
+                                    "Operator NPV (₹)": st.column_config.NumberColumn(format="₹%.0f")})
 
 # ------------------------------------------------------------------ site file
 with tab_file:
     order = list(p.site_id) + [i for i in s.site_id if i not in ours]
-    pick = st.selectbox("Choose a site", order, format_func=label)
-    r = s.set_index("site_id").loc[pick].copy()
-    r["site_id"] = pick
-    page = site_file_html(r, sc, "VAHAN" if not proxy else "proxy (VAHAN pending)")
-    st.download_button("⬇ Download site file (open, then Print → Save as PDF)", page, f"site_file_{pick}.html", mime="text/html")
-    st.iframe(page, height=900)
+    a, b = st.columns([1, 2.4], gap="large")
+    with a:
+        pick = st.selectbox("Choose a site", order, format_func=label, help="Funded sites are listed first")
+        r = s.set_index("site_id").loc[pick].copy()
+        r["site_id"] = pick
+        c = r[f"cls_{sc}"]
+        tip = "Already profitable" if c == "Market" else ("—" if pd.isna(r.tipping_year) else f"{int(r.tipping_year)}")
+        st.markdown(
+            f"<div class='card'><div class='muted small'>{pick} · {r.district}</div>"
+            f"<div class='site-name'>{r['name']}</div>{chip(c, COL.get(c, '#999'))}"
+            f"{chip('In our plan', COL['ours']) if pick in ours else ''}"
+            f"<div class='mini-grid'>"
+            f"<div><small>Demand 2026</small><b>{r[f'demand_{sc}']:,.0f}</b><small>kWh/day</small></div>"
+            f"<div><small>Support needed</small><b>₹{r[f'vgf_{sc}']/1e5:,.1f}</b><small>lakh</small></div>"
+            f"<div><small>Profitable from</small><b>{tip}</b><small>&nbsp;</small></div>"
+            f"<div><small>Confidence</small><b>{r.confidence}</b><small>{int(r.scenario_count)} of 3 scenarios</small></div>"
+            f"</div></div>", unsafe_allow_html=True)
+        page = site_file_html(r, sc, "VAHAN" if not proxy else "proxy (VAHAN pending)")
+        st.download_button("⬇  Download site file", page, f"site_file_{pick}.html", mime="text/html", type="primary",
+                           width="stretch", help="Open the file, then Print → Save as PDF")
+    with b:
+        st.iframe(page, height=920)
 
 # ------------------------------------------------------------------ data & methods
 with tab_data:
-    l, rgt = st.columns(2)
+    st.markdown(section("Method in one minute", "From raw data to a fundable list of sites"), unsafe_allow_html=True)
+    st.markdown(steps_html([
+        ("Unified charger map", "OpenStreetMap + Open Charge Map + team lists, cleaned, duplicates merged, trust-scored."),
+        ("Real demand", "EV stock by district and segment → kWh/day of public charging, grown to 2030 in 3 scenarios."),
+        ("Gaps", "441 candidate sites (towns, cities, every 25 km on expressways) — demand vs trusted supply."),
+        ("Market vs Mandate", "10-year operator NPV. Profitable = Market (enable). Unprofitable = Mandate (fund)."),
+        ("Budget optimiser", "Integer programme picks Mandate sites for maximum access and energy within budget."),
+    ]), unsafe_allow_html=True)
+
+    l, rgt = st.columns(2, gap="large")
     with l:
-        st.subheader("From messy data to a trusted map")
-        steps = ["Raw records", "Inside the state", "Unique stations", "Medium or high trust", "High trust"]
-        vals = [funnel["raw_total"], funnel["valid_in_state"], funnel["unique_stations"],
-                funnel["high_trust"] + funnel["medium_trust"], funnel["high_trust"]]
-        fig = go.Figure(go.Funnel(y=steps, x=vals, marker_color="#0b6e4f"))
-        fig.update_layout(height=320, margin=dict(l=10, r=10, t=10, b=10))
-        st.plotly_chart(fig, width="stretch")
+        st.markdown(section("From messy data to a trusted map", "Charger records at each cleaning stage"), unsafe_allow_html=True)
+        st.markdown(kpi_row([
+            ("Raw records", f"{funnel['raw_total']:,}", "all sources", "#0b1f3a"),
+            ("Inside UP", f"{funnel['valid_in_state']:,}", "valid coordinates", "#17406b"),
+            ("Unique stations", f"{funnel['unique_stations']:,}", f"{funnel['duplicates_removed']} duplicates merged", "#0f9d74"),
+            ("Trusted", f"{funnel['high_trust'] + funnel['medium_trust']:,}", "medium or high trust", "#34c49a"),
+        ]), unsafe_allow_html=True)
         st.caption(f"Sources: {', '.join(f'{k} ({v})' for k, v in funnel['raw_by_source'].items())}")
     with rgt:
-        st.subheader("Field check: does the trust score match reality?")
+        st.markdown(section("Field check", "Does the trust score match reality?"), unsafe_allow_html=True)
         if fieldcheck.get("status") == "measured":
             fb = pd.DataFrame(fieldcheck["bands"]).T
             fig2 = go.Figure(go.Bar(x=fb.index, y=fb.working_pct, text=[f"{v:.0f}% (n={int(n)})" for v, n in zip(fb.working_pct, fb.n)],
-                                    marker_color=[COL.get(i, "#0b6e4f") for i in fb.index]))
-            fig2.update_layout(height=320, yaxis_title="% found working", margin=dict(l=10, r=10, t=10, b=10))
-            st.plotly_chart(fig2, width="stretch")
+                                    marker_color=[COL.get(i, "#0f9d74") for i in fb.index]))
+            fig2.update_layout(**PLOTLY_LAYOUT, height=320, yaxis_title="% found working", margin=dict(l=10, r=10, t=10, b=10))
+            st.plotly_chart(fig2, width="stretch", config={"displayModeBar": False})
         else:
-            st.info("Field check in progress: we are calling the 34 stations in data/processed/fieldcheck_sample.csv "
-                    "(every mapped charger + fuel stations in the big cities, to test the official 49% working rate).")
-    sens = json.loads((PROC / "sensitivity.json").read_text(encoding="utf-8"))
-    st.subheader("How sure are we? Sensitivity of the results (test V4)")
+            st.markdown("<div class='card'><div class='card-h'>In progress</div><p class='muted'>We are calling every station in "
+                        "<code>fieldcheck_sample.csv</code> (every mapped charger plus fuel stations in the big cities) to test the "
+                        "official 49% working rate. Results appear here automatically after the next rebuild.</p></div>",
+                        unsafe_allow_html=True)
+
     sv = pd.DataFrame(sens["runs"])
     piv = sv.pivot_table(index="label", columns="side", values="subsidy_cr")
     piv["swing"] = (piv["high"] - piv["low"]).abs()
     piv = piv.sort_values("swing")
     base_sub = sens["base"]["subsidy_cr"]
+    st.markdown(section("How sure are we?", f"Headline holds at ₹{sens['X_min']:.0f}–{sens['X_max']:.0f} of every ₹100 "
+                                            f"in all {len(sv)} test runs · most sensitive to {piv.index[-1].lower()}"),
+                unsafe_allow_html=True)
     fig3 = go.Figure()
-    fig3.add_bar(y=piv.index, x=piv["low"] - base_sub, base=base_sub, orientation="h", name="assumption at LOW value", marker_color="#2b6cb0")
-    fig3.add_bar(y=piv.index, x=piv["high"] - base_sub, base=base_sub, orientation="h", name="assumption at HIGH value", marker_color="#dd6b20")
-    fig3.add_vline(x=base_sub, line_dash="dot")
-    fig3.update_layout(barmode="overlay", height=360, xaxis_title="Total subsidy needed for all Mandate sites (₹ crore)",
-                       margin=dict(l=10, r=10, t=10, b=10), legend=dict(orientation="h", y=-0.25))
-    st.plotly_chart(fig3, width="stretch")
-    st.markdown(f"**Headline stays at ₹{sens['X_min']:.0f}–{sens['X_max']:.0f} of every ₹100 in all {len(sv)} test runs.** "
-                f"Mandate sites range {sv.mandate.min()}–{sv.mandate.max()}; the subsidy total is most sensitive to "
-                f"**{piv.index[-1].lower()}**, so that is the first number to pin down with real data.")
-    st.subheader("Where every layer comes from")
-    st.dataframe(pd.DataFrame(prov), width="stretch", hide_index=True)
-    st.subheader("Assumptions (low / base / high)")
-    st.dataframe(pd.read_csv(CONFIG / "assumptions.csv"), width="stretch", hide_index=True, height=300)
-    st.subheader("Method in one minute")
-    st.markdown("""
-1. **Unified charger map**: OpenStreetMap + Open Charge Map + team lists → cleaned, duplicates merged (≤50 m, or ≤150 m with matching name/operator) → trust score from number of sources, completeness, verification date and status.
-2. **Real demand**: EV stock by district and segment (VAHAN, or proxy) → kWh/day = vehicles × km/day × kWh/km × *public share* (the part people can't charge at home, by area type) → grown to 2030+ in low / base / high scenarios.
-3. **Gaps**: 441 candidate sites (every town and city + points every 25 km on expressways); demand vs trust-weighted existing supply in each catchment.
-4. **Market vs Mandate**: Huff-lite usage of a new hub → 10-year operator NPV. Needed + profitable = **Market** (enable, no subsidy). Needed + unprofitable = **Mandate** (subsidy = −NPV; auction ceiling = subsidy in the low scenario; tipping year = first year NPV ≥ 0).
-5. **Budget optimiser**: integer programme (PuLP/CBC) choosing Mandate sites to maximise new access and energy served within the budget; compared with a ratio-based plan at the same budget; run in 3 scenarios → no-regret groups.
+    fig3.add_bar(y=piv.index, x=piv["low"] - base_sub, base=base_sub, orientation="h", name="Assumption at low value",
+                 marker_color=COL["Market"])
+    fig3.add_bar(y=piv.index, x=piv["high"] - base_sub, base=base_sub, orientation="h", name="Assumption at high value",
+                 marker_color=COL["Mandate"])
+    fig3.add_vline(x=base_sub, line_dash="dot", line_color="#64748b")
+    fig3.update_layout(**PLOTLY_LAYOUT, barmode="overlay", height=380,
+                       xaxis_title="Total subsidy for all Mandate sites (₹ crore)",
+                       margin=dict(l=10, r=10, t=10, b=10), legend=dict(orientation="h", y=-0.22))
+    st.plotly_chart(fig3, width="stretch", config={"displayModeBar": False})
 
-*Code developed with AI assistance (Claude); data, assumptions, validation and design decisions by Team AIPANDA.*
-""")
+    with st.expander("Where every layer comes from"):
+        st.dataframe(pd.DataFrame(prov), width="stretch", hide_index=True)
+    with st.expander("All assumptions (low / base / high, with sources)"):
+        st.dataframe(pd.read_csv(CONFIG / "assumptions.csv"), width="stretch", hide_index=True, height=360)
+    st.caption("Code developed with AI assistance (Claude); data, assumptions, validation and design decisions by Team AIPANDA.")

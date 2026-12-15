@@ -21,7 +21,7 @@ def _txt(x, default="unnamed"):
 
 def site_file_html(r, scenario, data_source):
     e = html.escape
-    cls_colour = {"Market": "#2b6cb0", "Mandate": "#c05621", "Covered": "#718096"}.get(r.cls, "#333")
+    cls_colour = {"Market": "#3b6fd9", "Mandate": "#f08c00", "Covered": "#a3adbb"}.get(r.cls, "#333")
     action = {"Fund": "Fund through public support (VGF)", "Enable": "Enable private build (permits, land, grid)",
               "Not now": "Not in the current plan"}.get(r.get(f"action_{scenario}", ""), "")
     tip = (f"{_yr(r.tipping_year)} &middot; optimistic scenario: {_yr(r.tipping_high)} &middot; pessimistic: {_yr(r.tipping_low)}"
@@ -50,24 +50,41 @@ def site_file_html(r, scenario, data_source):
     ]
     trs = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in rows)
     why = "".join(f"<li>{e(str(r[f'reason_{i}']))}</li>" for i in (1, 2, 3) if isinstance(r.get(f"reason_{i}"), str))
+    kpis = [("Demand 2026", f"{r.demand_base:,.0f} kWh/day"),
+            ("Support needed", _inr(r.vgf_base) if r.cls == "Mandate" else "None"),
+            ("Profitable from", "Now" if r.cls == "Market" else _yr(r.tipping_year) if r.cls == "Mandate" else "&ndash;"),
+            ("Confidence", f"{e(str(r.confidence))} &middot; {int(r.scenario_count)}/3")]
+    strip = "".join(f"<div><small>{k}</small><b>{v}</b></div>" for k, v in kpis)
     return f"""<!DOCTYPE html><html><head><meta charset='utf-8'><title>Site file {e(str(r.site_id))}</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
- @page {{ size: A4; margin: 14mm; }}
- body {{ font-family: 'Segoe UI', Arial, sans-serif; color:#1b1f24; font-size: 10.5pt; margin: 0; padding: 10px; background:#fff; }}
- .top {{ display:flex; justify-content:space-between; border-bottom: 3px solid #0b6e4f; padding-bottom:6px; }}
- .k {{ color:#0b6e4f; font-weight:700; letter-spacing:1px; font-size:9pt; }}
- h1 {{ margin: 8px 0 2px; font-size: 20pt; }}
- .sub {{ color:#5b6470; margin-bottom: 10px; }}
- .badge {{ display:inline-block; color:#fff; background:{cls_colour}; padding:3px 10px; border-radius:12px; font-weight:700; font-size:10pt; }}
- table {{ width:100%; border-collapse: collapse; margin: 8px 0; }}
- th, td {{ border: 1px solid #d9dee4; padding: 5px 7px; text-align:left; vertical-align: top; }}
- th {{ background:#f1f4f7; width: 34%; font-weight:600; }}
- .why {{ background:#e8f4ef; border-left: 4px solid #0b6e4f; padding: 6px 12px; }}
- .foot {{ color:#5b6470; font-size: 8.5pt; border-top:1px solid #d9dee4; margin-top:10px; padding-top:6px; }}
+ @page {{ size: A4; margin: 12mm; }}
+ * {{ box-sizing: border-box; }}
+ body {{ font-family: Inter, 'Segoe UI', Arial, sans-serif; color:#0f172a; font-size: 10pt; margin: 0; padding: 22px 26px; background:#fff; }}
+ .top {{ display:flex; justify-content:space-between; align-items:center; font-size:8pt; letter-spacing:.12em; text-transform:uppercase;
+        color:#64748b; font-weight:700; padding-bottom:10px; border-bottom:1px solid #e6e9ef; }}
+ .top .brand {{ color:#0f9d74; }}
+ h1 {{ margin: 16px 0 4px; font-size: 22pt; font-weight:800; letter-spacing:-.02em; }}
+ .sub {{ color:#64748b; margin-bottom: 14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }}
+ .badge {{ display:inline-block; color:#fff; background:{cls_colour}; padding:3px 11px; border-radius:99px; font-weight:700; font-size:9pt; }}
+ .act {{ color:#0f172a; font-weight:600; }}
+ .strip {{ display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; margin: 4px 0 14px; }}
+ .strip div {{ background:#f6f7f9; border-radius:10px; padding:9px 11px; }}
+ .strip small {{ display:block; color:#64748b; font-size:7.5pt; text-transform:uppercase; letter-spacing:.06em; font-weight:600; }}
+ .strip b {{ display:block; font-size:12.5pt; font-weight:800; margin-top:2px; }}
+ .why {{ background:#ecf8f3; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }}
+ .why b {{ color:#0b6e52; }}
+ .why ol {{ margin: 6px 0 0; padding-left: 18px; }} .why li {{ margin: 2px 0; }}
+ table {{ width:100%; border-collapse: collapse; }}
+ th, td {{ padding: 7px 4px; text-align:left; vertical-align: top; border-bottom: 1px solid #eef0f3; }}
+ th {{ color:#64748b; width: 34%; font-weight:500; }}
+ a {{ color:#0f9d74; }}
+ .foot {{ color:#64748b; font-size: 7.5pt; margin-top:14px; padding-top:8px; border-top:1px solid #e6e9ef; line-height:1.5; }}
 </style></head><body>
-<div class='top'><span class='k'>EV INFRA MAP INDIA &middot; SITE FILE &middot; DRAFT FOR PLANNING</span><span class='k'>{e(str(r.site_id))}</span></div>
+<div class='top'><span class='brand'>&#9889; EV Infra Map &middot; Site file</span><span>Draft for planning &middot; {e(str(r.site_id))}</span></div>
 <h1>{e(str(r['name']))}</h1>
-<div class='sub'>{e(str(r.district))} district, Uttar Pradesh &nbsp; <span class='badge'>{e(str(r.cls))}</span> &nbsp; <b>{action}</b></div>
+<div class='sub'>{e(str(r.district))} district, Uttar Pradesh <span class='badge'>{e(str(r.cls))}</span> <span class='act'>{action}</span></div>
+<div class='strip'>{strip}</div>
 <div class='why'><b>Why this site</b><ol>{why}</ol></div>
 <table>{trs}</table>
 <div class='foot'>Generated {date.today()} &middot; scenario: {e(scenario)} &middot; EV data: {e(data_source)} &middot;
