@@ -45,7 +45,7 @@ h1, h2, h3, h4 { color: var(--text); }
 .st-key-nav [role="radiogroup"] { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
 .st-key-nav [role="radiogroup"]::-webkit-scrollbar { display: none; }
 .st-key-nav [data-testid="stButtonGroup"] button { border: 0 !important; border-radius: 999px !important; background: transparent !important; padding: 6px 10px !important;
-                     min-height: 0 !important; height: 36px; box-shadow:none !important; flex: none !important; white-space: nowrap; }
+                     min-height: 0 !important; height: 42px; box-shadow:none !important; flex: none !important; white-space: nowrap; }
 .st-key-nav [data-testid="stButtonGroup"] button p { font-weight: 600 !important; font-size: .85rem !important; color: var(--muted) !important; white-space: nowrap; }
 @media (max-width: 1500px) { .st-key-nav [data-testid="stButtonGroup"] button { padding: 6px 9px !important; } }
 @media (max-width: 1340px) { .st-key-nav [data-testid="stButtonGroup"] button { padding: 6px 7px !important; } .st-key-nav [data-testid="stButtonGroup"] button p { font-size: .82rem !important; }
@@ -61,7 +61,7 @@ h1, h2, h3, h4 { color: var(--text); }
 [data-testid="stButtonGroup"] button p { font-weight: 600 !important; color: var(--muted) !important; font-size: .86rem !important; }
 [data-testid="stButtonGroup"] button[aria-checked="true"] { background: var(--ink) !important; }
 [data-testid="stButtonGroup"] button[aria-checked="true"] p { color: #fff !important; }
-.st-key-nav [role="radiogroup"] { background: var(--canvas); padding: 4px; }
+.st-key-nav [role="radiogroup"] { background: var(--canvas); padding: 5px; }
 /* ---- toolbar ---- */
 .st-key-toolbar { background: #fff; border-radius: 20px; padding: 14px 20px 8px; margin: 6px 0 22px; }
 .st-key-toolbar label p { font-size: .78rem !important; color: var(--muted) !important; font-weight: 600 !important; }
@@ -207,7 +207,7 @@ iframe { border-radius: 20px; background:#fff; }
 [data-testid="stMain"] { overflow-x: hidden; }
 .st-key-topbar { position: sticky; top: 0; z-index: 990; background: #fff; border-bottom: 1px solid var(--line);
     width: 100vw !important; max-width: 100vw !important; margin-left: calc(50% - 50vw); box-sizing: border-box;
-    padding: 12px calc(50vw - 50% + 0px) 12px; }
+    padding: 20px calc(50vw - 50% + 0px) 20px; min-height: 84px; }
 .st-key-topbar::after { content:""; position:absolute; left:0; bottom:-1px; height:2px; width:0; background: var(--ink); opacity:0; }
 body:has([data-testid="stStatusWidget"]) .st-key-topbar::after { opacity:1; animation: loadbar 1.4s ease-in-out infinite; }
 @keyframes loadbar { 0% { left:0; width:0; } 50% { left:20%; width:45%; } 100% { left:100%; width:0; } }
