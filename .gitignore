@@ -6,3 +6,4 @@ __pycache__/
 .streamlit/secrets.toml
 data/raw/ocm_export/
 data/raw/fieldcheck_private*.csv
+docs/walk/

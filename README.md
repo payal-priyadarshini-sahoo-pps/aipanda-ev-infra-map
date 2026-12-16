@@ -10,6 +10,8 @@ official data; the Uttar Pradesh pilot then answers, for every candidate site:
 
 Core idea: public money only for needed-but-unprofitable sites; profitable sites are left to private bids.
 
+**Live app:** https://aipanda-ev-infra-map.streamlit.app/
+
 ## Start the demo (Windows)
 Double-click `run_demo.bat`, or in a terminal in this folder:
 ```
