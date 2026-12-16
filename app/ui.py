@@ -26,7 +26,7 @@ _CSS = """
 [data-testid="stDecoration"], footer:not(.appfoot), #MainMenu { display:none !important; }
 .stElementContainer:has(style):not(:has(.splash)), .stElementContainer:has(.sk-anchor), .st-key-boot .stElementContainer:has(iframe) { display:none !important; }
 div:has(> .st-key-boot), .st-key-boot { position: fixed !important; top: 0; left: 0; width: 0 !important; height: 0 !important; z-index: 10000; gap: 0 !important; }
-header[data-testid="stHeader"] { background: transparent; height: 0; }
+header[data-testid="stHeader"], [data-testid="stToolbar"] { display: none !important; }  /* Cloud header bar overlapped the page navigation and swallowed clicks */
 h1, h2, h3, h4 { color: var(--text); }
 
 /* ---- brand ---- */
