@@ -4,6 +4,7 @@ Design and layout: Tejas (frontend branch). Model wiring: every page reads ONE p
 resolved rows (plan.plan_view) for the active scenario, so map, tables, site files and exports always agree.
 """
 import html as _html
+import importlib
 import json
 import sys
 from pathlib import Path
@@ -18,6 +19,9 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
 sys.path.insert(0, str(ROOT / "app"))
+_cm = sys.modules.get("common")
+if _cm is not None and Path(_cm.__file__).stat().st_mtime > getattr(_cm, "_LOADED_AT", 0):
+    importlib.reload(_cm)
 from common import PROC, CONFIG, RAW, A  # noqa: E402
 import plan as P  # noqa: E402
 from p4_viability import stress_cases  # noqa: E402

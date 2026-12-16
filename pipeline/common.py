@@ -1,5 +1,6 @@
 """Shared paths, configuration and helpers used by every pipeline step and the app."""
 import json
+import time
 from functools import lru_cache
 from pathlib import Path
 
@@ -7,6 +8,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
+_LOADED_AT = time.time()
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 PROC = ROOT / "data" / "processed"
