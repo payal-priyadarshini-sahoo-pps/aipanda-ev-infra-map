@@ -17,7 +17,7 @@ ACTION_TEXT = {
     "Covered": "Already served by existing public chargers",
     "Low demand": "No charger in reach, but demand is too low for a station now",
 }
-CLS_COLOUR = {"Market": "#2b6cb0", "Mandate": "#c05621", "Covered": "#718096", "Low demand": "#a0aec0"}
+CLS_COLOUR = {"Market": "#3f5fbf", "Mandate": "#f26b1d", "Covered": "#9a9ea6", "Low demand": "#c3c7cd"}
 SC_NAME = {"low": "low demand", "base": "base", "high": "high demand"}
 
 
@@ -109,6 +109,11 @@ def site_file_html(r, v, plan, data_source, build_id=""):
                                             f"(upper bound: some users switch from other chargers)"),
     ]
     trs = "".join(f"<tr><th>{k}</th><td>{val}</td></tr>" for k, val in rows)
+    kpis = [("Demand 2026", f"{v['demand']:,.0f} kWh/day"),
+            ("Support needed", _inr(v["shortfall"]) if v["cls"] == "Mandate" else "None"),
+            ("Viable without support", "Now" if v["cls"] == "Market" else _yr(v["first_viable"]) if v["cls"] == "Mandate" else "&ndash;"),
+            ("Stability (400 draws)", f"{e(str(r['stability']))} &middot; {int(r['scenario_count'])}/3")]
+    strip = "".join(f"<div><small>{k}</small><b>{val}</b></div>" for k, val in kpis)
     why = "".join(f"<li>{e(x)}</li>" for x in reasons(r, v, sc))
     excl = ""
     if v["action"] == "Excluded":
@@ -116,25 +121,35 @@ def site_file_html(r, v, plan, data_source, build_id=""):
     settings = (f"budget &#8377;{plan['budget']/1e7:g} crore &middot; {SC_NAME[sc]} scenario &middot; cost basis: {e(v['cost_basis'])} "
                 f"&middot; expressway gap &le; {plan['max_gap_km']} km &middot; capital-only rule {'on' if plan['capital_only'] else 'off'}")
     return f"""<!DOCTYPE html><html><head><meta charset='utf-8'><title>Site file {e(str(r['site_id']))}</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
  @page {{ size: A4; margin: 12mm; }}
- body {{ font-family: 'Segoe UI', Arial, sans-serif; color:#1b1f24; font-size: 10pt; margin: 0; padding: 10px; background:#fff; }}
- .top {{ display:flex; justify-content:space-between; border-bottom: 3px solid #0b6e4f; padding-bottom:6px; }}
- .k {{ color:#0b6e4f; font-weight:700; letter-spacing:1px; font-size:8.5pt; }}
- h1 {{ margin: 8px 0 2px; font-size: 19pt; }}
- .sub {{ color:#5b6470; margin-bottom: 8px; }}
- .badge {{ display:inline-block; color:#fff; background:{colour}; padding:3px 10px; border-radius:12px; font-weight:700; font-size:9.5pt; }}
- table {{ width:100%; border-collapse: collapse; margin: 8px 0; }}
- th, td {{ border: 1px solid #d9dee4; padding: 4px 7px; text-align:left; vertical-align: top; }}
- th {{ background:#f1f4f7; width: 30%; font-weight:600; }}
- .why {{ background:#e8f4ef; border-left: 4px solid #0b6e4f; padding: 4px 12px; }}
- .warn {{ background:#fff3e6; border-left: 4px solid #c05621; padding: 6px 12px; margin:6px 0; }}
- .foot {{ color:#5b6470; font-size: 8pt; border-top:1px solid #d9dee4; margin-top:8px; padding-top:6px; }}
+ * {{ box-sizing: border-box; }}
+ body {{ font-family: Manrope, 'Segoe UI', Arial, sans-serif; color:#0f172a; font-size: 9.6pt; margin: 0; padding: 22px 26px; background:#fff; }}
+ .top {{ display:flex; justify-content:space-between; align-items:center; font-size:8.5pt; color:#64748b; font-weight:700; padding-bottom:10px; border-bottom:1px solid #e6e9ef; }}
+ .top .brand {{ color:#141414; }}
+ h1 {{ margin: 16px 0 4px; font-size: 22pt; font-weight:800; letter-spacing:-.02em; }}
+ .sub {{ color:#64748b; margin-bottom: 14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }}
+ .badge {{ display:inline-block; color:#fff; background:{colour}; padding:3px 11px; border-radius:99px; font-weight:700; font-size:9pt; }}
+ .act {{ color:#0f172a; font-weight:600; }}
+ .strip {{ display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; margin: 4px 0 14px; }}
+ .strip div {{ background:#f6f7f9; border-radius:10px; padding:9px 11px; }}
+ .strip small {{ display:block; color:#64748b; font-size:8pt; font-weight:500; }}
+ .strip b {{ display:block; font-size:12.5pt; font-weight:800; margin-top:2px; }}
+ .why {{ background:#f3f4f5; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }}
+ .why ol {{ margin: 6px 0 0; padding-left: 18px; }} .why li {{ margin: 2px 0; }}
+ .warn {{ background:#fff3e6; border-radius:10px; padding: 8px 12px; margin:6px 0; }}
+ table {{ width:100%; border-collapse: collapse; }}
+ th, td {{ padding: 6px 4px; text-align:left; vertical-align: top; border-bottom: 1px solid #eef0f3; }}
+ th {{ color:#64748b; width: 30%; font-weight:500; }}
+ a {{ color:#141414; }}
+ .foot {{ color:#64748b; font-size: 7.5pt; margin-top:14px; padding-top:8px; border-top:1px solid #e6e9ef; line-height:1.5; }}
 </style></head><body>
-<div class='top'><span class='k'>EV INFRA MAP INDIA &middot; SITE FILE &middot; SCREENING RECOMMENDATION</span><span class='k'>{e(str(r['site_id']))}</span></div>
+<div class='top'><span class='brand'>EV Infra Map &middot; Site file</span><span>Screening recommendation &middot; {e(str(r['site_id']))}</span></div>
 <h1>{e(str(r['name']))}</h1>
-<div class='sub'>{e(str(r['district']))} district, Uttar Pradesh &nbsp; <span class='badge'>{e(str(v['cls']))}</span> &nbsp;
-<b>{ACTION_TEXT.get(v['action'], '')}</b></div>
+<div class='sub'>{e(str(r['district']))} district, Uttar Pradesh <span class='badge'>{e(str(v['cls']))}</span>
+<span class='act'>{ACTION_TEXT.get(v['action'], '')}</span></div>
+<div class='strip'>{strip}</div>
 {excl}
 <div class='why'><b>Why</b><ol>{why}</ol></div>
 <table>{trs}</table>

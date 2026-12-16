@@ -6,26 +6,26 @@ growth_2w,0.15,0.22,0.3,per year,derived,"AutocarPro (VAHAN-based) CY2024 UP: 2.
 growth_3w,0.08,0.12,0.16,per year,derived,"AutocarPro (VAHAN-based) CY2024 UP: 2.66 lakh e3W, 0.96 lakh e2W sold; net of e-rickshaw retirement (~5-yr life)",Stock growth rate
 growth_4w,0.15,0.22,0.3,per year,derived,"VAHAN-based Q1 FY26: 5,658 e-cars in a quarter (~23k/yr) on ~1 lakh stock",Stock growth rate
 km_day_2w,25.0,30.0,35.0,km/day,assumed,Team estimate: typical urban commute + errands; range tested in sensitivity,
-km_day_3w,70.0,90.0,110.0,km/day,assumed,Team estimate: e-rickshaw shift of 8-10 h at low speed; range tested,
+km_day_3w,70.0,90.0,110.0,km/day,sourced (range),"CEEW (e-rickshaws 70-90 km/day; 90 km/day in its Lucknow analysis); WRI India e-auto guidebook (80-150 km, 100 modelled)",
 km_day_4w,30.0,40.0,50.0,km/day,assumed,Team estimate: private car use in Indian cities; range tested,
 kwh_km_2w,0.025,0.03,0.035,kWh/km,assumed,"Spec-sheet range of common e-scooters (2-3 kWh pack, 70-100 km range)",
-kwh_km_3w,0.06,0.07,0.08,kWh/km,assumed,"Spec-sheet range of L3/L5 e-rickshaws (5-8 kWh pack, 80-110 km)",
+kwh_km_3w,0.06,0.07,0.08,kWh/km,assumed,"Spec sheets of L3/L5 e-rickshaws/e-autos (5-8 kWh pack, 80-110 km); TERI Delhi e-rickshaw study reports lower plug-level use for small 750 W L3 units, so low value is conservative-high",
 kwh_km_4w,0.13,0.15,0.17,kWh/km,assumed,"Spec-sheet range of Indian e-cars (30-40 kWh pack, 200-300 km real range)",
-public_share_2w_metro,0.2,0.25,0.3,share,assumed,Team estimate: share charged in public (most charge at home/depot); higher in metros; range tested,Share of charging done in public (1 - home share)
-public_share_2w_city,0.15,0.2,0.25,share,assumed,Team estimate: share charged in public (most charge at home/depot); higher in metros; range tested,
-public_share_2w_town,0.1,0.15,0.2,share,assumed,Team estimate: share charged in public (most charge at home/depot); higher in metros; range tested,
-public_share_3w_metro,0.15,0.2,0.25,share,assumed,Team estimate: share charged in public (most charge at home/depot); higher in metros; range tested,Formal public chargers only - most e-rickshaws charge at informal points or depots
-public_share_3w_city,0.1,0.15,0.2,share,assumed,Team estimate: share charged in public (most charge at home/depot); higher in metros; range tested,
-public_share_3w_town,0.05,0.1,0.15,share,assumed,Team estimate: share charged in public (most charge at home/depot); higher in metros; range tested,
-public_share_4w_metro,0.3,0.35,0.4,share,assumed,Team estimate: share charged in public (most charge at home/depot); higher in metros; range tested,
-public_share_4w_city,0.25,0.3,0.35,share,assumed,Team estimate: share charged in public (most charge at home/depot); higher in metros; range tested,
-public_share_4w_town,0.2,0.25,0.3,share,assumed,Team estimate: share charged in public (most charge at home/depot); higher in metros; range tested,
+public_share_2w_metro,0.2,0.25,0.3,share,assumed,Home charging supplies ~80-95% of EV energy in India (Kazam-AEEE residential charging report; Ather 90-95%; Tata Motors 93%) -> public 5-20%; higher values for 4W and 3W include fleet/commercial vehicles without home parking; range tested,Share of charging done in public (1 - home share)
+public_share_2w_city,0.15,0.2,0.25,share,assumed,Home charging supplies ~80-95% of EV energy in India (Kazam-AEEE residential charging report; Ather 90-95%; Tata Motors 93%) -> public 5-20%; higher values for 4W and 3W include fleet/commercial vehicles without home parking; range tested,
+public_share_2w_town,0.1,0.15,0.2,share,assumed,Home charging supplies ~80-95% of EV energy in India (Kazam-AEEE residential charging report; Ather 90-95%; Tata Motors 93%) -> public 5-20%; higher values for 4W and 3W include fleet/commercial vehicles without home parking; range tested,
+public_share_3w_metro,0.15,0.2,0.25,share,assumed,Home charging supplies ~80-95% of EV energy in India (Kazam-AEEE residential charging report; Ather 90-95%; Tata Motors 93%) -> public 5-20%; higher values for 4W and 3W include fleet/commercial vehicles without home parking; range tested,Formal public chargers only - most e-rickshaws charge at informal points or depots
+public_share_3w_city,0.1,0.15,0.2,share,assumed,Home charging supplies ~80-95% of EV energy in India (Kazam-AEEE residential charging report; Ather 90-95%; Tata Motors 93%) -> public 5-20%; higher values for 4W and 3W include fleet/commercial vehicles without home parking; range tested,
+public_share_3w_town,0.05,0.1,0.15,share,assumed,Home charging supplies ~80-95% of EV energy in India (Kazam-AEEE residential charging report; Ather 90-95%; Tata Motors 93%) -> public 5-20%; higher values for 4W and 3W include fleet/commercial vehicles without home parking; range tested,
+public_share_4w_metro,0.3,0.35,0.4,share,assumed,Home charging supplies ~80-95% of EV energy in India (Kazam-AEEE residential charging report; Ather 90-95%; Tata Motors 93%) -> public 5-20%; higher values for 4W and 3W include fleet/commercial vehicles without home parking; range tested,
+public_share_4w_city,0.25,0.3,0.35,share,assumed,Home charging supplies ~80-95% of EV energy in India (Kazam-AEEE residential charging report; Ather 90-95%; Tata Motors 93%) -> public 5-20%; higher values for 4W and 3W include fleet/commercial vehicles without home parking; range tested,
+public_share_4w_town,0.2,0.25,0.3,share,assumed,Home charging supplies ~80-95% of EV energy in India (Kazam-AEEE residential charging report; Ather 90-95%; Tata Motors 93%) -> public 5-20%; higher values for 4W and 3W include fleet/commercial vehicles without home parking; range tested,
 corridor_kwh_day_2025,30.0,60.0,120.0,kWh/day per corridor point,assumed,Team estimate (through traffic x EV share); range 30-120 tested,Through-traffic demand at each expressway point
 corridor_spacing_km,25.0,25.0,25.0,km,assumed,MoP charging guidelines suggest highway chargers at regular spacing - Team estimate,Distance between candidate points on expressways
-station_capex,3500000.0,4500000.0,6000000.0,INR,assumed,Team estimate from equipment class (60 kW DC units + AC points + civil + grid); range tested,"Standard hub: 2 x 60 kW DC + 6 x 3.3 kW AC, incl. civil works and grid connection"
+station_capex,3500000.0,4500000.0,6000000.0,INR,sourced (range),60 kW DC site Rs 12-25 lakh (operator/vendor guides 2026); PM E-DRIVE benchmark Rs 13.29 lakh per 50 kW installation; hub = 2 x 60 kW DC + 6 AC + civil + grid,"Standard hub: 2 x 60 kW DC + 6 x 3.3 kW AC, incl. civil works and grid connection"
 station_capacity_kwh_day,900.0,900.0,900.0,kWh/day,assumed,Derived: 2x60kWx6h + 6x3.3kWx10h,Practical daily energy the hub can deliver
-tariff,16.0,18.0,22.0,INR/kWh,assumed,"Team estimate within the public DC price band seen on operator apps; most influential input, flagged",Price paid by EV users
-energy_cost,7.0,8.0,9.0,INR/kWh,assumed,Team estimate of the EV-charging electricity tariff incl. fixed charges; range tested,
+tariff,16.0,18.0,22.0,INR/kWh,sourced (range),"Public DC prices Rs 15-22/kWh (third-party listings: Tata Power ~Rs 17, Statiq Rs 16-22 for 60 kW; Tesla India Rs 24); most influential input",Price paid by EV users
+energy_cost,7.0,8.0,9.0,INR/kWh,sourced (range),UPERC tariff order FY2026-27: EV charging stations LMV-11 Rs 7.70/kWh (LT) / 7.30 (HT) energy charge; plus fixed/demand charges,
 opex_per_year,300000.0,400000.0,500000.0,INR/year,assumed,"Team estimate: lease, staff, maintenance, network fees; range tested","Land lease, staff, maintenance"
 discount_rate,0.1,0.1,0.1,per year,assumed,Standard 10% real for infrastructure appraisal,
 station_life,10.0,10.0,10.0,years,assumed,Typical charger equipment life used in appraisal,
@@ -39,7 +39,7 @@ need_gap_share,0.25,0.25,0.25,share of hub capacity,assumed,Our assumption,A sit
 default_pop_city,150000.0,150000.0,150000.0,people,assumed,Our assumption,When OSM has no population tag
 default_pop_town,25000.0,25000.0,25000.0,people,assumed,Our assumption,When OSM has no population tag
 baseline_subsidy_share,1.0,1.0,1.0,share of capex,assumed,Comparison rule only: flat grant of full capex per town (FAME-II style capital subsidy),Ratio-based plan pays this share of capex per site
-grid_ef,0.71,0.71,0.71,kgCO2/kWh,assumed,"CEA CO2 Baseline Database, grid weighted average ~0.71 t/MWh",
+grid_ef,0.727,0.727,0.727,kgCO2/kWh,sourced,CEA CO2 Baseline Database v20.0 (Dec 2024): grid weighted average 0.727 tCO2/MWh (FY2023-24),
 ice_co2_km_2w,0.046,0.046,0.046,kgCO2/km,assumed,2.3 kgCO2 per litre petrol / 50 km per litre,
 ice_co2_km_3w,0.07,0.07,0.07,kgCO2/km,assumed,"CNG/diesel auto, about 0.07 kgCO2/km",
 ice_co2_km_4w,0.15,0.15,0.15,kgCO2/km,assumed,2.3 kgCO2 per litre petrol / 15 km per litre,
