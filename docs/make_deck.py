@@ -50,7 +50,7 @@ S.append(slide("Our answer: Market vs Mandate", "<table><tr><th>Class</th><th>Me
                f"<p>{len(s)} candidate sites in UP: every town and city, and a point every 25 km on expressways. Base scenario.</p>", "Idea"))
 S.append(slide("How it works", "<div class='flow'><div>Official counts<br>+ mapped chargers<br><small>cleaned, each counted once</small></div><div>EV demand<br>by segment<br><small>2W · 3W · 4W, to 2030</small></div>"
                "<div>Business case<br>per site<br><small>2 designs, 10-yr NPV</small></div><div>Market /<br>Mandate<br><small>+ shortfall</small></div><div>Budget plan<br>(integer programme)<br><small>rules + overrides</small></div><div>Stress, uncertainty,<br>validation<br><small>verify-first list</small></div></div>"
-               f"<p>11-step reproducible pipeline · {fn['raw_total']:,} charger records → {fn['unique_stations']} UP stations · 67 automatic checks · 4-minute rebuild</p>", "Method"))
+               f"<p>12-step reproducible pipeline (incl. optional VAHAN reader) · {fn['raw_total']:,} charger records → {fn['unique_stations']} UP stations · 67 automatic checks · 4-minute rebuild</p>", "Method"))
 S.append(slide("India screen → UP pilot", f"<div class='two'><img src='{img('tab0.png')}'><div><p>All 36 states/UTs from MoRTH LS USQ 3172: 2024 EV registrations per public station.</p>"
                f"<p>UP: <b>{up.public_stations_2025_08_01:,.0f}</b> stations, <b>{up.ev_registrations_2024:,.0f}</b> EVs in 2024 → <b>{up.reg2024_per_station:.0f}</b> per station.</p><p>A screen, not utilisation: it picks where to go deep.</p></div></div>", "National"))
 S.append(slide(f"₹{B:.0f} crore → {P['sites']} sites that would not be built otherwise", f"<div class='row'>{big(PS, f'sites funded ({PT} towns, {PC} expressway)')}"
@@ -84,15 +84,15 @@ S.append(slide("Round 1 → Finale", "<table><tr><th>Round 1</th><th>Now</th></t
 S.append("<section class='title'><h1>Public money where it changes the outcome.</h1><h3>Live demo next</h3><p class='s'>Software developed with AI assistance (Claude, Anthropic); an earlier version was reviewed with OpenAI Codex. "
          "Data choices, assumptions and validation are Team AIPANDA's. Sources: BEE/MoP, MoRTH, MHI replies to Parliament; OpenStreetMap (ODbL); Open Charge Map; geoBoundaries; Census 2011.</p></section>")
 
-CSS = """<style>@page{size:1280px 720px;margin:0}body{margin:0;font-family:'Segoe UI',Arial,sans-serif;color:#1b1f24}
+CSS = """<style>@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap');@page{size:1280px 720px;margin:0}body{margin:0;font-family:Manrope,'Segoe UI',Arial,sans-serif;color:#141414}
 section{width:1280px;height:720px;box-sizing:border-box;padding:46px 64px 40px;position:relative;page-break-after:always;overflow:hidden;background:#fff}
-section.title{background:#0b6e4f;color:#fff;display:flex;flex-direction:column;justify-content:center}section.title h1{font-size:60px;margin:10px 0}section.title h3{font-size:28px;font-weight:500;margin:0 0 20px}
-section.title .k{color:#bfe3d4}.s{font-size:14px;color:#d6efe5;max-width:1000px}.k{color:#0b6e4f;font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:14px}
-h2{font-size:38px;margin:6px 0 18px}p,li{font-size:20px;line-height:1.4}table{border-collapse:collapse;width:100%;font-size:18px;margin:8px 0}th,td{border:1px solid #d5dbe3;padding:7px 10px;text-align:left}
-th{background:#eef3f1}.b{color:#2b6cb0;font-weight:700}.o{color:#dd6b20;font-weight:700}.row{display:flex;gap:18px;margin:10px 0 18px}.m{flex:1;background:#eef3f1;border-radius:10px;padding:14px 16px}
-.n{font-size:40px;font-weight:800;color:#0b6e4f}.l{font-size:16px;color:#46505a}.two{display:flex;gap:28px;align-items:flex-start}.two img{width:640px;border:1px solid #d5dbe3;border-radius:6px}
+section.title{background:#141414;color:#fff;display:flex;flex-direction:column;justify-content:center}section.title h1{font-size:60px;margin:10px 0}section.title h3{font-size:28px;font-weight:500;margin:0 0 20px}
+section.title .k{color:#d7f25c}.s{font-size:14px;color:#b4b8bf;max-width:1000px}.k{color:#6b7079;font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:14px}
+h2{font-size:38px;letter-spacing:-0.5px;margin:6px 0 18px}p,li{font-size:20px;line-height:1.4}table{border-collapse:collapse;width:100%;font-size:18px;margin:8px 0}th,td{border:1px solid #d5dbe3;padding:7px 10px;text-align:left}
+th{background:#eceef0}.b{color:#3f5fbf;font-weight:700}.o{color:#f26b1d;font-weight:700}.row{display:flex;gap:18px;margin:10px 0 18px}.m{flex:1;background:#eceef0;border-radius:14px;padding:14px 16px}
+.n{font-size:40px;font-weight:800;color:#141414}.l{font-size:16px;color:#46505a}.two{display:flex;gap:28px;align-items:flex-start}.two img{width:640px;border:1px solid #d5dbe3;border-radius:6px}
 .two div{flex:1}img.wide{width:100%;height:330px;object-fit:cover;object-position:top;border:1px solid #d5dbe3;border-radius:6px}.flow{display:flex;gap:10px;margin:30px 0}
-.flow div{flex:1;background:#0b6e4f;color:#fff;border-radius:10px;padding:18px 10px;text-align:center;font-size:19px;font-weight:600}.flow small{font-weight:400;color:#cfeadf}
+.flow div{flex:1;background:#141414;color:#fff;border-radius:10px;padding:18px 10px;text-align:center;font-size:19px;font-weight:600}.flow small{font-weight:400;color:#d7f25c}
 .f{position:absolute;bottom:14px;left:64px;font-size:12px;color:#8a949e}small{font-size:14px;color:#5b6470}</style>"""
 html = f"<!DOCTYPE html><html><head><meta charset='utf-8'><title>AIPANDA deck</title>{CSS}</head><body>{''.join(S)}</body></html>"
 (OUT / "AIPANDA_Finale_Deck.html").write_text(html, encoding="utf-8")

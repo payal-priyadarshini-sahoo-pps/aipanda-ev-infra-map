@@ -133,7 +133,7 @@ the default list needs {cr(uq[0])}-{cr(uq[2])} (P10-P90), with a {u['p_default_p
 <p>Standard-hub equivalents (900 kWh/day) needed to meet unmet public demand with today's supply; in brackets, those at sites needing public support.</p>
 <table class='num'><tr><th>Scenario</th><th>2026</th><th>2027</th><th>2030</th></tr>{rows_req}</table>
 <p>Base 2030: public demand {r30['demand_mwh_day']:,.0f} MWh/day, unmet {r30['gap_mwh_day']:,.0f} MWh/day; {r30['hubs_private']:,} hub-equivalents at profitable sites
-(private build) and {r30['hubs_public_support']:,} at sites needing support. District, expressway and site tables are downloadable in the app (Requirements tab).</p>
+(private build) and {r30['hubs_public_support']:,} at sites needing support. District, expressway and site tables are downloadable in the app (Requirements page).</p>
 
 <h2>7. National layer</h2><p>All 36 states/UTs from the official replies (station total {nm['stations_sum']:,} = published {nm['stations_total_reported']:,}). Indicator: EVs registered
 in 2024 per public station (annual flow / installed stations; a screen, not utilisation). States with &ge;100 stations and the highest ratio:</p>
@@ -141,7 +141,7 @@ in 2024 per public station (annual flow / installed stations; a screen, not util
 
 <h2>8. Scalability roadmap</h2>
 <table><tr><th>Phase</th><th>What</th><th>How</th></tr>
-<tr><td>Now (built)</td><td>UP pilot + national screen</td><td>11-step pipeline, 4-minute rebuild, 67 automatic checks, app with officer controls</td></tr>
+<tr><td>Now (built)</td><td>UP pilot + national screen</td><td>12-step pipeline (incl. optional VAHAN reader), 4-minute rebuild, 67 automatic checks, app with officer controls</td></tr>
 <tr><td>0-3 months</td><td>Calibrate UP</td><td>District VAHAN extracts; field check of the high-priority verify-first sites; operator tariff and cost quotes; DISCOM feeder data for flagged sites</td></tr>
 <tr><td>3-9 months</td><td>Next 5 states</td><td>One config file per state (name, projection, aspirational districts, aliases); same national inputs (BEE counts, VAHAN, OSM, OCM, Census)</td></tr>
 <tr><td>9-18 months</td><td>All India, district level</td><td>Scheduled data refresh; PM E-DRIVE tender results to calibrate costs; OCPI usage feeds from funded sites to replace assumed utilisation</td></tr>
@@ -158,18 +158,18 @@ in 2024 per public station (annual flow / installed stations; a screen, not util
 {FOOT}</body></html>"""
 
 demo = f"""<!DOCTYPE html><html><head><meta charset='utf-8'><title>AIPANDA Demo Script and Q&amp;A</title>{CSS}</head><body>
-<h1>Demo script (7 minutes) and judge Q&amp;A</h1><div class='sub'>Open the app first, sidebar at defaults (Reset). Map tiles on if internet works, otherwise off.</div>
+<h1>Demo script (7 minutes) and judge Q&amp;A</h1><div class='sub'>Open the app first; Priorities at defaults (Reset to defaults), Override empty. Map tiles on if internet works, otherwise off.</div>
 <h2>Demo</h2><table><tr><th>Time</th><th>Click</th><th>Say</th></tr>
-<tr><td>0:00</td><td>India tab</td><td>"India has {nm['stations_total_reported']:,} public stations. UP registered {nm['up_registrations_2024']:,} EVs in 2024, the most of any state, with {nat.loc[nat.shapeName=='Uttar Pradesh','reg2024_per_station'].iloc[0]:.0f} new EVs per station. So UP is our deep pilot."</td></tr>
-<tr><td>0:45</td><td>UP overview</td><td>"Of {len(s)} candidate sites, {cls.get('Market',0)} the market will build itself. {cls.get('Mandate',0)} are needed but unprofitable: that is where public money belongs. {cr(B)} funds {P['sites']} of them."</td></tr>
-<tr><td>1:30</td><td>Same money, different rules table</td><td>"A flat grant per town would put {flat.to_market_or_served_cr:.1f} of {flat.spent_cr:.1f} crore into places the market already serves. Pricing each site fixes that."</td></tr>
-<tr><td>2:15</td><td>Map, colour by Action</td><td>"Green we fund, blue we invite private bids, orange needs support but not in this budget." Click one green site, read its three reasons.</td></tr>
-<tr><td>3:00</td><td>Budget planner; exclude one funded site with reason "no land"</td><td>Show the override receipt: what dropped, what replaced it, before/after energy. "The officer stays in control and every change is recorded."</td></tr>
-<tr><td>3:45</td><td>Stress &amp; robustness</td><td>"If costs rise, this same list could need {cr(fx.support_cr.max())}. Switch Cost basis to Robust: {rob['sites']} sites that stay within budget in every protected case."</td></tr>
+<tr><td>0:00</td><td>India page</td><td>"India has {nm['stations_total_reported']:,} public stations. UP registered {nm['up_registrations_2024']:,} EVs in 2024, the most of any state, with {nat.loc[nat.shapeName=='Uttar Pradesh','reg2024_per_station'].iloc[0]:.0f} new EVs per station. So UP is our deep pilot."</td></tr>
+<tr><td>0:45</td><td>Overview</td><td>"Of {len(s)} candidate sites, {cls.get('Market',0)} the market will build itself. {cls.get('Mandate',0)} are needed but unprofitable: that is where public money belongs. {cr(B)} funds {P['sites']} of them."</td></tr>
+<tr><td>1:30</td><td>Overview: two-ways-to-spend tile + rule table</td><td>"A flat grant per town would put {flat.to_market_or_served_cr:.1f} of {flat.spent_cr:.1f} crore into places the market already serves. Pricing each site fixes that."</td></tr>
+<tr><td>2:15</td><td>Map, layer "Action in this plan"</td><td>"Black we fund, blue we invite private bids, orange needs support but not in this budget." Click one black site, read its three reasons.</td></tr>
+<tr><td>3:00</td><td>Planner; Override → remove one funded site, reason "no land"</td><td>Show the override receipt: what dropped, what replaced it, before/after energy. "The officer stays in control and every change is recorded."</td></tr>
+<tr><td>3:45</td><td>Stress</td><td>"If costs rise, this same list could need {cr(fx.support_cr.max())}. Priorities → Robust costing on: {rob['sites']} sites that stay within budget in every protected case."</td></tr>
 <tr><td>4:45</td><td>Site file (Record inspector)</td><td>"A listing in Lucknow said 10,800 kW. We cap and flag it; restoring it flips Lucknow from Market to Covered. That is why we show a verify-first list."</td></tr>
 <tr><td>5:30</td><td>Requirements</td><td>"By 2030 the base case needs about {r30['hubs_total']:,} standard-hub equivalents; {r30['hubs_private']:,} at profitable sites, so the state should mostly unblock land and grid, not pay."</td></tr>
-<tr><td>6:15</td><td>Evidence &amp; validation</td><td>"We test against independent data and say honestly where population does as well as our model."</td></tr>
-<tr><td>6:45</td><td>Data &amp; methods &rarr; Scaling</td><td>"One config file per state; national inputs; a learning loop from funded sites."</td></tr></table>
+<tr><td>6:15</td><td>Evidence</td><td>"We test against independent data and say honestly where population does as well as our model."</td></tr>
+<tr><td>6:45</td><td>Method &rarr; Scaling to India</td><td>"One config file per state; national inputs; a learning loop from funded sites."</td></tr></table>
 <h2>Evolution from Round 1</h2><table><tr><th>Round 1</th><th>Now</th></tr>
 <tr><td>Concept: map gaps and rank sites</td><td>Working platform: Market vs Mandate per site, budget plans, officer controls, site files</td></tr>
 <tr><td>Single estimate</td><td>3 scenarios, 8 stress cases, 400-draw joint test, robust plan</td></tr>
@@ -180,7 +180,7 @@ demo = f"""<!DOCTYPE html><html><head><meta charset='utf-8'><title>AIPANDA Demo 
 <div class='say'><b>Where do EV numbers come from?</b> UP totals per segment are VAHAN-based; the district split uses population until district VAHAN extracts are added (the app says so on every page). V3 checks our growth against MoRTH's 2024 registrations ({v3['ratio']:.2f}&times;).</div>
 <div class='say'><b>Only {fn['unique_stations']} mapped stations?</b> Locations are public for few stations, but we use the official count for all 75 districts (2,326) and place the unmapped ones at fuel stations, each counted once. We also test placement by population and mapped-only: {val['allocation_tests'].get('official chargers placed by population', 0)} and {val['allocation_tests'].get('official chargers not placed (mapped only)', 0)} sites change class, and they are on the verify-first list.</div>
 <div class='say'><b>Is the optimiser really needed?</b> Honestly, most of the gain comes from pricing each site; a simple benefit-per-rupee rule gets {benefit.additional_energy/ours.additional_energy:.0%} of it. The optimiser matters when rules apply: expressway spacing, overrides, robustness, equity minimums.</div>
-<div class='say'><b>What if your costs are wrong?</b> Stress tab: the same list costs between {cr(fx.support_cr.min())} and {cr(fx.support_cr.max())}; P(over budget) {u['p_default_plan_over_budget']:.0%}. Robust mode guarantees the budget across chosen cases. Charging price is the most influential input.</div>
+<div class='say'><b>What if your costs are wrong?</b> Stress page: the same list costs between {cr(fx.support_cr.min())} and {cr(fx.support_cr.max())}; P(over budget) {u['p_default_plan_over_budget']:.0%}. Robust mode guarantees the budget across chosen cases. Charging price is the most influential input.</div>
 <div class='say'><b>How good is the model?</b> District ranking &rho; {v1['spearman_evs_vs_official_chargers']:.2f}; revealed market AUC {v2['auc_npv_without_supply']:.2f} on {v2['sites_with_mapped_charger']} sites. Population alone is similar, which we report. The added value is the economics: which needed sites the market will not serve.</div>
 <div class='say'><b>Grid?</b> Every site shows its nearest substation; sites more than 10 km away are flagged to ask the DISCOM first. Feeder capacity data is in the roadmap.</div>
 <div class='say'><b>Why do so many sites need only a small station?</b> Small towns' demand is mostly e-rickshaws and scooters on slow AC; a neighbourhood point is cheaper and often closes the gap with less subsidy.</div>

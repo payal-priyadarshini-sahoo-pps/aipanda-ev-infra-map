@@ -135,7 +135,9 @@ names = s.set_index("site_id")["name"].to_dict()
 label = lambda i: f"{names[i]} · {i}"  # noqa: E731
 N_OFF = int(dd.chargers_official.sum())
 DATA_NOTE = ("Screening results, not funding awards. State EV totals are VAHAN-based; the split across districts is "
-             + ("estimated from population until district VAHAN data is added. " if proxy else "from district VAHAN data. ")
+             + (f"from VAHAN registrations for {F['demand_meta'].get('vahan_districts', 0)} districts and estimated from population for the rest. "
+                if F["demand_meta"].get("vahan_districts") else
+                "estimated from population until district VAHAN data is added. " if proxy else "from district VAHAN data. ")
              + f"Charger counts are official (BEE/MoP); exact locations are known for {funnel['unique_stations']} of {N_OFF:,}.")
 si = s.set_index("site_id")
 

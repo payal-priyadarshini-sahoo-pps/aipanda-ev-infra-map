@@ -54,12 +54,12 @@
     "rule": "Simple rule: biggest town first",
     "sites": 108.0,
     "towns": 94.0,
-    "spent_cr": 9.661107822690175,
+    "spent_cr": 9.661107822690173,
     "to_market_or_served_cr": 0.0,
     "additional_energy": 7473.159553345005,
     "additional_access": 18951.634403488213,
-    "energy_per_crore": 773.5302918153411,
-    "asp_share": 0.006424516836799958,
+    "energy_per_crore": 773.5302918153412,
+    "asp_share": 0.00642451683679996,
     "asp_sites": 6.0
    },
    {
@@ -128,12 +128,12 @@
     "rule": "Simple rule: biggest town first",
     "sites": 108.0,
     "towns": 94.0,
-    "spent_cr": 9.661107822690175,
+    "spent_cr": 9.661107822690173,
     "to_market_or_served_cr": 0.0,
     "additional_energy": 7473.159553345005,
     "additional_access": 18951.634403488213,
-    "energy_per_crore": 773.5302918153411,
-    "asp_share": 0.006424516836799958,
+    "energy_per_crore": 773.5302918153412,
+    "asp_share": 0.00642451683679996,
     "asp_sites": 6.0
    },
    {

@@ -43,13 +43,35 @@ def main():
     }
     vs = vahan_stock()
     source = "VAHAN" if vs is not None else "PROXY"
+    # district share of the state total, per segment: population proxy, replaced by VAHAN registration shares for
+    # districts covered by downloaded RTO files (p0_vahan); the remainder is spread over the other districts by proxy
+    share = {seg: weights[seg] / weights[seg].sum() for seg in SEGMENTS}
+    vf, n_vahan = PROC / "vahan_shares.csv", 0
+    if vs is None and vf.exists():
+        vsh = pd.read_csv(vf).set_index("district")
+        cov = out.district.isin(vsh.index)
+        n_vahan = int(cov.sum())
+        chk = []
+        for seg in SEGMENTS:
+            obs = out.district.map(vsh[seg])
+            rest = max(1 - obs[cov].sum(), 0)
+            w = weights[seg].where(~cov, 0)
+            new_share = obs.where(cov, rest * w / w.sum())
+            chk.append(pd.DataFrame({"district": out.district[cov], "segment": seg, "proxy_share": share[seg][cov],
+                                     "vahan_share": new_share[cov]}))
+            share[seg] = new_share
+        c = pd.concat(chk)
+        c["ratio_vahan_to_proxy"] = c.vahan_share / c.proxy_share
+        c.to_csv(PROC / "vahan_check.csv", index=False)
+        source = f"VAHAN_PARTIAL ({n_vahan} districts)"
+        print(f"demand: VAHAN shares used for {n_vahan} districts; proxy for the rest. Check: processed/vahan_check.csv")
     for seg in SEGMENTS:
         for sc in SCENARIOS:
             if vs is not None:
                 out[f"stock_{seg}_{sc}"] = out.district.map(vs[seg]).fillna(0)
             else:
                 total = A(f"stock_{seg}_2025", sc)
-                out[f"stock_{seg}_{sc}"] = total * weights[seg] / weights[seg].sum()
+                out[f"stock_{seg}_{sc}"] = total * share[seg]
     out["stock_source"] = source
     out["evs_base"] = sum(out[f"stock_{s}_base"] for s in SEGMENTS)
     trusted = ch[ch.trust >= 0.45].groupby("district").size()
@@ -60,7 +82,7 @@ def main():
     out["chargers_trusted"] = out.district.map(trusted).fillna(0).astype(int)
     out["evs_per_charger"] = out.evs_base / (out.chargers_all + 1)
     out.to_csv(PROC / "district_demand.csv", index=False)
-    write_json("demand_meta.json", {"stock_source": source, "evs_state_base": float(out.evs_base.sum())})
+    write_json("demand_meta.json", {"stock_source": source, "evs_state_base": float(out.evs_base.sum()), "vahan_districts": n_vahan})
     print(f"demand: source={source}, state EVs (base) = {out.evs_base.sum():,.0f}")
 
 

@@ -17,7 +17,7 @@
    },
    "2030": {
     "demand_mwh_day": 854.3340113916748,
-    "gap_mwh_day": 785.078618285032,
+    "gap_mwh_day": 785.0786182850319,
     "hubs_total": 1099,
     "hubs_private": 926,
     "hubs_public_support": 147
@@ -25,15 +25,15 @@
   },
   "high": {
    "2026": {
-    "demand_mwh_day": 914.4105885371156,
-    "gap_mwh_day": 842.7601021242589,
+    "demand_mwh_day": 914.4105885371157,
+    "gap_mwh_day": 842.760102124259,
     "hubs_total": 1123,
     "hubs_private": 1116,
     "hubs_public_support": 2
    },
    "2027": {
     "demand_mwh_day": 1089.6869295256124,
-    "gap_mwh_day": 1015.7929351999841,
+    "gap_mwh_day": 1015.7929351999842,
     "hubs_total": 1315,
     "hubs_private": 1300,
     "hubs_public_support": 2
@@ -49,7 +49,7 @@
   "low": {
    "2026": {
     "demand_mwh_day": 234.3973696316079,
-    "gap_mwh_day": 188.31245324748198,
+    "gap_mwh_day": 188.31245324748195,
     "hubs_total": 491,
     "hubs_private": 190,
     "hubs_public_support": 224

@@ -2,9 +2,9 @@
  "base": {
   "mandate": 147,
   "market": 225,
-  "shortfall_cr": 21.258353335487598,
+  "shortfall_cr": 21.258353335487595,
   "plan_sites": 108,
-  "plan_energy": 7540.944110881957,
+  "plan_energy": 7540.944110881958,
   "plan_access": 18969.79288348821
  },
  "runs": [
@@ -18,7 +18,7 @@
    "shortfall_cr": 32.58881981070919,
    "plan_sites": 145,
    "plan_energy": 8917.058961374152,
-   "plan_access": 62919.555765889556
+   "plan_access": 62919.55576588955
   },
   {
    "param": "hub_capture_share",
@@ -30,7 +30,7 @@
    "shortfall_cr": 18.088497298739515,
    "plan_sites": 58,
    "plan_energy": 4783.7290846646865,
-   "plan_access": 3715.7904585593874
+   "plan_access": 3715.790458559388
   },
   {
    "param": "tariff",
@@ -42,7 +42,7 @@
    "shortfall_cr": 28.43767715414394,
    "plan_sites": 183,
    "plan_energy": 15181.661933429552,
-   "plan_access": 58588.20818128828
+   "plan_access": 58588.208181288275
   },
   {
    "param": "tariff",
@@ -75,7 +75,7 @@
    "value": 9.0,
    "mandate": 181,
    "market": 191,
-   "shortfall_cr": 24.6031298708432,
+   "shortfall_cr": 24.60312987084321,
    "plan_sites": 135,
    "plan_energy": 9828.123802916321,
    "plan_access": 30761.962680085177
@@ -101,7 +101,7 @@
    "market": 225,
    "shortfall_cr": 28.458353335487597,
    "plan_sites": 104,
-   "plan_energy": 7037.356033345004,
+   "plan_energy": 7037.356033345003,
    "plan_access": 18879.00048348822
   },
   {
@@ -114,7 +114,7 @@
    "shortfall_cr": 18.311976224067863,
    "plan_sites": 83,
    "plan_energy": 5939.34416623529,
-   "plan_access": 9249.690498179541
+   "plan_access": 9249.690498179543
   },
   {
    "param": "small_capex",
@@ -150,7 +150,7 @@
    "shortfall_cr": 24.207745546225844,
    "plan_sites": 105,
    "plan_energy": 7281.876028418912,
-   "plan_access": 18933.475923488215
+   "plan_access": 18933.47592348822
   },
   {
    "param": "growth_3w",
@@ -231,9 +231,9 @@
    "value": 0.49,
    "mandate": 147,
    "market": 225,
-   "shortfall_cr": 21.258353335487598,
+   "shortfall_cr": 21.258353335487595,
    "plan_sites": 108,
-   "plan_energy": 7540.944110881957,
+   "plan_energy": 7540.944110881958,
    "plan_access": 18969.79288348821
   },
   {
@@ -243,9 +243,9 @@
    "value": 0.49,
    "mandate": 147,
    "market": 225,
-   "shortfall_cr": 21.258353335487598,
+   "shortfall_cr": 21.258353335487595,
    "plan_sites": 108,
-   "plan_energy": 7540.944110881957,
+   "plan_energy": 7540.944110881958,
    "plan_access": 18969.79288348821
   },
   {
@@ -255,7 +255,7 @@
    "value": 2.0,
    "mandate": 246,
    "market": 115,
-   "shortfall_cr": 23.816997439580675,
+   "shortfall_cr": 23.81699743958067,
    "plan_sites": 193,
    "plan_energy": 13237.058696119544,
    "plan_access": 51351.893839747674
@@ -267,7 +267,7 @@
    "value": 4.0,
    "mandate": 132,
    "market": 246,
-   "shortfall_cr": 20.54693906710062,
+   "shortfall_cr": 20.546939067100613,
    "plan_sites": 98,
    "plan_energy": 7010.214914537663,
    "plan_access": 15003.127225431916
@@ -291,7 +291,7 @@
    "value": 120.0,
    "mandate": 102,
    "market": 270,
-   "shortfall_cr": 4.959107291015671,
+   "shortfall_cr": 4.95910729101567,
    "plan_sites": 97,
    "plan_energy": 6570.322361268516,
    "plan_access": 18801.16153814214
@@ -305,8 +305,8 @@
    "market": 73,
    "shortfall_cr": 14.909302962619286,
    "plan_sites": 158,
-   "plan_energy": 9236.071975042483,
-   "plan_access": 41816.20251694785
+   "plan_energy": 9236.071975042485,
+   "plan_access": 41816.202516947844
   },
   {
    "param": "ev_numbers",
