@@ -1,0 +1,106 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>AIPANDA Methodology and Scalability Roadmap</title><style>@page{size:A4;margin:15mm 14mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:10.3pt;color:#1b1f24;line-height:1.42}
+h1{color:#0b6e4f;font-size:21pt;margin:0 0 4px}h2{color:#0b6e4f;font-size:13.5pt;border-bottom:2px solid #0b6e4f;padding-bottom:2px;margin:16px 0 6px;page-break-after:avoid}
+h3{font-size:11pt;margin:10px 0 4px}table{border-collapse:collapse;width:100%;margin:6px 0;page-break-inside:avoid}th,td{border:1px solid #d5dbe3;padding:3px 6px;text-align:left;vertical-align:top;font-size:9.4pt}
+th{background:#eef3f1}.box{background:#e8f4ef;border-left:4px solid #0b6e4f;padding:7px 12px;margin:8px 0}.warn{background:#fff5e5;border-left:4px solid #9a5b00;padding:7px 12px;margin:8px 0}
+.sub{color:#5b6470}.num td:not(:first-child){text-align:right}.foot{color:#5b6470;font-size:8.5pt;margin-top:14px;border-top:1px solid #d5dbe3;padding-top:5px}
+.say{background:#f4f6f8;border-left:4px solid #2b6cb0;padding:6px 12px;margin:5px 0}.pb{page-break-before:always}</style></head><body>
+<h1>EV Infra Map India: Market vs Mandate</h1>
+<div class='sub'>Methodology, results, charger requirements and scalability roadmap &middot; Team AIPANDA &middot; Uttar Pradesh pilot with a national screening layer</div>
+<div class='box'><b>The question we answer.</b> India has 29,277 public charging stations (1 Aug 2025), but public money is limited.
+For every candidate site we ask: is a public charger <b>needed</b>; will a private operator <b>build it anyway</b> (Market); or does it need
+<b>public support</b> (Mandate), and how much? Public money then goes only where it changes the outcome.</div>
+<div class='box'><b>Result for UP (base scenario).</b> Of 442 candidate sites, 225 are Market (invite private bids), 147 are Mandate,
+70 are already covered. With &#8377;10.0 crore the plan funds <b>108 sites</b> (93 towns, 15 expressway points), adding about
+<b>7,541 kWh/day</b> of public charging by 2028 and giving <b>18,970 EV owners</b> their first working public charger in reach.
+Supporting every capital-eligible Mandate site would cost &#8377;21.3 crore (142 sites).</div>
+
+<h2>1. Data</h2>
+<table><tr><th>Layer</th><th>Source</th><th>Use</th></tr>
+<tr><td>Public stations by state</td><td>MoRTH Lok Sabha USQ 3172 (07.08.2025) Annex II; BEE data as on 1 Aug 2025</td><td>National layer (29,277), UP total 2,326</td></tr>
+<tr><td>EV registrations by state 2023/2024</td><td>MoRTH LS USQ 3172 Annex I (VAHAN)</td><td>National pressure screen; V3 check (UP 378,400 in 2024)</td></tr>
+<tr><td>Public stations by UP district (75)</td><td>Ministry of Power reply (RS USQ 2319)</td><td>Supply, validation V1</td></tr>
+<tr><td>Fast/slow chargers by state</td><td>MHI Lok Sabha USQ 2567</td><td>National fast-charger share</td></tr>
+<tr><td>FAME-II chargers in UP</td><td>MHI Rajya Sabha USQ 3911</td><td>Reality check: 456 of 937 reported operational</td></tr>
+<tr><td>Charger locations</td><td>Open Charge Map export, OpenStreetMap</td><td>1,896 raw records &rarr; 50 UP stations &rarr; 47 counted as public</td></tr>
+<tr><td>EV stock by segment (UP)</td><td>VAHAN-based figures (reported Aug 2026)</td><td>Demand; district split by population until district VAHAN is added</td></tr>
+<tr><td>Towns, roads, fuel/bus stations, substations</td><td>OpenStreetMap; Census 2011; geoBoundaries</td><td>Candidate sites, hosts, grid flag</td></tr></table>
+<p><b>Data cleaning.</b> Duplicates merged (&le;50 m, or &le;150 m with matching name/operator). Connector power above 400 kW replaced by the level default and
+capped by simultaneous points (5 records corrected, e.g. a Lucknow listing of 10,800 kW &rarr; 120 kW); restricted-access listings
+(3) shown but not counted; trust score 0-1 with one rule (high &ge;0.65, medium &ge;0.45).</p>
+
+<h2>2. Model</h2>
+<h3>Demand</h3><p>District EVs = state stock per segment (2W, 3W, 4W) split by population. Each district's EVs go to towns with an urban weight
+(urban EVs per person are 2-6&times; rural, by segment); the rural remainder is reported but not turned into hubs. Public demand (kWh/day) =
+vehicles &times; km/day &times; kWh/km &times; share charged in public (by segment and town size). Grown per segment to 2030; expressway points have
+through-traffic demand.</p>
+<h3>Existing supply (each station counted once)</h3><p>Mapped public chargers (power &times; hours &times; trust) are shared between overlapping catchments.
+The 2,276 official stations without a known location are spread over the 968 OSM fuel stations of their district
+(most UP public chargers are at oil-company outlets), each counted once; 960 fall outside every candidate area.
+Two alternatives (placement by population; mapped chargers only) are kept as tests.</p>
+<h3>Business case</h3><p>Two designs: standard hub (2&times;60 kW DC + 6&times;3.3 kW AC, ~900 kWh/day) and neighbourhood point (1&times;30 kW DC + 4&times;3.3 kW AC, ~240 kWh/day);
+each site gets the design with the better NPV (expressways always standard). Energy sold = capture &times; demand &times; K/(K+existing supply), capped,
+with a ramp-up (50%, 75%, then full). 10-year operator NPV at 10%.</p>
+<h3>Classes</h3><table><tr><th>Class</th><th>Rule</th><th>Action</th></tr>
+<tr><td>Market</td><td>Needed and NPV &ge; 0</td><td>Invite private bids; help with land, permits, grid</td></tr>
+<tr><td>Mandate</td><td>Needed and NPV &lt; 0</td><td>Fund by reverse auction; ceiling = shortfall (= &minus;NPV). Capital part &le; build cost; any excess is an operating gap &rarr; redesign</td></tr>
+<tr><td>Covered</td><td>Unmet demand below 25% of a station</td><td>None now</td></tr>
+<tr><td>Low demand</td><td>No charger in reach but demand below the minimum</td><td>Revisit as EVs grow</td></tr></table>
+<p>"Needed" = unmet demand &ge; 25% of the station's capacity, or no working charger in reach and demand &ge; 50 kWh/day. Each Mandate site also gets the
+first year in which it would be viable without support.</p>
+<h3>Plan (integer programme)</h3><p>Maximise a weighted sum of new energy and first-time access, subject to: budget; capital grants only; every expressway
+stretch of 100 km has a charger where possible; optional Aspirational District weight/minimum; officer exclusions and commitments.
+Robust mode costs every site at its worst shortfall over chosen stress cases. Solved with PuLP/CBC in under a second.</p>
+
+<h2>3. Results (UP, &#8377;10.0 crore)</h2>
+<table class='num'><tr><th>Demand scenario</th><th>Sites funded</th><th>&#8377; crore used</th><th>kWh/day 2028</th><th>Market</th><th>Mandate</th></tr><tr><td>low</td><td>23</td><td>1.6</td><td>1,411</td><td>39</td><td>224</td></tr><tr><td>base</td><td>108</td><td>9.9</td><td>7,541</td><td>225</td><td>147</td></tr><tr><td>high</td><td>2</td><td>0.0</td><td>136</td><td>395</td><td>2</td></tr></table>
+<h3>Same money, different rules (fair test: same sites, same site-specific costs)</h3>
+<table class='num'><tr><th>Rule</th><th>Sites</th><th>&#8377; cr spent</th><th>&#8377; cr to sites already profitable or served</th><th>Extra kWh/day</th><th>First-access EV owners</th></tr><tr><td>Our optimiser</td><td>108</td><td>9.9</td><td>0.0</td><td>7,541</td><td>18,970</td></tr><tr><td>Simple rule: benefit per rupee</td><td>108</td><td>9.7</td><td>0.0</td><td>7,473</td><td>18,952</td></tr><tr><td>Simple rule: largest unmet demand first</td><td>106</td><td>9.9</td><td>0.0</td><td>7,514</td><td>18,988</td></tr><tr><td>Simple rule: worst EV-per-charger district first</td><td>62</td><td>10.0</td><td>0.0</td><td>5,062</td><td>8,050</td></tr><tr><td>Simple rule: biggest town first</td><td>108</td><td>9.7</td><td>0.0</td><td>7,473</td><td>18,952</td></tr><tr><td>Flat-grant ratio rule (₹45 lakh per town)</td><td>22</td><td>9.9</td><td>9.9</td><td>0</td><td>0</td></tr></table>
+<p><b>Reading.</b> A flat grant of &#8377;45 lakh per town to the most charger-starved districts' largest towns spends 9.9 of 9.9 crore
+on sites the market already serves or would build (assuming profitable sites get built anyway; at 50% private entry the flat rule adds
+6,116 kWh/day vs our 7,541).
+Pricing each site is what matters most: the simple "benefit per rupee" rule reaches 99% of the optimiser.
+The optimiser's added value is enforcing the rules (expressway spacing, overrides, robustness, equity).</p>
+
+<h2>4. Robustness</h2>
+<h3>If the &#8377;10.0 crore list is committed today</h3>
+<table class='num'><tr><th>Stress case</th><th>Support needed (&#8377; cr)</th><th>Still need support</th><th>Re-check need</th></tr><tr><td>Base</td><td>9.9</td><td>108</td><td>0</td></tr><tr><td>Low demand scenario</td><td>9.1</td><td>48</td><td>60</td></tr><tr><td>Slower e-rickshaw growth (8%/yr)</td><td>11.7</td><td>104</td><td>4</td></tr><tr><td>Fewer e-rickshaws charge in public</td><td>13.1</td><td>84</td><td>24</td></tr><tr><td>Slow and fast plugs cannot be shared (AC/DC split)</td><td>9.9</td><td>108</td><td>0</td></tr><tr><td>Higher build and running cost</td><td>20.6</td><td>108</td><td>0</td></tr><tr><td>Lower charging margin (price down, power cost up)</td><td>16.3</td><td>108</td><td>0</td></tr><tr><td>Combined: slower e-rickshaw growth + fewer public + AC/DC split</td><td>13.8</td><td>82</td><td>26</td></tr></table>
+<p>Robust alternative: <b>71 sites</b> that stay within &#8377;10.0 crore in every protected case. Joint test (400 draws of all uncertain inputs):
+the default list needs &#8377;2.2 crore-&#8377;13.8 crore (P10-P90), with a 32% chance of exceeding its budget;
+279 of 442 sites keep the same class in at least 80% of draws.</p>
+<h3>Most influential assumptions (one at a time; total support for capital-eligible Mandate sites)</h3>
+<table class='num'><tr><th>Assumption</th><th>Low value &rarr; &#8377; cr</th><th>High value &rarr; &#8377; cr</th></tr><tr><td>Charging price (Rs/kWh)</td><td>28.4</td><td>11.3</td></tr><tr><td>Share of local demand a new hub attracts</td><td>32.6</td><td>18.1</td></tr><tr><td>E-car growth rate</td><td>25.4</td><td>12.4</td></tr><tr><td>Standard hub cost</td><td>16.5</td><td>28.5</td></tr></table>
+
+<h2>5. Validation (independent observations)</h2>
+<table><tr><th>Test</th><th>Result</th><th>Reading</th></tr>
+<tr><td>V1 District official station counts (75)</td><td>Spearman &rho; 0.65 (district EV estimate); town demand 0.54; population 0.64</td><td>Ranks districts as well as population; town demand lower because rural EVs and highway stations are outside towns</td></tr>
+<tr><td>V2 Where operators already built</td><td>AUC 0.80 (population alone 0.83), 12 sites</td><td>Business case computed without existing supply; directional, small sample</td></tr>
+<tr><td>V3 Registrations</td><td>1.14&times;</td><td>Implied gross EV additions vs MoRTH 2024 registrations in UP</td></tr>
+<tr><td>Record and placement tests</td><td>241 class changes over 4 placement tests; single records flip 1 site each</td><td>Feeds the verify-first queue: 294 sites, 139 high priority</td></tr></table>
+
+<h2 class='pb'>6. Charger requirement estimates (physical need, not funding)</h2>
+<p>Standard-hub equivalents (900 kWh/day) needed to meet unmet public demand with today's supply; in brackets, those at sites needing public support.</p>
+<table class='num'><tr><th>Scenario</th><th>2026</th><th>2027</th><th>2030</th></tr><tr><td>low</td><td>491 (224)</td><td>512 (225)</td><td>607 (231)</td></tr><tr><td>base</td><td>737 (147)</td><td>815 (147)</td><td>1,099 (147)</td></tr><tr><td>high</td><td>1,123 (2)</td><td>1,315 (2)</td><td>2,211 (2)</td></tr></table>
+<p>Base 2030: public demand 854 MWh/day, unmet 785 MWh/day; 926 hub-equivalents at profitable sites
+(private build) and 147 at sites needing support. District, expressway and site tables are downloadable in the app (Requirements tab).</p>
+
+<h2>7. National layer</h2><p>All 36 states/UTs from the official replies (station total 29,277 = published 29,277). Indicator: EVs registered
+in 2024 per public station (annual flow / installed stations; a screen, not utilisation). States with &ge;100 stations and the highest ratio:</p>
+<table class='num'><tr><th>State</th><th>Stations (1 Aug 2025)</th><th>EVs registered 2024</th><th>per station</th></tr><tr><td>Bihar</td><td>521</td><td>113,145</td><td>217</td></tr><tr><td>Assam</td><td>344</td><td>68,422</td><td>199</td></tr><tr><td>Uttar Pradesh</td><td>2,326</td><td>378,400</td><td>163</td></tr><tr><td>Chhattisgarh</td><td>346</td><td>49,476</td><td>143</td></tr><tr><td>Odisha</td><td>623</td><td>65,974</td><td>106</td></tr></table>
+
+<h2>8. Scalability roadmap</h2>
+<table><tr><th>Phase</th><th>What</th><th>How</th></tr>
+<tr><td>Now (built)</td><td>UP pilot + national screen</td><td>11-step pipeline, 4-minute rebuild, 67 automatic checks, app with officer controls</td></tr>
+<tr><td>0-3 months</td><td>Calibrate UP</td><td>District VAHAN extracts; field check of the high-priority verify-first sites; operator tariff and cost quotes; DISCOM feeder data for flagged sites</td></tr>
+<tr><td>3-9 months</td><td>Next 5 states</td><td>One config file per state (name, projection, aspirational districts, aliases); same national inputs (BEE counts, VAHAN, OSM, OCM, Census)</td></tr>
+<tr><td>9-18 months</td><td>All India, district level</td><td>Scheduled data refresh; PM E-DRIVE tender results to calibrate costs; OCPI usage feeds from funded sites to replace assumed utilisation</td></tr>
+<tr><td>Ongoing</td><td>Learning loop</td><td>Every recommendation keeps an ID: invited &rarr; bid &rarr; commissioned &rarr; observed use; re-estimate capture, prices and needs yearly</td></tr></table>
+<p><b>Technical scaling.</b> Sites per state are a few hundred to a few thousand; the integer programme solves in seconds and the joint test runs
+400 draws in seconds, so a national run is minutes on a laptop. Inputs are files with provenance; the build id keeps app and data consistent.</p>
+
+<h2>9. Limits (stated in the app)</h2>
+<ul><li>District EV numbers are a population split of state totals until district VAHAN data is added.</li>
+<li>Exact locations known for 50 of 2,326 official UP stations; placement is tested both ways.</li>
+<li>Prices, costs, capture and public-charging shares are estimates with ranges; charging price is the most influential.</li>
+<li>Grid: nearest substation distance only; feeder capacity must be confirmed with the DISCOM.</li>
+<li>Recommendations are screening results for decision support, not funding awards.</li></ul>
+<div class='foot'>Team AIPANDA &middot; Techfest 2026-27 IIT Bombay, EV Infra &amp; Green Mobility AI Challenge 1 &middot; all numbers generated from data build e6de3eac54ee (2026-12-16 00:08) &middot; software developed with AI assistance (Claude, Anthropic); independent review of an earlier version prepared with OpenAI Codex.</div></body></html>
