@@ -44,9 +44,13 @@ def read_one(path):
     if hdr is None:
         raise ValueError("no 'Vehicle Category' header row: was Y-axis set to Vehicle Category?")
     cols = raw.iloc[hdr].fillna("").astype(str).str.strip()
-    if hdr + 1 < len(raw) and not any(EV_COLS.match(c) for c in cols):  # two-row header (group row + fuel row)
-        cols = raw.iloc[hdr + 1].fillna("").astype(str).str.strip().where(lambda c: c != "", cols)
-        hdr += 1
+    if not any(EV_COLS.match(c) for c in cols):  # group row + fuel row, possibly with blank rows between
+        for k in range(hdr + 1, min(hdr + 4, len(raw))):
+            sub = raw.iloc[k].fillna("").astype(str).str.strip()
+            if any(EV_COLS.match(c) for c in sub):
+                cols = sub.where(sub != "", cols)
+                hdr = k
+                break
     df = raw.iloc[hdr + 1:].copy()
     df.columns = cols
     cat_col = next(c for c in cols if re.match(r"(?i)^vehicle\s*category$", c))

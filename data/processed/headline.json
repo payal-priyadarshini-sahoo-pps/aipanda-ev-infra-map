@@ -1,65 +1,65 @@
 {
  "budget_cr": 10.0,
  "plan": {
-  "sites": 108,
-  "towns": 93,
-  "corridor": 15,
-  "spent_cr": 9.88742189599379,
-  "energy": 7540.944110881959,
-  "access": 18969.79288348821,
-  "asp_share": 0.006277465503334258,
-  "asp_sites": 6,
-  "asp_access_share": 0.11693277396181358,
-  "invite": 225,
-  "not_now": 34,
-  "redesign": 5,
+  "sites": 146,
+  "towns": 141,
+  "corridor": 5,
+  "spent_cr": 9.979749654731247,
+  "energy": 9191.33957753801,
+  "access": 40838.63951085885,
+  "asp_share": 0.05825988968062965,
+  "asp_sites": 13,
+  "asp_access_share": 0.10016790930582034,
+  "invite": 140,
+  "not_now": 67,
+  "redesign": 9,
   "status": "Optimal",
   "note": ""
  },
  "per_scenario": {
   "low": {
-   "sites": 23,
-   "towns": 23,
+   "sites": 24,
+   "towns": 24,
    "corridor": 0,
-   "spent_cr": 1.6037603999949492,
-   "energy": 1411.00049308272,
-   "access": 3260.373988837416,
-   "asp_share": 0.0067463229754464,
-   "asp_sites": 1,
+   "spent_cr": 1.4297829041812815,
+   "energy": 1597.2648325933542,
+   "access": 7935.603712336495,
+   "asp_share": 0.0,
+   "asp_sites": 0,
    "asp_access_share": 0.0,
-   "invite": 39,
+   "invite": 35,
    "not_now": 0,
-   "redesign": 201,
+   "redesign": 184,
    "status": "Optimal",
    "note": "Expressway stretches that cannot meet the spacing rule (no eligible site): Agra-Lucknow Expressway km 100-175; Bundelkhand Expressway km 25-100; Bundelkhand Expressway km 50-125; Bundelkhand Expressway km 75-150; Bundelkhand Expressway km 100-175; Ganga Expressway km 275-350"
   },
   "base": {
-   "sites": 108,
-   "towns": 93,
-   "corridor": 15,
-   "spent_cr": 9.88742189599379,
-   "energy": 7540.944110881959,
-   "access": 18969.79288348821,
-   "asp_share": 0.006277465503334258,
-   "asp_sites": 6,
-   "asp_access_share": 0.11693277396181358,
-   "invite": 225,
-   "not_now": 34,
-   "redesign": 5,
+   "sites": 146,
+   "towns": 141,
+   "corridor": 5,
+   "spent_cr": 9.979749654731247,
+   "energy": 9191.33957753801,
+   "access": 40838.63951085885,
+   "asp_share": 0.05825988968062965,
+   "asp_sites": 13,
+   "asp_access_share": 0.10016790930582034,
+   "invite": 140,
+   "not_now": 67,
+   "redesign": 9,
    "status": "Optimal",
    "note": ""
   },
   "high": {
-   "sites": 2,
-   "towns": 2,
+   "sites": 4,
+   "towns": 4,
    "corridor": 0,
-   "spent_cr": 0.04593165785616708,
-   "energy": 136.2026923110248,
-   "access": 144.58833300277595,
+   "spent_cr": 0.1065726227178641,
+   "energy": 253.8945457034198,
+   "access": 329.8894362476665,
    "asp_share": 0.0,
    "asp_sites": 0,
    "asp_access_share": 0.0,
-   "invite": 395,
+   "invite": 388,
    "not_now": 0,
    "redesign": 0,
    "status": "Optimal",
@@ -68,31 +68,31 @@
  },
  "classes": {
   "low": {
-   "Mandate": 224,
-   "Covered": 115,
-   "Low demand": 64,
-   "Market": 39
+   "Mandate": 208,
+   "Covered": 110,
+   "Low demand": 89,
+   "Market": 35
   },
   "base": {
-   "Market": 225,
-   "Mandate": 147,
-   "Covered": 70
+   "Mandate": 222,
+   "Market": 140,
+   "Covered": 80
   },
   "high": {
-   "Market": 395,
-   "Covered": 45,
-   "Mandate": 2
+   "Market": 388,
+   "Covered": 50,
+   "Mandate": 4
   }
  },
  "total_shortfall_cr": {
-  "low": 37.6187855647235,
-  "base": 21.96362273343661,
-  "high": 0.04593165785616708
+  "low": 35.24303946505188,
+  "base": 28.45646056000331,
+  "high": 0.1065726227178641
  },
  "capital_eligible_shortfall_cr": {
-  "low": 1.6037603999949492,
-  "base": 21.258353335487595,
-  "high": 0.04593165785616708
+  "low": 1.429782904181281,
+  "base": 27.134758865851502,
+  "high": 0.1065726227178641
  },
  "flat_rule": {
   "sites": 22,
@@ -113,7 +113,7 @@
    "length_km": 293,
    "points": 11,
    "gap_before_km": 200,
-   "gap_after_km": 68
+   "gap_after_km": 100
   },
   {
    "corridor": "Delhi-Meerut Expressway",
@@ -166,15 +166,15 @@
   }
  ],
  "groups": {
-  "build_now": 62,
-  "depends": 271,
-  "wait": 64
+  "build_now": 59,
+  "depends": 227,
+  "wait": 106
  },
  "fixed_plan_worst_case": {
   "case": "cost_high",
   "label": "Higher build and running cost",
-  "support_cr": 20.566330666002173,
-  "still_mandate": 108,
+  "support_cr": 22.418897819538277,
+  "still_mandate": 146,
   "turn_market": 0,
   "recheck_need": 0
  }

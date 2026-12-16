@@ -99,9 +99,12 @@ big5 = list(s[(s.cls_base == "Mandate") & (s.operating_gap_base <= 0)].nlargest(
 pi = P.make_plan(s, 0.1e7, "base", force=big5)
 check("impossible commitments reported as infeasible", pi["status"] != "Optimal", f"({pi['status']})")
 comp, _ = P.comparison(s, 10e7, "base", 1.0, p10)
-ours = comp.iloc[0].additional_energy
-check("fair comparison: optimiser >= every simple rule on energy", ours >= comp.iloc[1:].additional_energy.max() - 1,
-      str(comp.additional_energy.round(0).to_dict()))
+p_free = P.make_plan(s, 10e7, "base", max_gap_km=0)
+ours = P.summarise(P.plan_view(s, p_free), p_free)["energy"]
+check("fair comparison: optimiser (no spacing rule, like the simple rules) >= every simple rule on energy",
+      ours >= comp.iloc[1:].additional_energy.max() - 1, str(comp.additional_energy.round(0).to_dict()))
+cost = 1 - comp.iloc[0].additional_energy / max(ours, 1e-9)
+check("expressway spacing rule costs under 5% of energy", cost < 0.05, f"({100 * cost:.1f}%)")
 
 # ------------------------------------------------------------------ scenario consistency (GPT review: site files used base numbers)
 bad, n = 0, 0

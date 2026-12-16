@@ -1,295 +1,281 @@
 site_id,name,district,kind,cls_base,action,shortfall_base,evs_nearby_base,verify_level,verify_reasons
-S-0061,Lucknow,Lucknow,town,Market,Invite,0.0,36801.84494284934,High,"one charger record (GLIDA JANESHWAR MISHRA PARK , raw power restored)"
-S-0216,Sultanpur,Sultanpur,town,Market,Invite,0.0,2069.8669711706334,High,"working share of unmapped official chargers 75%: Market -> Covered; class uncertain in joint test (P Market 52%, P Mandate 16%)"
-S-0260,Lalitpur,Lalitpur,town,Market,Invite,0.0,1877.5725901468363,High,"working share of unmapped official chargers 75%: Market -> Covered; class uncertain in joint test (P Market 59%, P Mandate 25%)"
-S-0236,Hapur,Hapur,town,Market,Invite,0.0,1016.8804244300142,High,"working share of unmapped official chargers 75%: Market -> Covered; class uncertain in joint test (P Market 55%, P Mandate 30%)"
-S-0105,Babugarh,Hapur,town,Market,Invite,0.0,513.8360077010941,High,working share of unmapped official chargers 75%: Market -> Mandate; population is a default value
-S-0123,Barla,Muzaffarnagar,town,Market,Invite,0.0,410.0819881564065,High,official chargers placed by population: Market -> Mandate; population is a default value
-S-0331,Chhapar,Muzaffarnagar,town,Market,Invite,0.0,410.0819881564065,High,official chargers placed by population: Market -> Mandate; population is a default value
-S-0111,Miranpur,Muzaffarnagar,town,Market,Invite,0.0,410.0819881564065,High,official chargers placed by population: Market -> Mandate; population is a default value
-S-0242,Asmoli,Sambhal,town,Market,Invite,0.0,403.4098560064703,High,official chargers placed by population: Market -> Mandate; population is a default value
-S-0320,Babrala,Sambhal,town,Market,Invite,0.0,403.4098560064703,High,official chargers placed by population: Market -> Mandate; population is a default value
-S-0300,Gawan,Sambhal,town,Market,Invite,0.0,403.4098560064703,High,official chargers placed by population: Market -> Mandate; population is a default value
-S-0308,Vindhyachal,Mirzapur,town,Market,Invite,0.0,402.7252995709202,High,official chargers placed by population: Market -> Mandate; population is a default value
-S-0001,Ahraura,Mirzapur,town,Market,Invite,0.0,402.7252995709202,High,official chargers placed by population: Market -> Mandate; population is a default value
-S-0312,Khamaria,Mirzapur,town,Market,Invite,0.0,402.7252995709202,High,official chargers placed by population: Market -> Mandate; population is a default value
-S-0298,Kachhwa,Mirzapur,town,Market,Invite,0.0,402.7252995709202,High,official chargers placed by population: Market -> Mandate; population is a default value
-S-0311,Gaipura,Mirzapur,town,Market,Invite,0.0,402.7252995709202,High,official chargers placed by population: Market -> Mandate; population is a default value
-S-0003,Manikpur Sarhat,Chitrakoot,town,Market,Invite,0.0,402.2238664078972,High,official chargers placed by population: Market -> Mandate; population is a default value
-S-0006,Chitrakoot Dham,Chitrakoot,town,Market,Invite,0.0,402.2238664078972,High,official chargers placed by population: Market -> Mandate; population is a default value
-S-0243,Mahrauni,Lalitpur,town,Market,Invite,0.0,396.93500124094896,High,official chargers placed by population: Market -> Mandate; population is a default value
-S-0314,Barua Sagar,Jhansi,town,Mandate,Fund,1132799.2017776468,307.0992694022111,High,"working share of unmapped official chargers 75%: Mandate -> Covered; population is a default value; class uncertain in joint test (P Market 1%, P Mandate 54%)"
-S-0099,Dibai,Bulandshahr,town,Mandate,Fund,940633.7304764764,416.5532000109601,High,"official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; working share of unmapped official chargers 75%: Mandate -> Covered; population is a default value; class uncertain in joint test (P Market 4%, P Mandate 49%)"
-S-0309,Ahmedgarh,Bulandshahr,town,Mandate,Fund,940633.7304764764,416.5532000109601,High,"official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; working share of unmapped official chargers 75%: Mandate -> Covered; population is a default value; class uncertain in joint test (P Market 4%, P Mandate 49%)"
-S-0327,Sahanpur,Bijnor,town,Mandate,Fund,892974.9239976259,411.6849814634834,High,"official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; working share of unmapped official chargers 75%: Mandate -> Covered; population is a default value; class uncertain in joint test (P Market 6%, P Mandate 52%)"
-S-0200,Kiratpur,Bijnor,town,Mandate,Fund,892974.9239976259,411.6849814634834,High,"official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; working share of unmapped official chargers 75%: Mandate -> Covered; population is a default value; class uncertain in joint test (P Market 6%, P Mandate 52%)"
-S-0076,Achhnera,Agra,town,Mandate,Fund,873542.659471043,365.81359233663386,High,working share of unmapped official chargers 75%: Mandate -> Covered; population is a default value
-S-0334,Kheragarh,Agra,town,Mandate,Fund,873542.659471043,365.81359233663386,High,working share of unmapped official chargers 75%: Mandate -> Covered; population is a default value
-S-0274,Jewar,Gautam Buddha Nagar,town,Mandate,Fund,861951.5275338433,345.9284308155178,High,working share of unmapped official chargers 75%: Mandate -> Covered; population is a default value
-S-0271,Sonauli,Maharajganj,town,Mandate,Fund,845560.7230625784,447.7300424463939,High,"official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; working share of unmapped official chargers 75%: Mandate -> Covered; population is a default value; class uncertain in joint test (P Market 8%, P Mandate 46%)"
-S-0338,Meerganj,Bareilly,town,Mandate,Fund,724871.9437425795,454.4435623246729,High,official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; working share of unmapped official chargers 75%: Mandate -> Covered; population is a default value
-S-0366,Navalpur,Aligarh,town,Mandate,Fund,704863.1910447644,413.60290052861006,High,official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; population is a default value
-S-0047,Jagdishpur,Amethi,town,Mandate,Fund,669707.1319382054,454.05856345833246,High,official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; working share of unmapped official chargers 75%: Mandate -> Covered; population is a default value
-S-0015,Saidpur,Ghazipur,town,Mandate,Fund,623564.8811073808,445.6548667252227,High,official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; working share of unmapped official chargers 75%: Mandate -> Covered
-S-0128,Purkaji,Muzaffarnagar,town,Mandate,Fund,619794.7331775816,410.0819881564065,High,official chargers not placed (mapped only): Mandate -> Market; population is a default value
-S-0270,Kolhui,Maharajganj,town,Mandate,Fund,571845.9204702624,447.7300424463939,High,official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; population is a default value
-S-0115,Thana Bhawan,Shamli,town,Mandate,Fund,527867.50890945,437.0716868873611,High,official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; population is a default value
-S-0367,Mohammadpur Devmal,Bijnor,town,Mandate,Fund,500488.9484843936,411.6849814634834,High,official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; population is a default value
-S-0198,Mandawar,Bijnor,town,Mandate,Fund,500488.9484843936,411.6849814634834,High,official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; population is a default value
-S-0252,Bharwari,Kaushambi,town,Mandate,Fund,497935.0443136229,429.3570046986591,High,official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; population is a default value
-S-0237,Tundla,Firozabad,town,Mandate,Fund,464431.0191912668,443.852469528069,High,official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; population is a default value
-S-0050,Tanda,Ambedkar Nagar,town,Mandate,Fund,432779.1748162928,477.5351935629487,High,official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; population is a default value
-S-0090,Sitapur,Sitapur,town,Market,Invite,0.0,3035.9539237041013,Medium,working share of unmapped official chargers 75%: Market -> Mandate
-S-0185,Moradabad,Moradabad,town,Market,Invite,0.0,2862.132814118538,Medium,population is a default value
-S-0060,Basti,Basti,town,Market,Invite,0.0,1971.57603178147,Medium,working share of unmapped official chargers 75%: Market -> Covered
-S-0125,Sarsawa,Saharanpur,town,Market,Invite,0.0,1933.9963278512205,Medium,population is a default value
-S-0246,Pandit Deen Dayal Upadhyaya Nagar,Chandauli,town,Market,Invite,0.0,1833.3177875993665,Medium,working share of unmapped official chargers 75%: Market -> Mandate
-S-0116,Deoband,Saharanpur,town,Market,Invite,0.0,679.3667643059296,Medium,working share of unmapped official chargers 75%: Market -> Mandate
-S-0234,Garhmuktesar,Hapur,town,Market,Invite,0.0,513.8360077010941,Medium,population is a default value
-S-0341,Dhaulana,Hapur,town,Market,Invite,0.0,513.8360077010941,Medium,population is a default value
-S-0094,Nanpara,Bahraich,town,Market,Invite,0.0,509.8195019132129,Medium,population is a default value
-S-0067,Ramkola,Kushinagar,town,Market,Invite,0.0,503.7356539631666,Medium,population is a default value
-S-0158,Kushinagar,Kushinagar,town,Market,Invite,0.0,503.7356539631666,Medium,population is a default value
-S-0054,Hata,Kushinagar,town,Market,Invite,0.0,503.7356539631666,Medium,population is a default value
-S-0073,Khadda,Kushinagar,town,Market,Invite,0.0,503.7356539631666,Medium,population is a default value
-S-0214,Mariahu,Jaunpur,town,Market,Invite,0.0,502.5981418855119,Medium,population is a default value
-S-0020,Mungra Badshahpur,Jaunpur,town,Market,Invite,0.0,502.5981418855119,Medium,population is a default value
-S-0253,Shahganj,Jaunpur,town,Market,Invite,0.0,502.5981418855119,Medium,population is a default value
-S-0250,Mehdawal,Sant Kabir Nagar,town,Market,Invite,0.0,497.6879692801832,Medium,population is a default value
-S-0055,Maghar,Sant Kabir Nagar,town,Market,Invite,0.0,497.6879692801832,Medium,population is a default value
-S-0071,Paraspur,Gonda,town,Market,Invite,0.0,494.4579382729052,Medium,population is a default value
-S-0063,Nawabganj,Gonda,town,Market,Invite,0.0,494.4579382729052,Medium,population is a default value
-S-0356,Sahatwar,Ballia,town,Market,Invite,0.0,493.8773619367606,Medium,population is a default value
-S-0245,Garhi Manikpur,Pratapgarh,town,Market,Invite,0.0,493.06982916781214,Medium,population is a default value
-S-0026,Kunda,Pratapgarh,town,Market,Invite,0.0,493.06982916781214,Medium,population is a default value
-S-0351,Kanchanpur,Deoria,town,Market,Invite,0.0,483.8639685426433,Medium,population is a default value
-S-0150,Salempur,Deoria,town,Market,Invite,0.0,483.8639685426433,Medium,population is a default value
-S-0169,Rudrapur,Deoria,town,Market,Invite,0.0,483.8639685426433,Medium,population is a default value
-S-0340,Hetimpur,Deoria,town,Market,Invite,0.0,483.8639685426433,Medium,population is a default value
-S-0352,Baghauch,Deoria,town,Market,Invite,0.0,483.8639685426433,Medium,population is a default value
-S-0179,Kaimganj,Farrukhabad,town,Market,Invite,0.0,481.39114840872975,Medium,population is a default value
-S-0079,Domariaganj,Siddharthnagar,town,Market,Invite,0.0,480.5799911077168,Medium,population is a default value
-S-0328,Hallaur,Siddharthnagar,town,Market,Invite,0.0,480.5799911077168,Medium,population is a default value
-S-0092,Bhinga,Shravasti,town,Market,Invite,0.0,477.4603409432691,Medium,population is a default value
-S-0037,Lambhua,Sultanpur,town,Market,Invite,0.0,477.3319973570405,Medium,population is a default value
-S-0045,Kurebhar,Sultanpur,town,Market,Invite,0.0,477.3319973570405,Medium,population is a default value
-S-0130,Sandi,Hardoi,town,Market,Invite,0.0,474.41384508250127,Medium,population is a default value
-S-0175,Shahabad,Hardoi,town,Market,Invite,0.0,474.41384508250127,Medium,population is a default value
-S-0078,Bilgram,Hardoi,town,Market,Invite,0.0,474.41384508250127,Medium,population is a default value
-S-0337,Bilsi,Budaun,town,Market,Invite,0.0,473.6437672201343,Medium,population is a default value
-S-0257,Haidargarh,Barabanki,town,Market,Invite,0.0,472.0445780033322,Medium,population is a default value
-S-0077,Fatehpur,Barabanki,town,Market,Invite,0.0,472.0445780033322,Medium,population is a default value
-S-0041,Barhalganj,Gorakhpur,town,Market,Invite,0.0,470.48913061754206,Medium,population is a default value
-S-0283,Sikariganj,Gorakhpur,town,Market,Invite,0.0,470.48913061754206,Medium,population is a default value
-S-0332,Sahjanwa,Gorakhpur,town,Market,Invite,0.0,470.48913061754206,Medium,population is a default value
-S-0275,Banda,Shahjahanpur,town,Market,Invite,0.0,470.073486883705,Medium,population is a default value
-S-0138,Shahjahanpur,Shahjahanpur,town,Market,Invite,0.0,470.073486883705,Medium,population is a default value
-S-0348,BANKATI,Basti,town,Market,Invite,0.0,469.4376076743985,Medium,population is a default value
-S-0085,Biswan,Sitapur,town,Market,Invite,0.0,468.95190506024977,Medium,population is a default value
-S-0346,Khairabad,Sitapur,town,Market,Invite,0.0,468.95190506024977,Medium,population is a default value
-S-0170,Sidhauli,Sitapur,town,Market,Invite,0.0,468.95190506024977,Medium,population is a default value
-S-0051,Dibiyapur,Auraiya,town,Market,Invite,0.0,466.0342154491916,Medium,population is a default value
-S-0221,Auraiya,Auraiya,town,Market,Invite,0.0,466.0342154491916,Medium,population is a default value
-S-0229,Aliganj,Etah,town,Market,Invite,0.0,465.48210575829313,Medium,population is a default value
-S-0040,Pukhrayan,Kanpur Dehat,town,Market,Invite,0.0,464.7893967527236,Medium,population is a default value
-S-0044,Akbarpur,Kanpur Dehat,town,Market,Invite,0.0,464.7893967527236,Medium,population is a default value
-S-0349,Sadar Bazar Ayodhya Cantt,Ayodhya,town,Market,Invite,0.0,464.5162156044207,Medium,population is a default value
-S-0058,Rudauli,Ayodhya,town,Market,Invite,0.0,464.5162156044207,Medium,population is a default value
-S-0013,Suriyawan,Bhadohi,town,Market,Invite,0.0,462.8162390795692,Medium,population is a default value
-S-0154,Gopiganj,Bhadohi,town,Market,Invite,0.0,462.8162390795692,Medium,population is a default value
-S-0180,Wazirganj,Budaun,town,Mandate,Fund,407246.876589558,473.6437672201343,High,official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; population is a default value
-S-0155,Zamania,Ghazipur,town,Market,Invite,0.0,457.94257572406553,Medium,population is a default value
-S-0359,Dullahapur,Ghazipur,town,Market,Invite,0.0,457.94257572406553,Medium,population is a default value
-S-0322,Mainpur,Ghazipur,town,Market,Invite,0.0,457.94257572406553,Medium,population is a default value
-S-0295,Seorai,Ghazipur,town,Market,Invite,0.0,457.94257572406553,Medium,population is a default value
-S-0296,Dewal,Ghazipur,town,Market,Invite,0.0,457.94257572406553,Medium,population is a default value
-S-0360,Deva,Ghazipur,town,Market,Invite,0.0,457.94257572406553,Medium,population is a default value
-S-0152,Dohrighat,Mau,town,Market,Invite,0.0,456.2142099153537,Medium,population is a default value
-S-0166,Kannauj,Kannauj,town,Market,Invite,0.0,456.0706522531797,Medium,population is a default value
-S-0224,Gursahaiganj,Kannauj,town,Market,Invite,0.0,456.0706522531797,Medium,population is a default value
-S-0290,Tirwaganj,Kannauj,town,Market,Invite,0.0,456.0706522531797,Medium,population is a default value
-S-0129,Shahi,Bareilly,town,Market,Invite,0.0,454.4435623246729,Medium,population is a default value
-S-0034,Dalmau,Rae Bareli,town,Market,Invite,0.0,454.328695932298,Medium,population is a default value
-S-0032,Salon,Rae Bareli,town,Market,Invite,0.0,454.328695932298,Medium,population is a default value
-S-0043,Musarfirkhana,Amethi,town,Market,Invite,0.0,454.05856345833246,Medium,population is a default value
-S-0038,Gauriganj,Amethi,town,Market,Invite,0.0,454.05856345833246,Medium,population is a default value
-S-0266,Amethi,Amethi,town,Market,Invite,0.0,454.05856345833246,Medium,population is a default value
-S-0049,Inhauna,Amethi,town,Market,Invite,0.0,454.05856345833246,Medium,population is a default value
-S-0084,Balrampur,Balrampur,town,Market,Invite,0.0,448.3691427489993,Medium,population is a default value
-S-0284,Utraula,Balrampur,town,Market,Invite,0.0,448.3691427489993,Medium,population is a default value
-S-0002,Chakia,Chandauli,town,Market,Invite,0.0,447.86484007319694,Medium,population is a default value
-S-0342,Saiyad Raja,Chandauli,town,Market,Invite,0.0,447.86484007319694,Medium,population is a default value
-S-0276,Maharajganj,Maharajganj,town,Market,Invite,0.0,447.7300424463939,Medium,population is a default value
-S-0324,Lehra,Maharajganj,town,Market,Invite,0.0,447.7300424463939,Medium,population is a default value
-S-0074,Siswa Bazar,Maharajganj,town,Market,Invite,0.0,447.7300424463939,Medium,population is a default value
-S-0323,Brijmanganj,Maharajganj,town,Market,Invite,0.0,447.7300424463939,Medium,population is a default value
-S-0131,Anand Nagar,Maharajganj,town,Market,Invite,0.0,447.7300424463939,Medium,population is a default value
-S-0273,Khaga,Fatehpur,town,Market,Invite,0.0,447.4104133854528,Medium,population is a default value
-S-0305,Khakhreru,Fatehpur,town,Market,Invite,0.0,447.4104133854528,Medium,population is a default value
-S-0255,Baghpat,Bagpat,town,Market,Invite,0.0,446.9967055960352,Medium,population is a default value
-S-0279,Chhaprauli,Bagpat,town,Market,Invite,0.0,446.9967055960352,Medium,population is a default value
-S-0303,Nawab Ganj,Unnao,town,Market,Invite,0.0,445.04277198887377,Medium,population is a default value
-S-0244,Shuklaganj,Unnao,town,Market,Invite,0.0,445.04277198887377,Medium,population is a default value
-S-0056,Mohan,Unnao,town,Market,Invite,0.0,445.04277198887377,Medium,population is a default value
-S-0173,Bangarmau,Unnao,town,Market,Invite,0.0,445.04277198887377,Medium,population is a default value
-S-0053,Safipur,Unnao,town,Market,Invite,0.0,445.04277198887377,Medium,population is a default value
-S-0203,Mailani,Lakhimpur Kheri,town,Market,Invite,0.0,443.029726140647,Medium,population is a default value
-S-0202,Gola Gokarannath,Lakhimpur Kheri,town,Market,Invite,0.0,443.029726140647,Medium,population is a default value
-S-0319,Aliganj,Lakhimpur Kheri,town,Market,Invite,0.0,443.029726140647,Medium,population is a default value
-S-0103,Palia Kalan,Lakhimpur Kheri,town,Market,Invite,0.0,443.029726140647,Medium,population is a default value
-S-0101,Nighasan,Lakhimpur Kheri,town,Market,Invite,0.0,443.029726140647,Medium,population is a default value
-S-0142,Vrindavan,Mathura,town,Market,Invite,0.0,437.04940829513794,Medium,population is a default value
-S-0280,Govardhan,Mathura,town,Market,Invite,0.0,437.04940829513794,Medium,population is a default value
-S-0082,Farah,Mathura,town,Market,Invite,0.0,437.04940829513794,Medium,population is a default value
-S-0362,Bisawar,Hathras,town,Market,Invite,0.0,436.9119242365493,Medium,population is a default value
-S-0186,Gajraula,Amroha,town,Market,Invite,0.0,431.94860253462497,Medium,population is a default value
-S-0354,Paschim Sharira,Kaushambi,town,Market,Invite,0.0,429.3570046986591,Medium,population is a default value
-S-0014,Manjhanpur,Kaushambi,town,Market,Invite,0.0,429.3570046986591,Medium,population is a default value
-S-0353,Karari,Kaushambi,town,Market,Invite,0.0,429.3570046986591,Medium,population is a default value
-S-0262,Sarai Aquil,Kaushambi,town,Market,Invite,0.0,429.3570046986591,Medium,population is a default value
-S-0361,Bhargain,Kasganj,town,Market,Invite,0.0,424.2787843472767,Medium,population is a default value
-S-0336,Patiyali,Kasganj,town,Market,Invite,0.0,424.2787843472767,Medium,population is a default value
-S-0330,Ganj Dundwara,Kasganj,town,Market,Invite,0.0,424.2787843472767,Medium,population is a default value
-S-0222,Kuraoli,Mainpuri,town,Market,Invite,0.0,424.2741191145624,Medium,population is a default value
-S-0225,Bhongaon,Mainpuri,town,Market,Invite,0.0,424.2741191145624,Medium,population is a default value
-S-0176,Bewar,Mainpuri,town,Market,Invite,0.0,424.2741191145624,Medium,population is a default value
-S-0235,Siyana,Bulandshahr,town,Market,Invite,0.0,416.5532000109601,Medium,population is a default value
-S-0096,Atrauli,Aligarh,town,Market,Invite,0.0,413.60290052861006,Medium,population is a default value
-S-0098,Tappal,Aligarh,town,Market,Invite,0.0,413.60290052861006,Medium,population is a default value
-S-0265,Khair,Aligarh,town,Market,Invite,0.0,413.60290052861006,Medium,population is a default value
-S-0197,Dhampur,Bijnor,town,Market,Invite,0.0,411.6849814634834,Medium,population is a default value
-S-0199,Barhāpura,Bijnor,town,Market,Invite,0.0,411.6849814634834,Medium,population is a default value
-S-0114,Afzalgarh,Bijnor,town,Market,Invite,0.0,411.6849814634834,Medium,population is a default value
-S-0110,Sahaspur,Bijnor,town,Market,Invite,0.0,411.6849814634834,Medium,population is a default value
-S-0187,Noorpur,Bijnor,town,Market,Invite,0.0,411.6849814634834,Medium,population is a default value
-S-0189,Seohara,Bijnor,town,Market,Invite,0.0,411.6849814634834,Medium,population is a default value
-S-0194,Sherkot,Bijnor,town,Market,Invite,0.0,411.6849814634834,Medium,population is a default value
-S-0196,Nagina,Bijnor,town,Market,Invite,0.0,411.6849814634834,Medium,population is a default value
-S-0286,Hastinapur,Meerut,town,Market,Invite,0.0,397.53632618056713,Medium,official chargers placed by population: Market -> Mandate
-S-0207,Badshahibagh,Saharanpur,town,Mandate,Fund,218499.7995610295,352.9889122594781,High,"population is a default value; class uncertain in joint test (P Market 45%, P Mandate 55%)"
-S-0124,Chhutmalpur,Saharanpur,town,Mandate,Fund,218499.7995610295,352.9889122594781,High,"population is a default value; class uncertain in joint test (P Market 45%, P Mandate 55%)"
-S-0127,Ambahata,Saharanpur,town,Mandate,Fund,218499.7995610295,352.9889122594781,High,"population is a default value; class uncertain in joint test (P Market 45%, P Mandate 55%)"
-S-0365,Lakhnauti,Saharanpur,town,Mandate,Fund,218499.7995610295,352.9889122594781,High,"population is a default value; class uncertain in joint test (P Market 45%, P Mandate 55%)"
-S-0239,Shamsabad,Agra,town,Mandate,Fund,164087.33503716506,365.81359233663386,High,"population is a default value; class uncertain in joint test (P Market 49%, P Mandate 51%)"
-S-0162,Bah,Agra,town,Mandate,Fund,164087.33503716506,365.81359233663386,High,"population is a default value; class uncertain in joint test (P Market 49%, P Mandate 51%)"
-S-0064,Pinahat,Agra,town,Mandate,Fund,164087.33503716506,365.81359233663386,High,"population is a default value; class uncertain in joint test (P Market 49%, P Mandate 51%)"
-S-0301,Barhan,Agra,town,Mandate,Fund,164087.33503716506,365.81359233663386,High,"population is a default value; class uncertain in joint test (P Market 49%, P Mandate 51%)"
-S-0148,Mohammadabad,Ghazipur,town,Mandate,Fund,154377.10475279286,457.94257572406553,High,"official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; working share of unmapped official chargers 25%: Mandate -> Market; population is a default value; class uncertain in joint test (P Market 50%, P Mandate 50%)"
-S-0335,Misrikh,Sitapur,town,Mandate,Fund,158879.5835208988,351.00285643552104,High,"class uncertain in joint test (P Market 50%, P Mandate 50%)"
-S-0021,Saini,Kaushambi,town,Mandate,Fund,145232.9619579256,429.3570046986591,High,"official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; working share of unmapped official chargers 25%: Mandate -> Market; population is a default value; class uncertain in joint test (P Market 51%, P Mandate 49%)"
-S-0263,Sirathu,Kaushambi,town,Mandate,Fund,145232.9619579256,429.3570046986591,High,"official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; working share of unmapped official chargers 25%: Mandate -> Market; population is a default value; class uncertain in joint test (P Market 51%, P Mandate 49%)"
-S-0358,Aurangabad,Mau,town,Mandate,Fund,117488.19954610226,456.2142099153537,High,"official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; working share of unmapped official chargers 25%: Mandate -> Market; population is a default value; class uncertain in joint test (P Market 53%, P Mandate 47%)"
-S-0259,Kalpi,Jalaun,town,Mandate,Fund,119675.09521710244,370.5428131972084,High,"population is a default value; class uncertain in joint test (P Market 52%, P Mandate 48%)"
-S-0289,Konch,Jalaun,town,Mandate,Fund,119675.09521710244,370.5428131972084,High,"population is a default value; class uncertain in joint test (P Market 52%, P Mandate 48%)"
-S-0326,Kuthond,Jalaun,town,Mandate,Fund,119675.09521710244,370.5428131972084,High,"population is a default value; class uncertain in joint test (P Market 52%, P Mandate 48%)"
-S-0251,Kotra,Jalaun,town,Mandate,Fund,119675.09521710244,370.5428131972084,High,"population is a default value; class uncertain in joint test (P Market 52%, P Mandate 48%)"
-S-0146,Greater Noida,Gautam Buddha Nagar,town,Covered,Covered,0.0,1419.6252276268362,High,"official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Market; working share of unmapped official chargers 25%: Covered -> Mandate; one charger record (Savoy Suites Charging Station, removed)"
-S-0292,Shahganj,Sonbhadra,town,Mandate,Fund,103446.58311502136,369.6984172245578,High,"population is a default value; class uncertain in joint test (P Market 52%, P Mandate 48%)"
-S-0293,Dalla,Sonbhadra,town,Mandate,Fund,103446.58311502136,369.6984172245578,High,"population is a default value; class uncertain in joint test (P Market 52%, P Mandate 48%)"
-S-0364,Rihand,Sonbhadra,town,Mandate,Fund,103446.58311502136,369.6984172245578,High,"population is a default value; class uncertain in joint test (P Market 52%, P Mandate 48%)"
-S-0159,Obra,Sonbhadra,town,Mandate,Fund,103446.58311502136,369.6984172245578,High,"population is a default value; class uncertain in joint test (P Market 52%, P Mandate 48%)"
-S-0306,Churk,Sonbhadra,town,Mandate,Fund,103446.58311502136,369.6984172245578,High,"population is a default value; class uncertain in joint test (P Market 52%, P Mandate 48%)"
-S-0213,Ghorawal,Sonbhadra,town,Mandate,Fund,103446.58311502136,369.6984172245578,High,"population is a default value; class uncertain in joint test (P Market 52%, P Mandate 48%)"
-S-0109,Mawana,Meerut,town,Mandate,Fund,93518.66439978892,377.0208576408636,High,"population is a default value; class uncertain in joint test (P Market 52%, P Mandate 48%)"
-S-0288,Phaphamau,Prayagraj,town,Mandate,Fund,1135021.6794529655,236.7628037464341,Medium,population is a default value
-S-0317,Kalinjar,Banda,town,Mandate,Fund,64199.14499753938,399.0721281201149,High,"official chargers not placed (mapped only): Mandate -> Market; population is a default value; class uncertain in joint test (P Market 55%, P Mandate 45%)"
-S-0008,Atarra Buzurg,Banda,town,Mandate,Fund,64199.14499753938,399.0721281201149,High,"official chargers not placed (mapped only): Mandate -> Market; population is a default value; class uncertain in joint test (P Market 55%, P Mandate 45%)"
-S-0321,Mawai,Banda,town,Mandate,Fund,64199.14499753938,399.0721281201149,High,"official chargers not placed (mapped only): Mandate -> Market; population is a default value; class uncertain in joint test (P Market 55%, P Mandate 45%)"
-S-0315,Karchana,Prayagraj,town,Mandate,Fund,914429.01201321,236.7628037464341,Medium,population is a default value
-S-0005,Shankargarh,Prayagraj,town,Mandate,Fund,914429.01201321,236.7628037464341,Medium,population is a default value
-S-0307,Ranipur,Jhansi,town,Mandate,Fund,889354.031982044,307.0992694022111,Medium,population is a default value
-S-0282,Gokul,Mathura,town,Mandate,Fund,41597.43222535445,437.04940829513794,High,"official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; working share of unmapped official chargers 25%: Mandate -> Market; population is a default value; class uncertain in joint test (P Market 56%, P Mandate 44%)"
-S-0118,Gangoh,Saharanpur,town,Mandate,Fund,699416.4903293037,352.9889122594781,Medium,population is a default value
-S-0126,Nakur,Saharanpur,town,Mandate,Fund,699416.4903293037,352.9889122594781,Medium,population is a default value
-S-0248,Dankaur,Gautam Buddha Nagar,town,Mandate,Fund,599256.5791318269,345.9284308155178,Medium,population is a default value
-S-0204,Rampur Maniharan,Saharanpur,town,Mandate,Fund,537703.026628271,352.9889122594781,Medium,population is a default value
-S-0122,Nagal,Saharanpur,town,Mandate,Fund,537703.026628271,352.9889122594781,Medium,population is a default value
-S-0117,Nanauta,Saharanpur,town,Mandate,Fund,537703.026628271,352.9889122594781,Medium,population is a default value
-S-0347,Jalalabad,Shamli,town,Mandate,Fund,11920.821600024296,437.0716868873611,High,"official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; working share of unmapped official chargers 25%: Mandate -> Market; population is a default value; class uncertain in joint test (P Market 57%, P Mandate 43%)"
-S-0023,Moth,Jhansi,town,Mandate,Fund,505708.4883515597,307.0992694022111,Medium,population is a default value
-S-0313,Poonch,Jhansi,town,Mandate,Fund,505708.4883515597,307.0992694022111,Medium,population is a default value
-S-0310,Tahrauli,Jhansi,town,Mandate,Fund,505708.4883515597,307.0992694022111,Medium,population is a default value
-S-0018,Garautha,Jhansi,town,Mandate,Fund,505708.4883515597,307.0992694022111,Medium,population is a default value
-S-0316,Katera,Jhansi,town,Mandate,Fund,505708.4883515597,307.0992694022111,Medium,population is a default value
-S-0304,Samthar,Jhansi,town,Mandate,Fund,505708.4883515597,307.0992694022111,Medium,population is a default value
-S-0355,fafrana,Ghaziabad,town,Mandate,Fund,488259.688957902,338.36950391618143,Medium,population is a default value
-S-0339,Lalganj,Azamgarh,town,Covered,Covered,0.0,520.3853086705766,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market; working share of unmapped official chargers 25%: Covered -> Mandate
-S-0325,Rupadiya,Bahraich,town,Covered,Covered,0.0,509.8195019132129,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market; working share of unmapped official chargers 25%: Covered -> Mandate
-S-0184,Rampur,Rampur,town,Covered,Covered,0.0,504.2633644793774,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market
-S-0192,Tanda,Rampur,town,Covered,Covered,0.0,504.2633644793774,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market; working share of unmapped official chargers 25%: Covered -> Mandate
-S-0247,Tamkuhi Raj,Kushinagar,town,Covered,Covered,0.0,503.7356539631666,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market; working share of unmapped official chargers 25%: Covered -> Mandate
-S-0022,Machhlishahr,Jaunpur,town,Covered,Covered,0.0,502.5981418855119,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market; working share of unmapped official chargers 25%: Covered -> Mandate
-S-0144,Belthara Road,Ballia,town,Covered,Covered,0.0,493.8773619367606,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market; working share of unmapped official chargers 25%: Covered -> Mandate
-S-0062,Bilhaur,Kanpur Nagar,town,Mandate,Fund,452409.4127035344,317.69409158571585,Medium,population is a default value
-S-0036,Ghatampur,Kanpur Nagar,town,Mandate,Fund,452409.4127035344,317.69409158571585,Medium,population is a default value
-S-0357,Lakhan Khera,Kanpur Nagar,town,Mandate,Fund,452409.4127035344,317.69409158571585,Medium,population is a default value
-S-0287,Bithoor,Kanpur Nagar,town,Mandate,Fund,452409.4127035344,317.69409158571585,Medium,population is a default value
-S-0141,Jajmau,Kanpur Nagar,town,Mandate,Fund,452409.4127035344,317.69409158571585,Medium,population is a default value
-S-0086,Barhni,Siddharthnagar,town,Covered,Covered,0.0,480.5799911077168,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market; working share of unmapped official chargers 25%: Covered -> Mandate
-S-0081,Naugarh,Siddharthnagar,town,Covered,Covered,0.0,480.5799911077168,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market
-S-0217,Kulpahar,Mahoba,town,Mandate,Fund,443501.69880786736,355.9414782327908,Medium,population is a default value
-S-0219,Charkhari,Mahoba,town,Mandate,Fund,443501.69880786736,355.9414782327908,Medium,population is a default value
-S-0011,Kabrai,Mahoba,town,Mandate,Fund,443501.69880786736,355.9414782327908,Medium,population is a default value
-S-0042,Jalalpur,Ambedkar Nagar,town,Covered,Covered,0.0,477.5351935629487,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market; working share of unmapped official chargers 25%: Covered -> Mandate
-S-0052,Chauri Chaura,Gorakhpur,town,Covered,Covered,0.0,470.48913061754206,High,"official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market; working share of unmapped official chargers 25%: Covered -> Mandate; class uncertain in joint test (P Market 5%, P Mandate 42%)"
-S-0178,Tilhar,Shahjahanpur,town,Covered,Covered,0.0,470.073486883705,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market
-S-0227,Chhibramau,Kannauj,town,Covered,Covered,0.0,456.0706522531797,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market
-S-0329,Unchahar,Rae Bareli,town,Covered,Covered,0.0,454.328695932298,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market; working share of unmapped official chargers 25%: Covered -> Mandate
-S-0087,Tulsipur,Balrampur,town,Covered,Covered,0.0,448.3691427489993,High,"official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market; working share of unmapped official chargers 25%: Covered -> Mandate; class uncertain in joint test (P Market 4%, P Mandate 40%)"
-S-0156,Nautanwa,Maharajganj,town,Covered,Covered,0.0,447.7300424463939,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market; working share of unmapped official chargers 25%: Covered -> Mandate
-S-0083,Nichlaul,Maharajganj,town,Covered,Covered,0.0,447.7300424463939,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market; working share of unmapped official chargers 25%: Covered -> Mandate
-S-0350,Dhata,Fatehpur,town,Covered,Covered,0.0,447.4104133854528,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market
-S-0240,Mant,Mathura,town,Covered,Covered,0.0,437.04940829513794,High,"one charger record (Tata PowerYamuna Expressway Mathura RHS, removed)"
-S-0088,Raya,Mathura,town,Covered,Covered,0.0,437.04940829513794,High,"one charger record (Tata Power Yamuna Expressway Mathura Exit LHS, removed)"
-S-0231,Sadabad,Hathras,town,Covered,Covered,0.0,436.9119242365493,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market; working share of unmapped official chargers 25%: Covered -> Mandate
-S-0206,Behat,Saharanpur,town,Mandate,Fund,391918.3478479964,352.9889122594781,Medium,population is a default value
-S-0343,Kalsia,Saharanpur,town,Mandate,Fund,391918.3478479964,352.9889122594781,Medium,population is a default value
-S-0070,Karhal,Mainpuri,town,Covered,Covered,0.0,424.2741191145624,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market
-S-0333,Majhola,Pilibhit,town,Covered,Covered,0.0,406.7185441676852,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Market
-S-0258,Bharuwa Sumerpur,Hamirpur,town,Covered,Covered,0.0,386.4890134829478,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
-S-0220,Jalaun,Jalaun,town,Covered,Covered,0.0,370.5428131972084,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
-S-0145,Renukoot,Sonbhadra,town,Covered,Covered,0.0,369.6984172245578,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
-S-0212,Robertsganj,Sonbhadra,town,Covered,Covered,0.0,369.6984172245578,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate; working share of unmapped official chargers 25%: Covered -> Mandate
-S-0080,Etmadpur,Agra,town,Covered,Covered,0.0,365.81359233663386,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
-S-0134,Fatehpur Sikri,Agra,town,Covered,Covered,0.0,365.81359233663386,High,"official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate; working share of unmapped official chargers 25%: Covered -> Mandate; class uncertain in joint test (P Market 1%, P Mandate 44%)"
-S-0302,Kiraoli,Agra,town,Covered,Covered,0.0,365.81359233663386,High,"official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate; working share of unmapped official chargers 25%: Covered -> Mandate; class uncertain in joint test (P Market 1%, P Mandate 44%)"
-S-0171,Dadri,Gautam Buddha Nagar,town,Covered,Covered,0.0,345.9284308155178,High,"official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate; working share of unmapped official chargers 25%: Covered -> Mandate; class uncertain in joint test (P Market 2%, P Mandate 45%)"
-S-0160,Loni,Ghaziabad,town,Mandate,Fund,294680.41779829195,338.36950391618143,Medium,population is a default value
-S-0297,Pilkhuwa,Ghaziabad,town,Mandate,Fund,294680.41779829195,338.36950391618143,Medium,population is a default value
-S-0363,Chaubeypur,Kanpur Nagar,town,Covered,Covered,0.0,317.69409158571585,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
-S-0019,Gursarai,Jhansi,town,Mandate,Not now,1132799.2017776468,307.0992694022111,High,"working share of unmapped official chargers 75%: Mandate -> Covered; class uncertain in joint test (P Market 1%, P Mandate 54%)"
-S-0010,Rajapur,Chitrakoot,town,Covered,Covered,0.0,280.52010276372084,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
-S-0000,Koraon,Prayagraj,town,Covered,Covered,0.0,236.7628037464341,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
-S-0121,Jhusi,Prayagraj,town,Covered,Covered,0.0,236.7628037464341,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
-S-0249,Naini,Prayagraj,town,Covered,Covered,0.0,236.7628037464341,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
-S-0211,Chopan,Sonbhadra,town,Covered,Covered,0.0,219.6792978353872,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
-S-0027,Rasra,Ballia,town,Covered,Covered,0.0,207.2947368641925,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
-S-0072,Sandila,Hardoi,town,Covered,Covered,0.0,200.5765736338092,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
-S-0182,Ujhani,Budaun,town,Covered,Covered,0.0,200.4545805025005,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
-S-0228,Sikandra Rao,Hathras,town,Covered,Covered,0.0,184.1102688134821,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
-S-0261,Mauranipur,Jhansi,town,Covered,Covered,0.0,131.3135518053826,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
-S-0017,Chirgaon,Jhansi,town,Covered,Covered,0.0,131.3135518053826,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate; working share of unmapped official chargers 25%: Covered -> Mandate
-S-0425,Ganga Expressway km 175,Unnao,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0134,Fatehpur Sikri,Agra,town,Mandate,Fund,667202.9749963244,586.1186253912634,High,official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; working share of unmapped official chargers 75%: Mandate -> Covered; population is a default value
+S-0047,Jagdishpur,Amethi,town,Mandate,Fund,565450.220958065,499.9881662101936,High,official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; working share of unmapped official chargers 75%: Mandate -> Covered; population is a default value
+S-0116,Deoband,Saharanpur,town,Mandate,Fund,554525.0616727322,572.2370088117714,High,official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market
+S-0185,Moradabad,Moradabad,town,Market,Invite,0.0,3765.072144615102,Medium,population is a default value
+S-0125,Sarsawa,Saharanpur,town,Market,Invite,0.0,1742.6275912871542,Medium,population is a default value
+S-0135,Mirzapur,Mirzapur,town,Market,Invite,0.0,1660.7102666717562,Medium,working share of unmapped official chargers 75%: Market -> Mandate
+S-0274,Jewar,Gautam Buddha Nagar,town,Market,Invite,0.0,1569.6228636773212,Medium,population is a default value
+S-0171,Dadri,Gautam Buddha Nagar,town,Market,Invite,0.0,1569.6228636773212,Medium,population is a default value
+S-0248,Dankaur,Gautam Buddha Nagar,town,Market,Invite,0.0,1569.6228636773212,Medium,population is a default value
+S-0193,Bijnor,Bijnor,town,Market,Invite,0.0,1239.3734385838934,Medium,working share of unmapped official chargers 75%: Market -> Mandate
+S-0282,Gokul,Mathura,town,Market,Invite,0.0,920.9847118224228,Medium,population is a default value
+S-0082,Farah,Mathura,town,Market,Invite,0.0,920.9847118224228,Medium,population is a default value
+S-0142,Vrindavan,Mathura,town,Market,Invite,0.0,920.9847118224228,Medium,population is a default value
+S-0280,Govardhan,Mathura,town,Market,Invite,0.0,920.9847118224228,Medium,population is a default value
+S-0334,Kheragarh,Agra,town,Mandate,Fund,399211.9144554062,586.1186253912634,High,official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; population is a default value
+S-0076,Achhnera,Agra,town,Mandate,Fund,399211.9144554062,586.1186253912634,High,official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; population is a default value
+S-0062,Bilhaur,Kanpur Nagar,town,Market,Invite,0.0,657.8401992992938,Medium,population is a default value
+S-0141,Jajmau,Kanpur Nagar,town,Market,Invite,0.0,657.8401992992938,Medium,population is a default value
+S-0287,Bithoor,Kanpur Nagar,town,Market,Invite,0.0,657.8401992992938,Medium,population is a default value
+S-0036,Ghatampur,Kanpur Nagar,town,Market,Invite,0.0,657.8401992992938,Medium,population is a default value
+S-0357,Lakhan Khera,Kanpur Nagar,town,Market,Invite,0.0,657.8401992992938,Medium,population is a default value
+S-0129,Shahi,Bareilly,town,Market,Invite,0.0,613.2244456544682,Medium,population is a default value
+S-0239,Shamsabad,Agra,town,Market,Invite,0.0,586.1186253912634,Medium,population is a default value
+S-0064,Pinahat,Agra,town,Market,Invite,0.0,586.1186253912634,Medium,population is a default value
+S-0162,Bah,Agra,town,Market,Invite,0.0,586.1186253912634,Medium,population is a default value
+S-0301,Barhan,Agra,town,Market,Invite,0.0,586.1186253912634,Medium,population is a default value
+S-0026,Kunda,Pratapgarh,town,Market,Invite,0.0,572.1503852368247,Medium,population is a default value
+S-0245,Garhi Manikpur,Pratapgarh,town,Market,Invite,0.0,572.1503852368247,Medium,population is a default value
+S-0058,Rudauli,Ayodhya,town,Market,Invite,0.0,553.5291823172582,Medium,population is a default value
+S-0349,Sadar Bazar Ayodhya Cantt,Ayodhya,town,Market,Invite,0.0,553.5291823172582,Medium,population is a default value
+S-0275,Banda,Shahjahanpur,town,Market,Invite,0.0,546.142242810936,Medium,population is a default value
+S-0138,Shahjahanpur,Shahjahanpur,town,Market,Invite,0.0,546.142242810936,Medium,population is a default value
+S-0186,Gajraula,Amroha,town,Market,Invite,0.0,533.8855536947333,Medium,population is a default value
+S-0160,Loni,Ghaziabad,town,Market,Invite,0.0,523.2614677307239,Medium,population is a default value
+S-0297,Pilkhuwa,Ghaziabad,town,Market,Invite,0.0,523.2614677307239,Medium,population is a default value
+S-0355,fafrana,Ghaziabad,town,Market,Invite,0.0,523.2614677307239,Medium,population is a default value
+S-0032,Salon,Rae Bareli,town,Market,Invite,0.0,519.6954951462486,Medium,population is a default value
+S-0034,Dalmau,Rae Bareli,town,Market,Invite,0.0,519.6954951462486,Medium,population is a default value
+S-0056,Mohan,Unnao,town,Market,Invite,0.0,516.5095919655352,Medium,population is a default value
+S-0303,Nawab Ganj,Unnao,town,Market,Invite,0.0,516.5095919655352,Medium,population is a default value
+S-0173,Bangarmau,Unnao,town,Market,Invite,0.0,516.5095919655352,Medium,population is a default value
+S-0244,Shuklaganj,Unnao,town,Market,Invite,0.0,516.5095919655352,Medium,population is a default value
+S-0053,Safipur,Unnao,town,Market,Invite,0.0,516.5095919655352,Medium,population is a default value
+S-0085,Biswan,Sitapur,town,Market,Invite,0.0,516.1137133686076,Medium,population is a default value
+S-0170,Sidhauli,Sitapur,town,Market,Invite,0.0,516.1137133686076,Medium,population is a default value
+S-0346,Khairabad,Sitapur,town,Market,Invite,0.0,516.1137133686076,Medium,population is a default value
+S-0266,Amethi,Amethi,town,Market,Invite,0.0,499.9881662101936,Medium,population is a default value
+S-0043,Musarfirkhana,Amethi,town,Market,Invite,0.0,499.9881662101936,Medium,population is a default value
+S-0038,Gauriganj,Amethi,town,Market,Invite,0.0,499.9881662101936,Medium,population is a default value
+S-0049,Inhauna,Amethi,town,Market,Invite,0.0,499.9881662101936,Medium,population is a default value
+S-0037,Lambhua,Sultanpur,town,Market,Invite,0.0,499.5081588416468,Medium,population is a default value
+S-0045,Kurebhar,Sultanpur,town,Market,Invite,0.0,499.5081588416468,Medium,population is a default value
+S-0055,Maghar,Sant Kabir Nagar,town,Market,Invite,0.0,496.8102239691312,Medium,population is a default value
+S-0250,Mehdawal,Sant Kabir Nagar,town,Market,Invite,0.0,496.8102239691312,Medium,population is a default value
+S-0109,Mawana,Meerut,town,Market,Invite,0.0,475.5097570276689,Medium,population is a default value
+S-0273,Khaga,Fatehpur,town,Market,Invite,0.0,473.9648136366936,Medium,population is a default value
+S-0305,Khakhreru,Fatehpur,town,Market,Invite,0.0,473.9648136366936,Medium,population is a default value
+S-0092,Bhinga,Shravasti,town,Market,Invite,0.0,466.8810742530515,Medium,population is a default value
+S-0290,Tirwaganj,Kannauj,town,Market,Invite,0.0,464.0609184224772,Medium,population is a default value
+S-0166,Kannauj,Kannauj,town,Market,Invite,0.0,464.0609184224772,Medium,population is a default value
+S-0224,Gursahaiganj,Kannauj,town,Market,Invite,0.0,464.0609184224772,Medium,population is a default value
+S-0265,Khair,Aligarh,town,Market,Invite,0.0,443.9789700649207,Medium,population is a default value
+S-0096,Atrauli,Aligarh,town,Market,Invite,0.0,443.9789700649207,Medium,population is a default value
+S-0098,Tappal,Aligarh,town,Market,Invite,0.0,443.9789700649207,Medium,population is a default value
+S-0066,Padrauna,Kushinagar,town,Market,Invite,0.0,440.307394983785,Medium,official chargers placed by population: Market -> Mandate
+S-0008,Atarra Buzurg,Banda,town,Market,Invite,0.0,430.92652143758454,Medium,population is a default value
+S-0321,Mawai,Banda,town,Market,Invite,0.0,430.92652143758454,Medium,population is a default value
+S-0317,Kalinjar,Banda,town,Market,Invite,0.0,430.92652143758454,Medium,population is a default value
+S-0330,Ganj Dundwara,Kasganj,town,Market,Invite,0.0,423.0000764198402,Medium,population is a default value
+S-0361,Bhargain,Kasganj,town,Market,Invite,0.0,423.0000764198402,Medium,population is a default value
+S-0336,Patiyali,Kasganj,town,Market,Invite,0.0,423.0000764198402,Medium,population is a default value
+S-0216,Sultanpur,Sultanpur,town,Mandate,Fund,106838.51617535688,2055.6693037789096,High,"official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; working share of unmapped official chargers 25%: Mandate -> Market; working share of unmapped official chargers 75%: Mandate -> Covered; class uncertain in joint test (P Market 44%, P Mandate 24%)"
+S-0338,Meerganj,Bareilly,town,Mandate,Fund,224143.65176026357,613.2244456544682,High,"official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; working share of unmapped official chargers 25%: Mandate -> Market; population is a default value; class uncertain in joint test (P Market 44%, P Mandate 56%)"
+S-0003,Manikpur Sarhat,Chitrakoot,town,Mandate,Fund,229747.1376966644,353.4439332371154,High,"population is a default value; class uncertain in joint test (P Market 44%, P Mandate 56%)"
+S-0006,Chitrakoot Dham,Chitrakoot,town,Mandate,Fund,229747.1376966644,353.4439332371154,High,"population is a default value; class uncertain in joint test (P Market 44%, P Mandate 56%)"
+S-0234,Garhmuktesar,Hapur,town,Mandate,Fund,228705.00903134976,335.09390147473374,High,"population is a default value; class uncertain in joint test (P Market 44%, P Mandate 56%)"
+S-0341,Dhaulana,Hapur,town,Mandate,Fund,228705.00903134976,335.09390147473374,High,"population is a default value; class uncertain in joint test (P Market 44%, P Mandate 56%)"
+S-0169,Rudrapur,Deoria,town,Mandate,Fund,221259.26870762603,377.3525759762013,High,"population is a default value; class uncertain in joint test (P Market 46%, P Mandate 55%)"
+S-0351,Kanchanpur,Deoria,town,Mandate,Fund,221259.26870762603,377.3525759762013,High,"population is a default value; class uncertain in joint test (P Market 46%, P Mandate 55%)"
+S-0150,Salempur,Deoria,town,Mandate,Fund,221259.26870762603,377.3525759762013,High,"population is a default value; class uncertain in joint test (P Market 46%, P Mandate 55%)"
+S-0352,Baghauch,Deoria,town,Mandate,Fund,221259.26870762603,377.3525759762013,High,"population is a default value; class uncertain in joint test (P Market 46%, P Mandate 55%)"
+S-0340,Hetimpur,Deoria,town,Mandate,Fund,221259.26870762603,377.3525759762013,High,"population is a default value; class uncertain in joint test (P Market 46%, P Mandate 55%)"
+S-0356,Sahatwar,Ballia,town,Mandate,Fund,198068.69160724367,370.3825911073005,High,"population is a default value; class uncertain in joint test (P Market 47%, P Mandate 53%)"
+S-0130,Sandi,Hardoi,town,Mandate,Fund,180784.74071452217,361.47595651763663,High,"population is a default value; class uncertain in joint test (P Market 48%, P Mandate 52%)"
+S-0175,Shahabad,Hardoi,town,Mandate,Fund,180784.74071452217,361.47595651763663,High,"population is a default value; class uncertain in joint test (P Market 48%, P Mandate 52%)"
+S-0078,Bilgram,Hardoi,town,Mandate,Fund,180784.74071452217,361.47595651763663,High,"population is a default value; class uncertain in joint test (P Market 48%, P Mandate 52%)"
+S-0084,Balrampur,Balrampur,town,Mandate,Fund,174293.94189033576,360.86050004765485,High,"population is a default value; class uncertain in joint test (P Market 48%, P Mandate 52%)"
+S-0284,Utraula,Balrampur,town,Mandate,Fund,174293.94189033576,360.86050004765485,High,"population is a default value; class uncertain in joint test (P Market 48%, P Mandate 52%)"
+S-0362,Bisawar,Hathras,town,Mandate,Fund,166066.56238592154,400.1994295472246,High,"population is a default value; class uncertain in joint test (P Market 50%, P Mandate 50%)"
+S-0215,Bhadohi,Bhadohi,town,Mandate,Fund,160408.27565872826,419.9196903177977,High,"official chargers not placed (mapped only): Mandate -> Market; class uncertain in joint test (P Market 50%, P Mandate 50%)"
+S-0153,Gyanpur,Bhadohi,town,Mandate,Fund,160408.27565872826,419.9196903177977,High,"official chargers not placed (mapped only): Mandate -> Market; class uncertain in joint test (P Market 50%, P Mandate 50%)"
+S-0179,Kaimganj,Farrukhabad,town,Mandate,Fund,152946.9385475802,373.3813271258885,High,"population is a default value; class uncertain in joint test (P Market 48%, P Mandate 52%)"
+S-0094,Nanpara,Bahraich,town,Mandate,Fund,96728.97703447822,381.8345098677022,High,"population is a default value; class uncertain in joint test (P Market 53%, P Mandate 47%)"
+S-0337,Bilsi,Budaun,town,Mandate,Fund,93684.98759187534,378.12362883058705,High,"population is a default value; class uncertain in joint test (P Market 53%, P Mandate 47%)"
+S-0204,Rampur Maniharan,Saharanpur,town,Mandate,Fund,1156823.0322352578,285.340894181657,Medium,population is a default value
+S-0117,Nanauta,Saharanpur,town,Mandate,Fund,1156823.0322352578,285.340894181657,Medium,population is a default value
+S-0122,Nagal,Saharanpur,town,Mandate,Fund,1156823.0322352578,285.340894181657,Medium,population is a default value
+S-0154,Gopiganj,Bhadohi,town,Mandate,Fund,1107702.2787917457,216.1240471426973,Medium,population is a default value
+S-0013,Suriyawan,Bhadohi,town,Mandate,Fund,1107702.2787917457,216.1240471426973,Medium,population is a default value
+S-0206,Behat,Saharanpur,town,Mandate,Fund,1064636.4376633307,285.340894181657,Medium,population is a default value
+S-0343,Kalsia,Saharanpur,town,Mandate,Fund,1064636.4376633307,285.340894181657,Medium,population is a default value
+S-0323,Brijmanganj,Maharajganj,town,Mandate,Fund,1052857.164157966,218.47411451735505,Medium,population is a default value
+S-0324,Lehra,Maharajganj,town,Mandate,Fund,1052857.164157966,218.47411451735505,Medium,population is a default value
+S-0276,Maharajganj,Maharajganj,town,Mandate,Fund,1052857.164157966,218.47411451735505,Medium,population is a default value
+S-0131,Anand Nagar,Maharajganj,town,Mandate,Fund,1052857.164157966,218.47411451735505,Medium,population is a default value
+S-0074,Siswa Bazar,Maharajganj,town,Mandate,Fund,1052857.164157966,218.47411451735505,Medium,population is a default value
+S-0060,Basti,Basti,town,Covered,Covered,0.0,1039.665740340899,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market; working share of unmapped official chargers 25%: Covered -> Mandate
+S-0067,Ramkola,Kushinagar,town,Mandate,Fund,999109.5395729844,228.9285044214877,Medium,population is a default value
+S-0054,Hata,Kushinagar,town,Mandate,Fund,999109.5395729844,228.9285044214877,Medium,population is a default value
+S-0073,Khadda,Kushinagar,town,Mandate,Fund,999109.5395729844,228.9285044214877,Medium,population is a default value
+S-0158,Kushinagar,Kushinagar,town,Mandate,Fund,999109.5395729844,228.9285044214877,Medium,population is a default value
+S-0359,Dullahapur,Ghazipur,town,Mandate,Fund,964219.367073975,259.4223171575492,Medium,population is a default value
+S-0360,Deva,Ghazipur,town,Mandate,Fund,964219.367073975,259.4223171575492,Medium,population is a default value
+S-0365,Lakhnauti,Saharanpur,town,Mandate,Fund,954975.6314939928,285.340894181657,Medium,population is a default value
+S-0127,Ambahata,Saharanpur,town,Mandate,Fund,954975.6314939928,285.340894181657,Medium,population is a default value
+S-0207,Badshahibagh,Saharanpur,town,Mandate,Fund,954975.6314939928,285.340894181657,Medium,population is a default value
+S-0124,Chhutmalpur,Saharanpur,town,Mandate,Fund,954975.6314939928,285.340894181657,Medium,population is a default value
+S-0240,Mant,Mathura,town,Covered,Covered,0.0,920.9847118224228,High,"one charger record (Tata PowerYamuna Expressway Mathura RHS, removed)"
+S-0088,Raya,Mathura,town,Covered,Covered,0.0,920.9847118224228,High,"one charger record (Tata Power Yamuna Expressway Mathura Exit LHS, removed)"
+S-0348,BANKATI,Basti,town,Mandate,Fund,891310.2386010559,245.70054967596673,Medium,population is a default value
+S-0155,Zamania,Ghazipur,town,Mandate,Fund,854953.9809545018,259.4223171575492,Medium,population is a default value
+S-0322,Mainpur,Ghazipur,town,Mandate,Fund,854953.9809545018,259.4223171575492,Medium,population is a default value
+S-0295,Seorai,Ghazipur,town,Mandate,Fund,854953.9809545018,259.4223171575492,Medium,population is a default value
+S-0296,Dewal,Ghazipur,town,Mandate,Fund,854953.9809545018,259.4223171575492,Medium,population is a default value
+S-0279,Chhaprauli,Bagpat,town,Mandate,Fund,856409.7471559548,234.01351963355185,Medium,population is a default value
+S-0255,Baghpat,Bagpat,town,Mandate,Fund,856409.7471559548,234.01351963355185,Medium,population is a default value
+S-0328,Hallaur,Siddharthnagar,town,Mandate,Fund,811741.6048183055,256.0733667839023,Medium,population is a default value
+S-0079,Domariaganj,Siddharthnagar,town,Mandate,Fund,811741.6048183055,256.0733667839023,Medium,population is a default value
+S-0320,Babrala,Sambhal,town,Mandate,Fund,38728.71828198718,391.3674604570272,High,"population is a default value; class uncertain in joint test (P Market 56%, P Mandate 44%)"
+S-0242,Asmoli,Sambhal,town,Mandate,Fund,38728.71828198718,391.3674604570272,High,"population is a default value; class uncertain in joint test (P Market 56%, P Mandate 44%)"
+S-0300,Gawan,Sambhal,town,Mandate,Fund,38728.71828198718,391.3674604570272,High,"population is a default value; class uncertain in joint test (P Market 56%, P Mandate 44%)"
+S-0235,Siyana,Bulandshahr,town,Mandate,Fund,745222.6965149973,269.20660046628905,Medium,population is a default value
+S-0246,Pandit Deen Dayal Upadhyaya Nagar,Chandauli,town,Covered,Covered,0.0,740.6320706454283,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market
+S-0260,Lalitpur,Lalitpur,town,Covered,Covered,0.0,731.5495794029757,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market
+S-0316,Katera,Jhansi,town,Mandate,Fund,698756.945312014,306.01503921958613,Medium,population is a default value
+S-0313,Poonch,Jhansi,town,Mandate,Fund,698756.945312014,306.01503921958613,Medium,population is a default value
+S-0023,Moth,Jhansi,town,Mandate,Fund,698756.945312014,306.01503921958613,Medium,population is a default value
+S-0310,Tahrauli,Jhansi,town,Mandate,Fund,698756.945312014,306.01503921958613,Medium,population is a default value
+S-0018,Garautha,Jhansi,town,Mandate,Fund,698756.945312014,306.01503921958613,Medium,population is a default value
+S-0304,Samthar,Jhansi,town,Mandate,Fund,698756.945312014,306.01503921958613,Medium,population is a default value
+S-0315,Karchana,Prayagraj,town,Mandate,Fund,685744.5542746789,282.33675686108853,Medium,population is a default value
+S-0005,Shankargarh,Prayagraj,town,Mandate,Fund,685744.5542746789,282.33675686108853,Medium,population is a default value
+S-0262,Sarai Aquil,Kaushambi,town,Mandate,Fund,685619.1996226691,273.90614145530895,Medium,population is a default value
+S-0014,Manjhanpur,Kaushambi,town,Mandate,Fund,685619.1996226691,273.90614145530895,Medium,population is a default value
+S-0353,Karari,Kaushambi,town,Mandate,Fund,685619.1996226691,273.90614145530895,Medium,population is a default value
+S-0354,Paschim Sharira,Kaushambi,town,Mandate,Fund,685619.1996226691,273.90614145530895,Medium,population is a default value
+S-0253,Shahganj,Jaunpur,town,Mandate,Fund,669168.0568608339,289.13945278355936,Medium,population is a default value
+S-0020,Mungra Badshahpur,Jaunpur,town,Mandate,Fund,669168.0568608339,289.13945278355936,Medium,population is a default value
+S-0214,Mariahu,Jaunpur,town,Mandate,Fund,669168.0568608339,289.13945278355936,Medium,population is a default value
+S-0236,Hapur,Hapur,town,Covered,Covered,0.0,661.613834527223,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market; working share of unmapped official chargers 25%: Covered -> Mandate
+S-0363,Chaubeypur,Kanpur Nagar,town,Covered,Covered,0.0,657.8401992992938,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market; working share of unmapped official chargers 25%: Covered -> Mandate
+S-0176,Bewar,Mainpuri,town,Mandate,Fund,627757.085452947,294.9754401954485,Medium,population is a default value
+S-0225,Bhongaon,Mainpuri,town,Mandate,Fund,627757.085452947,294.9754401954485,Medium,population is a default value
+S-0222,Kuraoli,Mainpuri,town,Mandate,Fund,627757.085452947,294.9754401954485,Medium,population is a default value
+S-0332,Sahjanwa,Gorakhpur,town,Mandate,Fund,21853.88799078783,400.1569560666784,High,"population is a default value; class uncertain in joint test (P Market 59%, P Mandate 41%)"
+S-0283,Sikariganj,Gorakhpur,town,Mandate,Fund,21853.88799078783,400.1569560666784,High,"population is a default value; class uncertain in joint test (P Market 59%, P Mandate 41%)"
+S-0041,Barhalganj,Gorakhpur,town,Mandate,Fund,21853.88799078783,400.1569560666784,High,"population is a default value; class uncertain in joint test (P Market 59%, P Mandate 41%)"
+S-0257,Haidargarh,Barabanki,town,Mandate,Fund,585566.8003100725,293.1081381092346,Medium,population is a default value
+S-0077,Fatehpur,Barabanki,town,Mandate,Fund,585566.8003100725,293.1081381092346,Medium,population is a default value
+S-0110,Sahaspur,Bijnor,town,Mandate,Fund,577184.5884869697,290.6519236252493,Medium,population is a default value
+S-0114,Afzalgarh,Bijnor,town,Mandate,Fund,577184.5884869697,290.6519236252493,Medium,population is a default value
+S-0199,Barhāpura,Bijnor,town,Mandate,Fund,577184.5884869697,290.6519236252493,Medium,population is a default value
+S-0189,Seohara,Bijnor,town,Mandate,Fund,577184.5884869697,290.6519236252493,Medium,population is a default value
+S-0194,Sherkot,Bijnor,town,Mandate,Fund,577184.5884869697,290.6519236252493,Medium,population is a default value
+S-0196,Nagina,Bijnor,town,Mandate,Fund,577184.5884869697,290.6519236252493,Medium,population is a default value
+S-0197,Dhampur,Bijnor,town,Mandate,Fund,577184.5884869697,290.6519236252493,Medium,population is a default value
+S-0187,Noorpur,Bijnor,town,Mandate,Fund,577184.5884869697,290.6519236252493,Medium,population is a default value
+S-0302,Kiraoli,Agra,town,Mandate,Not now,667202.9749963244,586.1186253912634,High,official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market; working share of unmapped official chargers 75%: Mandate -> Covered
+S-0080,Etmadpur,Agra,town,Covered,Covered,0.0,586.1186253912634,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market; working share of unmapped official chargers 25%: Covered -> Mandate
+S-0251,Kotra,Jalaun,town,Mandate,Fund,551933.557756938,310.32151550566806,Medium,population is a default value
+S-0326,Kuthond,Jalaun,town,Mandate,Fund,551933.557756938,310.32151550566806,Medium,population is a default value
+S-0259,Kalpi,Jalaun,town,Mandate,Fund,551933.557756938,310.32151550566806,Medium,population is a default value
+S-0289,Konch,Jalaun,town,Mandate,Fund,551933.557756938,310.32151550566806,Medium,population is a default value
+S-0213,Ghorawal,Sonbhadra,town,Mandate,Fund,547649.4655673924,294.68850478195884,Medium,population is a default value
+S-0293,Dalla,Sonbhadra,town,Mandate,Fund,547649.4655673924,294.68850478195884,Medium,population is a default value
+S-0292,Shahganj,Sonbhadra,town,Mandate,Fund,547649.4655673924,294.68850478195884,Medium,population is a default value
+S-0364,Rihand,Sonbhadra,town,Mandate,Fund,547649.4655673924,294.68850478195884,Medium,population is a default value
+S-0306,Churk,Sonbhadra,town,Mandate,Fund,547649.4655673924,294.68850478195884,Medium,population is a default value
+S-0159,Obra,Sonbhadra,town,Mandate,Fund,547649.4655673924,294.68850478195884,Medium,population is a default value
+S-0178,Tilhar,Shahjahanpur,town,Covered,Covered,0.0,546.142242810936,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market
+S-0203,Mailani,Lakhimpur Kheri,town,Mandate,Fund,498634.98725107085,309.5502580450293,Medium,population is a default value
+S-0101,Nighasan,Lakhimpur Kheri,town,Mandate,Fund,498634.98725107085,309.5502580450293,Medium,population is a default value
+S-0202,Gola Gokarannath,Lakhimpur Kheri,town,Mandate,Fund,498634.98725107085,309.5502580450293,Medium,population is a default value
+S-0103,Palia Kalan,Lakhimpur Kheri,town,Mandate,Fund,498634.98725107085,309.5502580450293,Medium,population is a default value
+S-0319,Aliganj,Lakhimpur Kheri,town,Mandate,Fund,498634.98725107085,309.5502580450293,Medium,population is a default value
+S-0329,Unchahar,Rae Bareli,town,Covered,Covered,0.0,519.6954951462486,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market; working share of unmapped official chargers 25%: Covered -> Mandate
+S-0152,Dohrighat,Mau,town,Mandate,Fund,466754.9231440724,350.6093081617373,Medium,population is a default value
+S-0350,Dhata,Fatehpur,town,Covered,Covered,0.0,473.9648136366936,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market
+S-0227,Chhibramau,Kannauj,town,Covered,Covered,0.0,464.0609184224772,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market
+S-0366,Navalpur,Aligarh,town,Mandate,Not now,696464.0365176352,443.9789700649207,High,official chargers placed by population: Mandate -> Market; official chargers not placed (mapped only): Mandate -> Market
+S-0258,Bharuwa Sumerpur,Hamirpur,town,Covered,Covered,0.0,438.2824427688284,High,official chargers placed by population: Covered -> Market; official chargers not placed (mapped only): Covered -> Market
+S-0210,Dildarnagar,Ghazipur,town,Mandate,Fund,425.3813874592015,423.68785325645575,High,"class uncertain in joint test (P Market 59%, P Mandate 41%)"
+S-0333,Majhola,Pilibhit,town,Covered,Covered,0.0,405.97312187986927,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Market
+S-0217,Kulpahar,Mahoba,town,Mandate,Fund,365859.5878121138,376.5159141811451,Medium,population is a default value
+S-0219,Charkhari,Mahoba,town,Mandate,Fund,365859.5878121138,376.5159141811451,Medium,population is a default value
+S-0011,Kabrai,Mahoba,town,Mandate,Fund,365859.5878121138,376.5159141811451,Medium,population is a default value
+S-0231,Sadabad,Hathras,town,Covered,Covered,0.0,400.1994295472246,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate; working share of unmapped official chargers 25%: Covered -> Mandate
+S-0052,Chauri Chaura,Gorakhpur,town,Covered,Covered,0.0,400.1569560666784,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate; working share of unmapped official chargers 25%: Covered -> Mandate
+S-0221,Auraiya,Auraiya,town,Mandate,Fund,362006.4898937997,333.74700861690206,Medium,population is a default value
+S-0051,Dibiyapur,Auraiya,town,Mandate,Fund,362006.4898937997,333.74700861690206,Medium,population is a default value
+S-0184,Rampur,Rampur,town,Covered,Covered,0.0,395.186840346336,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Market
+S-0192,Tanda,Rampur,town,Covered,Covered,0.0,395.186840346336,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Market; working share of unmapped official chargers 25%: Covered -> Mandate
+S-0325,Rupadiya,Bahraich,town,Covered,Covered,0.0,381.8345098677022,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0144,Belthara Road,Ballia,town,Covered,Covered,0.0,370.3825911073005,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0087,Tulsipur,Balrampur,town,Covered,Covered,0.0,360.86050004765485,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate; working share of unmapped official chargers 25%: Covered -> Mandate
+S-0229,Aliganj,Etah,town,Mandate,Fund,325264.43048733857,346.6806256041751,Medium,population is a default value
+S-0040,Pukhrayan,Kanpur Dehat,town,Mandate,Fund,322747.03938590176,319.2663391069473,Medium,population is a default value
+S-0044,Akbarpur,Kanpur Dehat,town,Mandate,Fund,322747.03938590176,319.2663391069473,Medium,population is a default value
+S-0042,Jalalpur,Ambedkar Nagar,town,Covered,Covered,0.0,340.1868064105968,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0111,Miranpur,Muzaffarnagar,town,Mandate,Fund,285809.2853639134,366.344598854213,Medium,population is a default value
+S-0123,Barla,Muzaffarnagar,town,Mandate,Fund,285809.2853639134,366.344598854213,Medium,population is a default value
+S-0331,Chhapar,Muzaffarnagar,town,Mandate,Fund,285809.2853639134,366.344598854213,Medium,population is a default value
+S-0220,Jalaun,Jalaun,town,Covered,Covered,0.0,310.32151550566806,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0314,Barua Sagar,Jhansi,town,Covered,Covered,0.0,306.01503921958613,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate; working share of unmapped official chargers 25%: Covered -> Mandate
+S-0019,Gursarai,Jhansi,town,Covered,Covered,0.0,306.01503921958613,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate; working share of unmapped official chargers 25%: Covered -> Mandate
+S-0063,Nawabganj,Gonda,town,Mandate,Fund,261967.60046675717,357.5461561479565,Medium,population is a default value
+S-0071,Paraspur,Gonda,town,Mandate,Fund,261967.60046675717,357.5461561479565,Medium,population is a default value
+S-0070,Karhal,Mainpuri,town,Covered,Covered,0.0,294.9754401954485,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0212,Robertsganj,Sonbhadra,town,Covered,Covered,0.0,294.68850478195884,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate; working share of unmapped official chargers 25%: Covered -> Mandate
+S-0145,Renukoot,Sonbhadra,town,Covered,Covered,0.0,294.68850478195884,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0200,Kiratpur,Bijnor,town,Covered,Covered,0.0,290.6519236252493,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate; working share of unmapped official chargers 25%: Covered -> Mandate
+S-0327,Sahanpur,Bijnor,town,Covered,Covered,0.0,290.6519236252493,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate; working share of unmapped official chargers 25%: Covered -> Mandate
+S-0022,Machhlishahr,Jaunpur,town,Covered,Covered,0.0,289.13945278355936,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0118,Gangoh,Saharanpur,town,Mandate,Not now,1259082.1560317855,285.340894181657,High,"working share of unmapped official chargers 75%: Mandate -> Covered; class uncertain in joint test (P Market 0%, P Mandate 55%)"
+S-0126,Nakur,Saharanpur,town,Mandate,Not now,1259082.1560317855,285.340894181657,High,"working share of unmapped official chargers 75%: Mandate -> Covered; class uncertain in joint test (P Market 0%, P Mandate 55%)"
+S-0000,Koraon,Prayagraj,town,Covered,Covered,0.0,282.33675686108853,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0121,Jhusi,Prayagraj,town,Covered,Covered,0.0,282.33675686108853,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate; working share of unmapped official chargers 25%: Covered -> Mandate
+S-0249,Naini,Prayagraj,town,Covered,Covered,0.0,282.33675686108853,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0252,Bharwari,Kaushambi,town,Mandate,Not now,1207445.471116162,273.90614145530895,High,"working share of unmapped official chargers 75%: Mandate -> Covered; class uncertain in joint test (P Market 0%, P Mandate 52%)"
+S-0309,Ahmedgarh,Bulandshahr,town,Covered,Covered,0.0,269.20660046628905,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0099,Dibai,Bulandshahr,town,Covered,Covered,0.0,269.20660046628905,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0115,Thana Bhawan,Shamli,town,Covered,Covered,0.0,265.1476605506801,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate; working share of unmapped official chargers 25%: Covered -> Mandate
+S-0081,Naugarh,Siddharthnagar,town,Covered,Covered,0.0,256.0733667839023,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0086,Barhni,Siddharthnagar,town,Covered,Covered,0.0,256.0733667839023,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0015,Saidpur,Ghazipur,town,Covered,Covered,0.0,252.59952432165264,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate; working share of unmapped official chargers 25%: Covered -> Mandate
+S-0010,Rajapur,Chitrakoot,town,Covered,Covered,0.0,248.980044382917,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0339,Lalganj,Azamgarh,town,Covered,Covered,0.0,238.42522034374008,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0247,Tamkuhi Raj,Kushinagar,town,Covered,Covered,0.0,228.9285044214877,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0156,Nautanwa,Maharajganj,town,Covered,Covered,0.0,218.47411451735505,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0270,Kolhui,Maharajganj,town,Covered,Covered,0.0,218.47411451735505,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0083,Nichlaul,Maharajganj,town,Covered,Covered,0.0,218.47411451735505,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0271,Sonauli,Maharajganj,town,Covered,Covered,0.0,218.47411451735505,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0211,Chopan,Sonbhadra,town,Covered,Covered,0.0,175.7366041000541,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0228,Sikandra Rao,Hathras,town,Covered,Covered,0.0,167.93967537523358,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0182,Ujhani,Budaun,town,Covered,Covered,0.0,163.2437792193621,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0027,Rasra,Ballia,town,Covered,Covered,0.0,159.74820424377756,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0072,Sandila,Hardoi,town,Covered,Covered,0.0,157.342859815531,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0017,Chirgaon,Jhansi,town,Covered,Covered,0.0,123.09384850766054,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate; working share of unmapped official chargers 25%: Covered -> Mandate
+S-0261,Mauranipur,Jhansi,town,Covered,Covered,0.0,123.09384850766054,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0237,Tundla,Firozabad,town,Mandate,Not now,710033.7676379031,428.91591747756354,Medium,official chargers not placed (mapped only): Mandate -> Market
+S-0128,Purkaji,Muzaffarnagar,town,Mandate,Not now,906216.9401499082,366.344598854213,Medium,working share of unmapped official chargers 75%: Mandate -> Covered
+S-0050,Tanda,Ambedkar Nagar,town,Mandate,Not now,1057036.839345407,340.1868064105968,Medium,working share of unmapped official chargers 75%: Mandate -> Covered
+S-0307,Ranipur,Jhansi,town,Mandate,Not now,1039242.1211446216,306.01503921958613,Medium,working share of unmapped official chargers 75%: Mandate -> Covered
+S-0367,Mohammadpur Devmal,Bijnor,town,Mandate,Not now,1062951.464014428,290.6519236252493,Medium,working share of unmapped official chargers 75%: Mandate -> Covered
+S-0198,Mandawar,Bijnor,town,Mandate,Not now,1062951.464014428,290.6519236252493,Medium,working share of unmapped official chargers 75%: Mandate -> Covered
+S-0148,Mohammadabad,Ghazipur,town,Mandate,Not now,1207468.5842038435,259.4223171575492,Medium,working share of unmapped official chargers 75%: Mandate -> Covered
+S-0428,Ganga Expressway km 250,Hardoi,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
 S-0414,Bundelkhand Expressway km 225,Jalaun,corridor,Covered,Covered,0.0,0.0,High,"one charger record (Bundelkhand Expressway 188 Km Rest Area, removed)"
 S-0418,Kanpur-Lucknow Expressway km 50,Unnao,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
 S-0421,Ganga Expressway km 75,Rae Bareli,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0425,Ganga Expressway km 175,Unnao,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
 S-0439,Ganga Expressway km 525,Amroha,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
-S-0428,Ganga Expressway km 250,Hardoi,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
 S-0435,Ganga Expressway km 425,Budaun,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
 S-0436,Ganga Expressway km 450,Budaun,corridor,Mandate,Not now,3587740.2973474194,0.0,High,"working share of unmapped official chargers 75%: Mandate -> Covered; class uncertain in joint test (P Market 4%, P Mandate 55%)"
 S-0405,Gorakhpur Link Expressway km 75,Ambedkar Nagar,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
 S-0440,Ganga Expressway km 550,Hapur,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
 S-0413,Bundelkhand Expressway km 200,Jalaun,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
-S-0386,Agra-Lucknow Expressway km 200,Etawah,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0369,Delhi-Meerut Expressway km 50,Meerut,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
 S-0401,Purvanchal Expressway km 300,Ghazipur,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
 S-0398,Purvanchal Expressway km 225,Azamgarh,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
 S-0388,Agra-Lucknow Expressway km 250,Firozabad,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
 S-0387,Agra-Lucknow Expressway km 225,Firozabad,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
+S-0386,Agra-Lucknow Expressway km 200,Etawah,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
 S-0381,Agra-Lucknow Expressway km 75,Unnao,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
 S-0376,Eastern Peripheral Expressway km 25,Ghaziabad,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
 S-0375,Yamuna Expressway km 150,Agra,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
 S-0374,Yamuna Expressway km 125,Mathura,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
 S-0370,Yamuna Expressway km 25,Gautam Buddha Nagar,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
-S-0369,Delhi-Meerut Expressway km 50,Meerut,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
 S-0368,Delhi-Meerut Expressway km 25,Ghaziabad,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate
 S-0441,Ganga Expressway km 575,Hapur,corridor,Covered,Covered,0.0,0.0,High,official chargers placed by population: Covered -> Mandate; official chargers not placed (mapped only): Covered -> Mandate

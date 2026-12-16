@@ -94,7 +94,7 @@ BEE/MoP and MoRTH replies to Parliament (public), OpenStreetMap (ODbL, © OpenSt
 (CC BY 4.0 export), geoBoundaries (CC BY 4.0), Census of India 2011. See the Data & methods tab for every layer.
 
 ## Honest limits
-- District EV numbers are a population-based split of VAHAN state totals until district VAHAN files are added (then VAHAN shares for covered districts); the app says which on every page.
+- District EV numbers use VAHAN registration shares for districts with RTO files (63 of 75 in the current build). The remaining districts are predicted by a ridge regression trained on the covered ones (features: population, density, Aspirational status, location, distance to Delhi; `processed/ml_validation.json` has the leave-one-out test against a population baseline). With fewer than 20 covered districts it falls back to the population split. The app says which on every page.
 - Exact locations are known for only about 50 of 2,326 official UP stations; the rest are placed at fuel stations of their district (tested both ways).
 - Costs, tariffs, usage and growth are assumptions with low/base/high ranges; charging price is the most influential.
 - Grid: nearest substation only; feeder capacity must be checked with the DISCOM.

@@ -1,10 +1,8 @@
 station_id,name,district,test,power_kw,raw_power_kw,power_note,sites_changing_class,changes
-CH-00049,Bundelkhand Expressway 188 Km Rest Area,Jalaun,removed,609.8999999999999,609.9,,1,Bundelkhand Expressway km 225: Covered -> Mandate
+CH-00049,Bundelkhand Expressway 188 Km Rest Area,Jalaun,removed,609.9,609.9,,1,Bundelkhand Expressway km 225: Covered -> Mandate
 CH-00046,Tata PowerYamuna Expressway Mathura RHS,Mathura,removed,240.0,480.0,4 connectors on 2 charging point(s): capped at 2 simultaneous,1,Mant: Covered -> Market
-CH-00045,Tata Power Yamuna Expressway Mathura Exit LHS,Mathura,removed,240.0,360.0,4 connectors on 2 charging point(s): capped at 2 simultaneous,1,Raya: Covered -> Mandate
-CH-00043,GLIDA JANESHWAR MISHRA PARK ,Lucknow,raw power restored,120.0,10800.0,implausible connector rating 1200 kW x9 replaced by 60 kW; 9 connectors on 2 charging point(s): capped at 2 simultaneous,1,Lucknow: Market -> Covered
-CH-00038,Savoy Suites Charging Station,Gautam Buddha Nagar,removed,240.0,240.0,,1,Greater Noida: Covered -> Market
-CH-00040,Mahalaxmi EV Charging STATION,Gautam Buddha Nagar,removed,16.4,16.4,,0,
+CH-00045,Tata Power Yamuna Expressway Mathura Exit LHS,Mathura,removed,240.0,360.0,4 connectors on 2 charging point(s): capped at 2 simultaneous,1,Raya: Covered -> Market
+CH-00041,Mansavi SuperCharge Point,Gautam Buddha Nagar,removed,30.0,30.0,,0,
 CH-00029,Wave One,Gautam Buddha Nagar,removed,15.0,,power not listed: default 15 kW used,0,
 CH-00030,Savoy Suites Noida,Gautam Buddha Nagar,removed,44.0,44.0,,0,
 CH-00031,Asli Pappu Dhaba,Mathura,removed,24.0,24.0,,0,
@@ -12,12 +10,14 @@ CH-00032,Asli Pappu Dhaba (2),Mathura,removed,120.0,120.0,,0,
 CH-00035,EESL Charging Station ,Gautam Buddha Nagar,removed,22.0,22.0,,0,
 CH-00036,Berger Tower Charging Station,Gautam Buddha Nagar,removed,240.0,240.0,,0,
 CH-00037,MLCP Zone3 Captive Charging Station,Gautam Buddha Nagar,removed,240.0,240.0,,0,
+CH-00038,Savoy Suites Charging Station,Gautam Buddha Nagar,removed,240.0,240.0,,0,
 CH-00039,"Mercedes Benz Silver Arrows, Noida",Gautam Buddha Nagar,removed,90.0,90.0,,0,
+CH-00040,Mahalaxmi EV Charging STATION,Gautam Buddha Nagar,removed,16.4,16.4,,0,
 CH-00042,GLIDA LOHIA PARK,Lucknow,removed,480.0,960.0,8 connectors on 4 charging point(s): capped at 4 simultaneous,0,
-CH-00041,Mansavi SuperCharge Point,Gautam Buddha Nagar,removed,30.0,30.0,,0,
 CH-00001,FCS,Ghaziabad,removed,15.0,,power not listed: default 15 kW used,0,
 CH-00042,GLIDA LOHIA PARK,Lucknow,raw power restored,480.0,960.0,8 connectors on 4 charging point(s): capped at 4 simultaneous,0,
 CH-00043,GLIDA JANESHWAR MISHRA PARK ,Lucknow,removed,120.0,10800.0,implausible connector rating 1200 kW x9 replaced by 60 kW; 9 connectors on 2 charging point(s): capped at 2 simultaneous,0,
+CH-00043,GLIDA JANESHWAR MISHRA PARK ,Lucknow,raw power restored,120.0,10800.0,implausible connector rating 1200 kW x9 replaced by 60 kW; 9 connectors on 2 charging point(s): capped at 2 simultaneous,0,
 CH-00044,Statiq Jaypee Agra,Agra,removed,120.0,240.0,2 connectors on 1 charging point(s): capped at 1 simultaneous,0,
 CH-00044,Statiq Jaypee Agra,Agra,raw power restored,120.0,240.0,2 connectors on 1 charging point(s): capped at 1 simultaneous,0,
 CH-00045,Tata Power Yamuna Expressway Mathura Exit LHS,Mathura,raw power restored,240.0,360.0,4 connectors on 2 charging point(s): capped at 2 simultaneous,0,

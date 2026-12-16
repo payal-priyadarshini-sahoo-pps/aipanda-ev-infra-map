@@ -1,0 +1,193 @@
+code,year,segment,registrations,district,office
+UP11,2025,2w,4674.0,Saharanpur,RTO Saharanpur
+UP11,2025,3w,2440.0,Saharanpur,RTO Saharanpur
+UP11,2025,4w,147.0,Saharanpur,RTO Saharanpur
+UP12,2025,2w,2581.0,Muzaffarnagar,RTO Muzaffarnagar
+UP12,2025,3w,3090.0,Muzaffarnagar,RTO Muzaffarnagar
+UP12,2025,4w,161.0,Muzaffarnagar,RTO Muzaffarnagar
+UP13,2025,2w,1772.0,Bulandshahr,RTO Bulandshahr
+UP13,2025,3w,2813.0,Bulandshahr,RTO Bulandshahr
+UP13,2025,4w,123.0,Bulandshahr,RTO Bulandshahr
+UP14,2025,2w,3531.0,Ghaziabad,RTO Ghaziabad
+UP14,2025,3w,7288.0,Ghaziabad,RTO Ghaziabad
+UP14,2025,4w,1646.0,Ghaziabad,RTO Ghaziabad
+UP15,2025,2w,5857.0,Meerut,RTO Meerut
+UP15,2025,3w,4767.0,Meerut,RTO Meerut
+UP15,2025,4w,681.0,Meerut,RTO Meerut
+UP16,2025,2w,3040.0,Gautam Buddha Nagar,ARTO Noida
+UP16,2025,3w,10366.0,Gautam Buddha Nagar,ARTO Noida
+UP16,2025,4w,3140.0,Gautam Buddha Nagar,ARTO Noida
+UP17,2025,2w,515.0,Bagpat,RTO Bagpat
+UP17,2025,3w,871.0,Bagpat,RTO Bagpat
+UP17,2025,4w,50.0,Bagpat,RTO Bagpat
+UP19,2025,2w,870.0,Shamli,RTO Shamli
+UP19,2025,3w,862.0,Shamli,RTO Shamli
+UP19,2025,4w,35.0,Shamli,RTO Shamli
+UP20,2025,2w,1264.0,Bijnor,RTO Bijnor
+UP20,2025,3w,3767.0,Bijnor,RTO Bijnor
+UP20,2025,4w,98.0,Bijnor,RTO Bijnor
+UP21,2025,2w,1844.0,Moradabad,RTO Moradabad
+UP21,2025,3w,6892.0,Moradabad,RTO Moradabad
+UP21,2025,4w,154.0,Moradabad,RTO Moradabad
+UP22,2025,2w,289.0,Rampur,ARTO Rampur
+UP22,2025,3w,3166.0,Rampur,ARTO Rampur
+UP22,2025,4w,38.0,Rampur,ARTO Rampur
+UP23,2025,2w,476.0,Amroha,RTO Amroha
+UP23,2025,3w,3582.0,Amroha,RTO Amroha
+UP23,2025,4w,50.0,Amroha,RTO Amroha
+UP24,2025,2w,645.0,Budaun,RTO Badaun
+UP24,2025,3w,3859.0,Budaun,RTO Badaun
+UP24,2025,4w,38.0,Budaun,RTO Badaun
+UP25,2025,2w,2212.0,Bareilly,RTO Bareilly
+UP25,2025,3w,9343.0,Bareilly,RTO Bareilly
+UP25,2025,4w,285.0,Bareilly,RTO Bareilly
+UP26,2025,2w,183.0,Pilibhit,RTO Pilibhit
+UP26,2025,3w,3215.0,Pilibhit,RTO Pilibhit
+UP26,2025,4w,35.0,Pilibhit,RTO Pilibhit
+UP30,2025,2w,371.0,Hardoi,RTO Hardoi
+UP30,2025,3w,5088.0,Hardoi,RTO Hardoi
+UP30,2025,4w,16.0,Hardoi,RTO Hardoi
+UP31,2025,2w,758.0,Lakhimpur Kheri,RTO Lakhimpur Kheri
+UP31,2025,3w,3671.0,Lakhimpur Kheri,RTO Lakhimpur Kheri
+UP31,2025,4w,37.0,Lakhimpur Kheri,RTO Lakhimpur Kheri
+UP37,2025,2w,832.0,Hapur,RTO Hapur
+UP37,2025,3w,1198.0,Hapur,RTO Hapur
+UP37,2025,4w,78.0,Hapur,RTO Hapur
+UP38,2025,2w,408.0,Sambhal,RTO Sambhal
+UP38,2025,3w,2615.0,Sambhal,RTO Sambhal
+UP38,2025,4w,23.0,Sambhal,RTO Sambhal
+UP40,2025,2w,558.0,Bahraich,ARTO Bahraich
+UP40,2025,3w,4326.0,Bahraich,ARTO Bahraich
+UP40,2025,4w,15.0,Bahraich,ARTO Bahraich
+UP41,2025,2w,716.0,Barabanki,RTO Barabanki
+UP41,2025,3w,3065.0,Barabanki,RTO Barabanki
+UP41,2025,4w,39.0,Barabanki,RTO Barabanki
+UP42,2025,2w,970.0,Ayodhya,RTO Ayodhya
+UP42,2025,3w,4651.0,Ayodhya,RTO Ayodhya
+UP42,2025,4w,57.0,Ayodhya,RTO Ayodhya
+UP43,2025,2w,652.0,Gonda,RTO Gonda
+UP43,2025,3w,3969.0,Gonda,RTO Gonda
+UP43,2025,4w,10.0,Gonda,RTO Gonda
+UP44,2025,2w,685.0,Sultanpur,RTO Sultanpur
+UP44,2025,3w,3748.0,Sultanpur,RTO Sultanpur
+UP44,2025,4w,19.0,Sultanpur,RTO Sultanpur
+UP45,2025,2w,455.0,Ambedkar Nagar,ARTO Akbarpur
+UP45,2025,3w,2805.0,Ambedkar Nagar,ARTO Akbarpur
+UP45,2025,4w,12.0,Ambedkar Nagar,ARTO Akbarpur
+UP47,2025,2w,159.0,Balrampur,RTO Balrampur
+UP47,2025,3w,2832.0,Balrampur,RTO Balrampur
+UP47,2025,4w,8.0,Balrampur,RTO Balrampur
+UP50,2025,2w,1416.0,Azamgarh,RTO Azamgarh
+UP50,2025,3w,3034.0,Azamgarh,RTO Azamgarh
+UP50,2025,4w,45.0,Azamgarh,RTO Azamgarh
+UP51,2025,2w,761.0,Basti,RTO Basti
+UP51,2025,3w,1704.0,Basti,RTO Basti
+UP51,2025,4w,33.0,Basti,RTO Basti
+UP52,2025,2w,1325.0,Deoria,RTO Deoria
+UP52,2025,3w,3705.0,Deoria,RTO Deoria
+UP52,2025,4w,33.0,Deoria,RTO Deoria
+UP53,2025,2w,3603.0,Gorakhpur,RTO Gorakhpur
+UP53,2025,3w,4828.0,Gorakhpur,RTO Gorakhpur
+UP53,2025,4w,292.0,Gorakhpur,RTO Gorakhpur
+UP54,2025,2w,1344.0,Mau,RTO Mau
+UP54,2025,3w,2381.0,Mau,RTO Mau
+UP54,2025,4w,16.0,Mau,RTO Mau
+UP55,2025,2w,309.0,Siddharthnagar,RTO Siddharthnagar
+UP55,2025,3w,2308.0,Siddharthnagar,RTO Siddharthnagar
+UP55,2025,4w,6.0,Siddharthnagar,RTO Siddharthnagar
+UP56,2025,2w,561.0,Maharajganj,RTO Maharajganj
+UP56,2025,3w,2049.0,Maharajganj,RTO Maharajganj
+UP56,2025,4w,14.0,Maharajganj,RTO Maharajganj
+UP57,2025,2w,1058.0,Kushinagar,RTO Kushinagar
+UP57,2025,3w,2800.0,Kushinagar,RTO Kushinagar
+UP57,2025,4w,33.0,Kushinagar,RTO Kushinagar
+UP60,2025,2w,739.0,Ballia,RTO Ballia
+UP60,2025,3w,3916.0,Ballia,RTO Ballia
+UP60,2025,4w,15.0,Ballia,RTO Ballia
+UP61,2025,2w,1145.0,Ghazipur,RTO Ghazipur
+UP61,2025,3w,3080.0,Ghazipur,RTO Ghazipur
+UP61,2025,4w,29.0,Ghazipur,RTO Ghazipur
+UP62,2025,2w,1332.0,Jaunpur,RTO Jaunpur
+UP62,2025,3w,3897.0,Jaunpur,RTO Jaunpur
+UP62,2025,4w,38.0,Jaunpur,RTO Jaunpur
+UP63,2025,2w,1013.0,Mirzapur,RTO Mirzapur
+UP63,2025,3w,1428.0,Mirzapur,RTO Mirzapur
+UP63,2025,4w,17.0,Mirzapur,RTO Mirzapur
+UP66,2025,2w,571.0,Bhadohi,RTO Bhadohi
+UP66,2025,3w,1096.0,Bhadohi,RTO Bhadohi
+UP66,2025,4w,30.0,Bhadohi,RTO Bhadohi
+UP67,2025,2w,744.0,Chandauli,RTO Chandauli
+UP67,2025,3w,908.0,Chandauli,RTO Chandauli
+UP67,2025,4w,16.0,Chandauli,RTO Chandauli
+UP70,2025,2w,4401.0,Prayagraj,RTO Prayagraj
+UP70,2025,3w,9793.0,Prayagraj,RTO Prayagraj
+UP70,2025,4w,360.0,Prayagraj,RTO Prayagraj
+UP73,2025,2w,196.0,Kaushambi,RTO Kaushambi
+UP73,2025,3w,1752.0,Kaushambi,RTO Kaushambi
+UP73,2025,4w,9.0,Kaushambi,RTO Kaushambi
+UP74,2025,2w,309.0,Kannauj,RTO Kannauj
+UP74,2025,3w,2847.0,Kannauj,RTO Kannauj
+UP74,2025,4w,10.0,Kannauj,RTO Kannauj
+UP75,2025,2w,987.0,Etawah,RTO Etawah
+UP75,2025,3w,1590.0,Etawah,RTO Etawah
+UP75,2025,4w,31.0,Etawah,RTO Etawah
+UP76,2025,2w,401.0,Farrukhabad,RTO Farrukhabad
+UP76,2025,3w,2317.0,Farrukhabad,RTO Farrukhabad
+UP76,2025,4w,14.0,Farrukhabad,RTO Farrukhabad
+UP77,2025,2w,189.0,Kanpur Dehat,RTO Kanpur Dehat
+UP77,2025,3w,1978.0,Kanpur Dehat,RTO Kanpur Dehat
+UP77,2025,4w,28.0,Kanpur Dehat,RTO Kanpur Dehat
+UP78,2025,2w,3534.0,Kanpur Nagar,RTO Kanpur
+UP78,2025,3w,14045.0,Kanpur Nagar,RTO Kanpur
+UP78,2025,4w,1024.0,Kanpur Nagar,RTO Kanpur
+UP79,2025,2w,207.0,Auraiya,RTO Auraiya
+UP79,2025,3w,1613.0,Auraiya,RTO Auraiya
+UP79,2025,4w,7.0,Auraiya,RTO Auraiya
+UP80,2025,2w,12980.0,Agra,RTO Agra
+UP80,2025,3w,6423.0,Agra,RTO Agra
+UP80,2025,4w,695.0,Agra,RTO Agra
+UP81,2025,2w,3157.0,Aligarh,RTO Aligarh
+UP81,2025,3w,5179.0,Aligarh,RTO Aligarh
+UP81,2025,4w,170.0,Aligarh,RTO Aligarh
+UP82,2025,2w,532.0,Etah,RTO Etah
+UP82,2025,3w,1949.0,Etah,RTO Etah
+UP82,2025,4w,20.0,Etah,RTO Etah
+UP83,2025,2w,2168.0,Firozabad,RTO Firozabad
+UP83,2025,3w,3083.0,Firozabad,RTO Firozabad
+UP83,2025,4w,86.0,Firozabad,RTO Firozabad
+UP84,2025,2w,654.0,Mainpuri,RTO Mainpuri
+UP84,2025,3w,1829.0,Mainpuri,RTO Mainpuri
+UP84,2025,4w,27.0,Mainpuri,RTO Mainpuri
+UP85,2025,2w,2728.0,Mathura,RTO Mathura
+UP85,2025,3w,7501.0,Mathura,RTO Mathura
+UP85,2025,4w,236.0,Mathura,RTO Mathura
+UP86,2025,2w,1103.0,Hathras,RTO Hathras
+UP86,2025,3w,1875.0,Hathras,RTO Hathras
+UP86,2025,4w,32.0,Hathras,RTO Hathras
+UP87,2025,2w,200.0,Kasganj,RTO Kasganj
+UP87,2025,3w,2367.0,Kasganj,RTO Kasganj
+UP87,2025,4w,5.0,Kasganj,RTO Kasganj
+UP90,2025,2w,140.0,Banda,RTO Banda
+UP90,2025,3w,3055.0,Banda,RTO Banda
+UP90,2025,4w,10.0,Banda,RTO Banda
+UP91,2025,2w,184.0,Hamirpur,RTO Hamirpur
+UP91,2025,3w,1878.0,Hamirpur,RTO Hamirpur
+UP91,2025,4w,6.0,Hamirpur,RTO Hamirpur
+UP92,2025,2w,627.0,Jalaun,RTO Jalaun
+UP92,2025,3w,1906.0,Jalaun,RTO Jalaun
+UP92,2025,4w,24.0,Jalaun,RTO Jalaun
+UP93,2025,2w,2630.0,Jhansi,RTO Jhansi
+UP93,2025,3w,1680.0,Jhansi,RTO Jhansi
+UP93,2025,4w,170.0,Jhansi,RTO Jhansi
+UP94,2025,2w,373.0,Lalitpur,RTO Lalitpur
+UP94,2025,3w,499.0,Lalitpur,RTO Lalitpur
+UP94,2025,4w,7.0,Lalitpur,RTO Lalitpur
+UP95,2025,2w,207.0,Mahoba,RTO Mahoba
+UP95,2025,3w,1340.0,Mahoba,RTO Mahoba
+UP95,2025,4w,12.0,Mahoba,RTO Mahoba
+UP96,2025,2w,84.0,Chitrakoot,RTO Chitrakoot
+UP96,2025,3w,1367.0,Chitrakoot,RTO Chitrakoot
+UP96,2025,4w,3.0,Chitrakoot,RTO Chitrakoot
+UPALL,2025,2w,116386.0,,
+UPALL,2025,3w,274240.0,,
+UPALL,2025,4w,13892.0,,

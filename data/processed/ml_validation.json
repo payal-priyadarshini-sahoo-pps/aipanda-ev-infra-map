@@ -1,0 +1,64 @@
+{
+ "model": "Ridge regression on log registration share (standardised features, alpha by internal leave-one-out)",
+ "features": [
+  "log_pop",
+  "log_density",
+  "aspirational",
+  "lat",
+  "lon",
+  "log_dist_delhi"
+ ],
+ "trained_on_districts": 63,
+ "predicted_districts": [
+  "Sitapur",
+  "Shravasti",
+  "Shahjahanpur",
+  "Lucknow",
+  "Sant Kabir Nagar",
+  "Varanasi",
+  "Pratapgarh",
+  "Unnao",
+  "Fatehpur",
+  "Rae Bareli",
+  "Amethi",
+  "Sonbhadra"
+ ],
+ "leave_one_out": {
+  "2w": {
+   "model": {
+    "spearman": 0.7426493533569972,
+    "rmse_log": 0.6443214109537855,
+    "median_abs_pct_err": 0.3933194873454915
+   },
+   "population_proxy": {
+    "spearman": 0.6891006410548912,
+    "rmse_log": 0.8642005132295764,
+    "median_abs_pct_err": 0.7119077916857939
+   }
+  },
+  "3w": {
+   "model": {
+    "spearman": 0.7234062980030723,
+    "rmse_log": 0.47886903382216506,
+    "median_abs_pct_err": 0.26090051537903125
+   },
+   "population_proxy": {
+    "spearman": 0.7142857142857143,
+    "rmse_log": 0.4761428896171221,
+    "median_abs_pct_err": 0.23537211465081975
+   }
+  },
+  "4w": {
+   "model": {
+    "spearman": 0.8051954622075224,
+    "rmse_log": 0.8375604941910091,
+    "median_abs_pct_err": 0.5266676833459739
+   },
+   "population_proxy": {
+    "spearman": 0.5855421351237183,
+    "rmse_log": 1.6760828703158361,
+    "median_abs_pct_err": 2.7170002556475668
+   }
+  }
+ }
+}

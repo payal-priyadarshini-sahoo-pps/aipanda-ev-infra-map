@@ -138,7 +138,9 @@ names = s.set_index("site_id")["name"].to_dict()
 label = lambda i: f"{names[i]} · {i}"  # noqa: E731
 N_OFF = int(dd.chargers_official.sum())
 DATA_NOTE = ("Screening results, not funding awards. State EV totals are VAHAN-based; the split across districts is "
-             + (f"from VAHAN registrations for {F['demand_meta'].get('vahan_districts', 0)} districts and estimated from population for the rest. "
+             + (f"from VAHAN registrations for {F['demand_meta'].get('vahan_districts', 0)} districts and "
+                + (f"predicted by a ridge-regression model trained on those districts (leave-one-out tested) for the other {F['demand_meta']['ml_districts']}. "
+                   if F["demand_meta"].get("ml_districts") else "estimated from population for the rest. ")
                 if F["demand_meta"].get("vahan_districts") else
                 "estimated from population until district VAHAN data is added. " if proxy else "from district VAHAN data. ")
              + f"Charger counts are official (BEE/MoP); exact locations are known for {funnel['unique_stations']} of {N_OFF:,}.")
@@ -303,11 +305,12 @@ with st.container(key="pagebody"):
         mcol, scol = st.columns([2.2, 1], gap="medium")
         with mcol:
             m0 = folium.Map(location=[22.8, 80], zoom_start=5, tiles=None, prefer_canvas=True)
-            folium.GeoJson(states[["shapeName", col, "public_stations_2025_08_01", "ev_registrations_2024", "geometry"]].to_json(),
+            tip_cols = list(dict.fromkeys(["shapeName", "public_stations_2025_08_01", "ev_registrations_2024", col]))
+            tip_alias = {"shapeName": "State/UT", "public_stations_2025_08_01": "Public stations", "ev_registrations_2024": "EVs registered 2024", col: layer}
+            folium.GeoJson(states[tip_cols + ["geometry"]].to_json(),
                            style_function=lambda f: {"fillColor": shade(f["properties"][col]), "color": "#6b7079", "weight": 0.6, "fillOpacity": 0.95},
                            highlight_function=lambda f: {"weight": 2, "color": INK},
-                           tooltip=folium.GeoJsonTooltip(["shapeName", "public_stations_2025_08_01", "ev_registrations_2024", col],
-                                                         aliases=["State/UT", "Public stations", "EVs registered 2024", layer], localize=True)).add_to(m0)
+                           tooltip=folium.GeoJsonTooltip(tip_cols, aliases=[tip_alias[c] for c in tip_cols], localize=True)).add_to(m0)
             st.iframe(m0.get_root().render(), height=620)
         with scol:
             t = nat.dropna(subset=["reg2024_per_station"]).sort_values("reg2024_per_station", ascending=False).head(12)

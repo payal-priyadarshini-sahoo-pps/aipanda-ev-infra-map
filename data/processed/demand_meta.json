@@ -1,5 +1,6 @@
 {
- "stock_source": "PROXY",
+ "stock_source": "VAHAN_PARTIAL (63 districts)",
  "evs_state_base": 1497000.0,
- "vahan_districts": 0
+ "vahan_districts": 63,
+ "ml_districts": 12
 }

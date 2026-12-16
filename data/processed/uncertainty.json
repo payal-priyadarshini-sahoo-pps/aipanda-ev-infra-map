@@ -16,25 +16,25 @@
   "expressway demand"
  ],
  "default_plan_support_cr_p10_p50_p90": [
-  2.1680919713741296,
-  7.133212187511784,
-  13.82773847724538
+  2.3181911566644446,
+  7.749227486427295,
+  16.85121555240929
  ],
- "p_default_plan_over_budget": 0.3175,
+ "p_default_plan_over_budget": 0.4,
  "total_capital_shortfall_cr_p10_p50_p90": [
-  3.417909363965418,
-  14.854534763663146,
-  27.455997752719806
+  6.570402226982028,
+  18.788668788749735,
+  32.013528705049964
  ],
  "sites_by_stability": {
-  "Stable": 279,
-  "Mostly stable": 118,
-  "Uncertain": 45
+  "Stable": 337,
+  "Mostly stable": 71,
+  "Uncertain": 34
  },
  "funded_sites_by_stability": {
-  "Mostly stable": 37,
-  "Stable": 36,
-  "Uncertain": 35
+  "Stable": 69,
+  "Mostly stable": 47,
+  "Uncertain": 30
  },
- "funded_sites_p_mandate_median": 0.7275
+ "funded_sites_p_mandate_median": 0.7825
 }
