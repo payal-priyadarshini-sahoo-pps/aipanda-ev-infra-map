@@ -38,13 +38,21 @@ MAX_CONNECTOR_KW = 400      # above this a single connector rating is not physic
 
 
 @lru_cache
-def cfg():
+def _cfg(_mtime):
     return yaml.safe_load((CONFIG / "up.yaml").read_text(encoding="utf-8"))
 
 
+def cfg():
+    return _cfg((CONFIG / "up.yaml").stat().st_mtime_ns)
+
+
 @lru_cache
-def assumptions_table():
+def _assumptions(_mtime):
     return pd.read_csv(CONFIG / "assumptions.csv").set_index("key")
+
+
+def assumptions_table():
+    return _assumptions((CONFIG / "assumptions.csv").stat().st_mtime_ns)
 
 
 OVERRIDES = {}   # used by the sensitivity analysis: {key: value} replaces the value in every scenario
