@@ -20,11 +20,12 @@ import p8_uncertainty
 import p9_validation
 import p10_requirements
 import p11_national
+import p12_highways
 from common import PROC, write_json
 
 STEPS = [("0 vahan", p0_vahan), ("1 chargers", p1_chargers), ("2 demand", p2_demand), ("3 sites", p3_sites), ("4 economics", p4_viability),
          ("5 plans", p5_optimise), ("6 evidence", p6_extras), ("8 uncertainty", p8_uncertainty),
-         ("9 validation", p9_validation), ("10 requirements", p10_requirements), ("11 national", p11_national),
+         ("9 validation", p9_validation), ("10 requirements", p10_requirements), ("11 national", p11_national), ("12 highways", p12_highways),
          ("7 sensitivity", p7_sensitivity)]
 
 

@@ -1,0 +1,25 @@
+EV Infra Map - Uttar Pradesh pilot (Team AIPANDA)
+=================================================
+
+You need: Python 3.10, 3.11 or 3.12 (3.11 recommended) and internet for the first start.
+Get Python from https://www.python.org/downloads/  (Windows: tick "Add python.exe to PATH").
+
+1. Unzip this folder anywhere (a path without special characters is safest, e.g. C:\ev-infra-map).
+
+2. Start it
+   Windows:       double-click  START_WINDOWS.bat
+   Mac / Linux:   open a terminal in this folder and run   bash start_mac_linux.sh
+
+   The first start installs the packages into a private ".venv" folder (2-5 minutes).
+   Every start after that takes a few seconds.
+
+3. The app opens in your browser at http://localhost:8501
+   Keep the black window open while you use it; close it to stop the app.
+
+Notes
+- All results are already computed (data/processed), so nothing else needs to run.
+- The map's base layer and the font load from the internet; without internet the app still
+  works, with a plain map background.
+- If port 8501 is busy, close the other app using it, or run:
+  .venv\Scripts\python.exe -m streamlit run app\streamlit_app.py --server.port 8502
+- To rebuild every result from the raw data: rebuild_results.bat (Windows).

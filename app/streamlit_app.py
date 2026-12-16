@@ -18,14 +18,14 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
 sys.path.insert(0, str(ROOT / "app"))
-from common import PROC, CONFIG, RAW  # noqa: E402
+from common import PROC, CONFIG, RAW, A  # noqa: E402
 import plan as P  # noqa: E402
 from p4_viability import stress_cases  # noqa: E402
 from sitefile import ACTION_TEXT, reasons, site_file_html  # noqa: E402
 from ui import (CSS, COL, INK, PLOTLY_LAYOUT, brand, page_head, section, strip, compare_tile, split_tile,  # noqa: E402
                 certainty_tile, reality_tile, first_sites_tile, steps_html, side, legend_rows, skeleton, state,
                 footer, scenario_card, map_loader, dtable, cbar, info_badge, pop_head, pop_label, pop_ends, site_row_caption,
-                splash, busy_pill, BUSY_JS)
+                splash, busy_pill, BUSY_JS, charger_icon)
 from boot_splash import install as _install_splash  # noqa: E402
 
 HTML_SPLASH = _install_splash()
@@ -44,13 +44,33 @@ st.html(CSS)
 # Streamlit Cloud adds a header bar that sits over the page navigation and swallows clicks: hide it (kept here, in the
 # main script, so a redeploy applies it even while ui.py is still cached in the running process)
 st.html("<style>header[data-testid=\"stHeader\"], [data-testid=\"stToolbar\"] { display: none !important; }</style>")
+st.html("""<style>
+.decide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 14px}
+.decide>div{background:#fff;border:1px solid #e6e8eb;border-radius:16px;padding:14px 16px}
+.decide .n{font-size:28px;font-weight:800;line-height:1}
+.decide .t{font-weight:700;margin:6px 0 4px}
+.decide .o,.ctype .o{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7079;font-weight:700}
+.decide p{font-size:13px;color:#3b3f45;margin:4px 0 0;line-height:1.45}
+.ctype{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0 14px}
+.ctype>div{background:#fff;border:1px solid #e6e8eb;border-radius:16px;padding:14px 16px}
+.ctype .n{font-size:26px;font-weight:800}
+.ctype .ic{width:56px;height:56px;margin-bottom:8px}
+.ctype .ic svg{display:block}
+.ctype .t{font-weight:700;margin:2px 0}
+.ctype p{font-size:12px;color:#6b7079;margin:4px 0 0;line-height:1.4}
+.ctype .alt{background:#f6f7f8;border-style:dashed}
+.formula{background:#fff;border:1px solid #e6e8eb;border-radius:16px;padding:14px 18px;font-size:14px;line-height:1.9}
+.formula code{background:#f3f4f5;border-radius:6px;padding:1px 6px;font-size:13px}
+.formula .res{font-weight:800}
+@media (max-width:800px){.decide,.ctype{grid-template-columns:1fr}}
+</style>""")
 
 SCN = ["low", "base", "high"]
 SCN_NAME = {"low": "Low demand", "base": "Base case", "high": "High demand"}
 SCN_DESC = {"low": "Fewer EVs, slower growth, less public charging", "base": "VAHAN-based stock and trend growth",
             "high": "More EVs, faster growth, more public charging"}
 SCN_LINE = {"low": "#b4b8bf", "base": "#6b7079", "high": INK}
-PAGES = ["Overview", "India", "Map", "Planner", "Scenarios", "Stress", "Requirements", "Site file", "Evidence", "Method"]
+PAGES = ["Overview", "India", "Map", "Planner", "Scenarios", "Stress", "Requirements", "Highways", "Chargers", "Site file", "Evidence", "Method"]
 CASES = {k: c["label"] for k, c in stress_cases().items()}
 DEFAULT_CASES = ["slow_3w", "low_3w_public", "acdc_split", "combined"]
 esc = _html.escape
@@ -76,8 +96,11 @@ def load(bid):
     states["geometry"] = states.geometry.simplify(0.03, preserve_topology=True)
     states = states.merge(nat, on="shapeName")
     F = {n: rd(f"{n}.json") for n in ["funnel", "headline", "provenance", "demand_meta", "lookback", "sensitivity", "uncertainty",
-                                      "validation", "stress", "requirements_summary", "national_meta", "supply_meta", "build"]}
-    T = {n: pd.read_csv(PROC / f"{n}.csv") for n in ["requirements_district", "requirements_corridor", "record_influence", "verify_queue"]}
+                                      "validation", "stress", "requirements_summary", "requirements_types", "national_meta",
+                                      "supply_meta", "build", "ml_validation", "highways_meta"]}
+    F["highways_geo"] = json.loads((PROC / "highways.geojson").read_text(encoding="utf-8"))
+    T = {n: pd.read_csv(PROC / f"{n}.csv") for n in ["requirements_district", "requirements_corridor", "requirements_types",
+                                                    "highway_stops", "record_influence", "verify_queue"]}
     return s, ch, d, dd, nat, states, F, T
 
 
@@ -108,7 +131,7 @@ def budget_curve(bid, sc, w_energy, w_equity, gap, budgets):
 
 def topbar(nav_enabled=True):
     with st.container(key="topbar"):
-        c_brand, c_nav, c_right = st.columns([0.95, 4.6, 0.85], vertical_alignment="center")
+        c_brand, c_nav = st.columns([0.8, 5.4], vertical_alignment="center", gap="small")
         with c_brand:
             st.markdown(brand(), unsafe_allow_html=True)
         page = st.session_state.get("page", "Overview")
@@ -116,7 +139,7 @@ def topbar(nav_enabled=True):
             if nav_enabled:
                 picked = st.segmented_control("Navigation", PAGES, default=page, key="nav", label_visibility="collapsed")
                 page = picked or page
-        return page, c_right
+        return page
 
 
 BID = build_id()
@@ -147,13 +170,11 @@ DATA_NOTE = ("Screening results, not funding awards. State EV totals are VAHAN-b
 si = s.set_index("site_id")
 
 # ------------------------------------------------------------------ header
-page, c_right = topbar()
+page = topbar()
 st.session_state.page = page
-with c_right:
-    st.markdown(info_badge(
-        "District EVs estimated" if proxy else "VAHAN district data", proxy, DATA_NOTE,
-        [("Mapped charger points", f"{funnel['unique_stations']} of {N_OFF:,}"), ("Data build", F["build"]["build_id"]),
-         ("Pipeline run", F["build"]["built"]), ("Costs and tariffs", "Sourced ranges, tested")]), unsafe_allow_html=True)
+_dm = F["demand_meta"]
+DATA_STATUS = (f"VAHAN district data for {_dm['vahan_districts']} of 75 districts" if _dm.get("vahan_districts")
+               else ("District EVs estimated (VAHAN pending)" if proxy else "VAHAN district data"))
 
 # ------------------------------------------------------------------ planning inputs
 PRIORITY_DEFAULTS = {"pr_energy": 0.5, "pr_equity": 0.0, "pr_gap": "100 km", "pr_minasp": 0, "pr_capital": True,
@@ -172,6 +193,9 @@ def clear_override():
     st.session_state["ex"], st.session_state["fo"], st.session_state["ex_reason"] = [], [], ""
 
 
+st.session_state.setdefault("budget", int(headline["budget_cr"]))
+
+
 n_custom = sum(st.session_state[k] != v for k, v in PRIORITY_DEFAULTS.items())
 custom = n_custom > 0
 _e = st.session_state.pr_energy
@@ -182,7 +206,7 @@ st.write("")
 with st.container(key="toolbar"):
     t1, t2, t3, t4 = st.columns([2.6, 1.6, 1.1, 1.1], gap="medium", vertical_alignment="bottom")
     with t1:
-        budget = st.slider("Public budget, ₹ crore", 1, 50, int(headline["budget_cr"]), step=1)
+        budget = st.slider("Public budget, ₹ crore", 1, 50, step=1, key="budget")
     with t2:
         sc = st.segmented_control("Demand scenario", SCN, default="base", key="scn", format_func=str.title) or "base"
     with t3:
@@ -244,6 +268,14 @@ if not feasible:
 elif plan["note"]:
     st.caption(plan["note"])
 
+# ------------------------------------------------------------------ live numbers shared by Overview, India and Requirements
+UP_NAT = nat.set_index("shapeName").loc["Uttar Pradesh"]
+PMED = F["national_meta"].get("pm_edrive", {})
+RT = F["requirements_types"]["by_scenario_year"]
+CAP_ELIG_CR = elig.shortfall.sum() / 1e7
+
+
+
 
 def plotly(fig, h=320, **kw):
     fig.update_layout(**PLOTLY_LAYOUT, height=h, margin=dict(l=10, r=20, t=10, b=10), **kw)
@@ -270,6 +302,25 @@ with st.container(key="pagebody"):
                     + (first_sites_tile(first, budget) if first else
                        "<div class='tile s4 limet'><h3>No sites in the plan</h3><div class='sub'>Raise the budget or clear the override.</div></div>")
                     + "</div>", unsafe_allow_html=True)
+        n_build_now = int((p.group == "Build now").sum()) if "group" in p else 0
+        st.markdown(section("Three decisions for Uttar Pradesh", f"{SCN_NAME[sc]} · ₹{budget} crore plan"), unsafe_allow_html=True)
+        st.markdown(
+            "<div class='decide'>"
+            f"<div><div class='o'>State nodal agency (UPNEDA) with the Transport Dept</div><div class='n'>{summ['sites']}</div>"
+            f"<div class='t'>Fund the Mandate sites by reverse auction</div>"
+            f"<p>₹{summ['spent_cr']:.1f} crore. Each site's support is the bid ceiling. "
+            f"{f'Start with the {n_build_now} build-now sites. ' if n_build_now else ''}DISCOM confirms grid capacity first; "
+            f"verify-first sites are checked on the ground before award.</p></div>"
+            f"<div><div class='o'>Urban local bodies, development authorities, UPPCL</div><div class='n'>{n_market}</div>"
+            f"<div class='t'>Invite private bids at Market sites, no subsidy</div>"
+            f"<p>These sites are profitable on their own. Offer land, permits and a quick grid connection instead of money, "
+            f"so public funds go only where the market will not build.</p></div>"
+            f"<div><div class='o'>State to Ministry of Heavy Industries</div><div class='n'>₹{CAP_ELIG_CR:,.0f} cr</div>"
+            f"<div class='t'>Ask PM E-DRIVE for UP's share</div>"
+            f"<p>UP has {UP_NAT.share_registrations_2024:.0%} of India's 2024 EV registrations but {UP_NAT.share_public_stations:.0%} of its "
+            f"public stations. ₹{PMED.get('allocation_cr', 2000):,.0f} crore is allocated pan-India with no state split, and nothing was "
+            f"released by 24 Mar 2026. Supporting every capital-eligible Mandate site costs ₹{CAP_ELIG_CR:,.1f} crore.</p></div>"
+            "</div>", unsafe_allow_html=True)
         st.slider("If a site is profitable, chance a private operator builds it anyway (%), applied to every rule", 0, 100, step=10, key="pe")
         st.markdown(section("Same money, every rule", "Fair test: same candidate sites, same site-specific costs"), unsafe_allow_html=True)
         st.markdown(dtable([("Rule", "t", 1), ("Sites", "r", 1), ("₹ cr spent", "r", 1), ("₹ cr to profitable/served", "r", 1),
@@ -320,6 +371,30 @@ with st.container(key="pagebody"):
             st.markdown(side("Why Uttar Pradesh", "<p>Most EVs registered in 2024 of any state and one of the highest pressure ratios. "
                                                   "The other pages run the full Market vs Mandate analysis for UP; the same pipeline runs "
                                                   "for any state with a configuration file.</p>"), unsafe_allow_html=True)
+        st.markdown(section("Is the money following the need?", "PM E-DRIVE public-charging money vs where new EVs are"), unsafe_allow_html=True)
+        st.markdown(strip([
+            ("PM E-DRIVE for public charging", f"₹{PMED.get('allocation_cr', 2000):,.0f} cr", "pan-India, guidelines issued 26 Sep 2025"),
+            ("State-wise allocation", "None", "allocated on a pan-India basis"),
+            ("Released by 24 Mar 2026", f"₹{PMED.get('released_as_of_2026_03_24_cr', 0):,.0f}", "MHI, Rajya Sabha USQ 3910"),
+            ("UP's need-based share", f"₹{UP_NAT.pm_edrive_need_share_cr:,.0f} cr",
+             f"{UP_NAT.share_registrations_2024:.1%} of 2024 EV registrations"),
+        ], invert_first=True), unsafe_allow_html=True)
+        gp = nat.dropna(subset=["share_registrations_2024"]).sort_values("station_share_gap_pp", ascending=False)
+        h1, h2 = st.columns([4, 1], vertical_alignment="bottom")
+        h1.markdown(section("Where stations lag new EVs most", "Share of India's 2024 EV registrations minus share of public stations"),
+                    unsafe_allow_html=True)
+        with h2, st.container(horizontal_alignment="right"):
+            st.download_button("All states, CSV", nat.to_csv(index=False), "national_states.csv", type="primary")
+        gmax = float(gp.station_share_gap_pp.abs().max() or 1)
+        st.markdown(dtable([("State / UT", "t", 1), ("Share of 2024 EVs", "r", 1), ("Share of stations", "r", 1),
+                            ("Gap, points", "r", 1), ("Need-based share of ₹2,000 cr", "r", 2)],
+                           [[f"<b>{esc(r.shapeName)}</b>" + (" <span class='chip2'>pilot</span>" if r.shapeName == "Uttar Pradesh" else ""),
+                             f"{r.share_registrations_2024:.1%}", f"{r.share_public_stations:.1%}",
+                             cbar(max(r.station_share_gap_pp, 0), gmax, f"{r.station_share_gap_pp:+.1f}"),
+                             f"₹{r.pm_edrive_need_share_cr:,.0f} cr"] for r in gp.itertuples()], 420,
+                           "Need-based share = ₹2,000 crore split by 2024 EV registrations: a benchmark for a state's request, not an "
+                           "official allocation. A positive gap means the state has more of India's new EVs than of its stations. "
+                           "Sources: MoRTH LS USQ 3172; MHI RS USQ 3910 and LS USQ 2567."), unsafe_allow_html=True)
 
     # ================================================================== map
     elif page == "Map":
@@ -604,26 +679,202 @@ with st.container(key="pagebody"):
                               [("Unmet demand", f"{rs['gap_mwh_day']:,.0f} MWh/day"), ("At profitable sites", f"{rs['hubs_private']:,}"),
                                ("At sites needing support", f"{rs['hubs_public_support']:,}")],
                               F["requirements_summary"]["note"]), unsafe_allow_html=True)
+        st.caption("Charger counts by type (slow AC, fast DC, battery swap) are on the Chargers page; expressways against the "
+                   "MoP 2024 norms are on the Highways page.")
         rd = T["requirements_district"]
         rd = rd[(rd.scenario == sc) & (rd.year == yr)].sort_values("hubs_total", ascending=False)
         h1, h2 = st.columns([4, 1], vertical_alignment="bottom")
         h1.markdown(section("By district", f"{SCN_NAME[sc]} · {yr}"), unsafe_allow_html=True)
         with h2, st.container(horizontal_alignment="right"):
             st.download_button("All years, CSV", T["requirements_district"].to_csv(index=False), "requirements_district.csv", type="primary")
+        rd = rd.merge(T["requirements_types"].query("scenario == @sc and year == @yr")[
+            ["district", "slow_ac_points", "fast_dc_total", "swap_stations_alternative"]], on="district", how="left")
         vmax = float(rd.hubs_total.max() or 1)
-        st.markdown(dtable([("District", "t", 1), ("Hub-equivalents", "r", 1), ("At profitable sites", "r", 2), ("Need support", "r", 2),
-                            ("Unmet, MWh/day", "r", 1), ("Slow-AC share", "r", 3), ("Rural/dispersed EVs", "r", 3)],
-                           [[f"<b>{esc(r.district)}</b>", cbar(r.hubs_total, vmax, f"{r.hubs_total:,.0f}"), f"{r.hubs_private:,.0f}", f"{r.hubs_public_support:,.0f}",
-                             f"{r.gap_mwh_day:,.1f}", f"{r.ac_energy_share:.0%}", f"{r.evs_rural_dispersed_2025:,.0f}"] for r in rd.itertuples()], 520,
-                           f"{len(rd)} districts"), unsafe_allow_html=True)
-        rc = T["requirements_corridor"]
-        rc = rc[(rc.scenario == sc) & (rc.year == yr)].merge(P.corridor_gaps(s, view).drop(columns=["points"]), on="corridor", how="left")
-        st.markdown(section("Expressways", "Longest stretch without a charger, today and with this plan"), unsafe_allow_html=True)
-        st.markdown(dtable([("Expressway", "t", 1), ("Points", "r", 2), ("Need capacity", "r", 1), ("Hub-equivalents", "r", 1),
-                            ("Longest gap today, km", "r", 1), ("With this plan, km", "r", 1)],
-                           [[f"<b>{esc(r.corridor)}</b>", f"{r.points}", f"{r.points_needing_capacity:.0f}", f"{r.hubs:,.0f}",
-                             f"{r.gap_before_km:,.0f}" if pd.notna(r.gap_before_km) else "–", f"{r.gap_after_km:,.0f}" if pd.notna(r.gap_after_km) else "–"]
-                            for r in rc.itertuples()], 360), unsafe_allow_html=True)
+        st.markdown(dtable([("District", "t", 1), ("Hub-equivalents", "r", 1), ("Slow AC points", "r", 1), ("Fast DC 60 kW", "r", 1),
+                            ("At profitable sites", "r", 2), ("Need support", "r", 2), ("Unmet, MWh/day", "r", 2), ("Rural/dispersed EVs", "r", 3)],
+                           [[f"<b>{esc(r.district)}</b>", cbar(r.hubs_total, vmax, f"{r.hubs_total:,.0f}"), f"{r.slow_ac_points:,.0f}",
+                             f"{r.fast_dc_total:,.0f}", f"{r.hubs_private:,.0f}", f"{r.hubs_public_support:,.0f}",
+                             f"{r.gap_mwh_day:,.1f}", f"{r.evs_rural_dispersed_2025:,.0f}"] for r in rd.itertuples()], 520,
+                           f"{len(rd)} districts · hub-equivalents and charger counts describe the same capacity"), unsafe_allow_html=True)
+        st.download_button("Charger types by district, all years, CSV", T["requirements_types"].to_csv(index=False),
+                           "requirements_charger_types.csv")
+
+    # ================================================================== highways
+    elif page == "Highways":
+        hm, hs = F["highways_meta"], T["highway_stops"].copy()
+        tot = hm["totals"]
+        gaps = P.corridor_gaps(s, view)
+        n_ok_b, n_ok_a = int((gaps.gap_before_km <= hm["norm_heavy_km"]).sum()), int((gaps.gap_after_km <= hm["norm_heavy_km"]).sum())
+        # plan status of each norm stop = the candidate expressway point nearest to it on the same road (points every 25 km)
+        cand = s[s.kind == "corridor"].assign(km=P.corridor_order(s)[1])[["site_id", "corridor", "km"]]
+        cand["action"] = cand.site_id.map(vi.action)
+        STATUS = {"Fund": "Funded hub in this plan", "Invite": "Private hub (invite bids)", "Covered": "Served by chargers nearby",
+                  "Not now": "Needs support, not in budget", "Redesign": "Needs redesign", "Excluded": "Removed by officer",
+                  "Low demand": "Low demand"}
+
+        def stop_status(r):
+            c = cand[cand.corridor == r.corridor]
+            if c.empty:
+                return pd.Series({"plan_point": "", "plan_action": "", "plan_km_off": np.nan})
+            j = (c.km - r.km).abs().idxmin()
+            return pd.Series({"plan_point": c.at[j, "site_id"], "plan_action": c.at[j, "action"], "plan_km_off": abs(c.at[j, "km"] - r.km)})
+
+        hs = pd.concat([hs, hs.apply(stop_status, axis=1)], axis=1)
+        hub_ok = hs.plan_action.isin(["Fund", "Invite", "Covered"]) & (hs.plan_km_off <= 12.5)
+        hs["verdict"] = np.where(hs.known_charger_2km, "Charger confirmed within 2 km",
+                                 np.where(hub_ok, "Hub within 12.5 km in this plan", "Gap"))
+        a20 = hs[hs.norm == "every 20 km"]
+        st.markdown(page_head(
+            f"{len(gaps)} expressways, {tot['length_km']:,} km: the norms ask for {tot['stations_20km']} charging stations "
+            f"and {tot['stations_100km']} heavy-vehicle fast stations.",
+            [("20 km stops with a confirmed charger", f"{int(a20.known_charger_2km.sum())} of {len(a20)}"),
+             ("20 km stops covered with this plan", f"{int((a20.verdict != 'Gap').sum())} of {len(a20)}"),
+             ("Meet the 100 km fast norm with this plan", f"{n_ok_a} of {len(gaps)} (today {n_ok_b})")],
+            f"Norms: {hm['norm_source']}: a public charging station every {hm['norm_any_km']} km on both sides of the road, and a fast "
+            f"station for long-range and heavy EVs every {hm['norm_heavy_km']} km on each side. {hm['caveat']}"), unsafe_allow_html=True)
+        order = gaps.sort_values("length_km", ascending=False).corridor.tolist()
+        c1, _ = st.columns([1.4, 3])
+        cor = c1.selectbox("Expressway", order, key="hw_pick")
+        g, gg = hs[hs.corridor == cor], gaps.set_index("corridor").loc[cor]
+        b = next(x for x in hm["by_corridor"] if x["corridor"] == cor)
+        mcol, scol = st.columns([2.3, 1], gap="medium")
+        with mcol:
+            m = folium.Map(tiles=None, prefer_canvas=True, control_scale=True)
+            folium.TileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+                             attr="Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors", max_zoom=16).add_to(m)
+            for f in F["highways_geo"]["features"]:
+                on = f["properties"]["corridor"] == cor
+                folium.GeoJson(f, style_function=lambda _, on=on: {"color": INK if on else "#b4b8bf", "weight": 5 if on else 2,
+                                                                   "opacity": 0.9 if on else 0.6},
+                               tooltip=f"{f['properties']['corridor']} · {f['properties']['length_km']:,.0f} km").add_to(m)
+            cs = s[(s.kind == "corridor") & (s.corridor == cor)]
+            for _, r in cs.iterrows():
+                act = vi.loc[r.site_id, "action"]
+                folium.CircleMarker([r.lat, r.lon], radius=7, color="white", weight=1.5, fill=True, fill_color=COL.get(act, "#d5d8dd"),
+                                    fill_opacity=0.95, tooltip=f"{r['name']} · candidate hub · {STATUS.get(act, act)}").add_to(m)
+            for _, r in g.iterrows():
+                heavy = r.norm != "every 20 km"
+                folium.CircleMarker([r.lat, r.lon], radius=9 if heavy else 4, color=COL["Mandate"] if heavy else INK, weight=2.5 if heavy else 1.5,
+                                    fill=True, fill_color="white", fill_opacity=0.0 if heavy else 1,
+                                    tooltip=(f"km {r.km:.0f} · {'heavy-vehicle fast stop (100 km norm)' if heavy else 'stop (20 km norm)'} · "
+                                             f"{r.district} · host town {r.host_town} ({r.host_town_km:.0f} km) · {r.verdict}")).add_to(m)
+            for _, r in ch[ch.counts_as_public].iterrows():
+                folium.CircleMarker([r.lat, r.lon], radius=2.5, color=INK, weight=1, fill=True, fill_color=INK, fill_opacity=1,
+                                    tooltip=f"Known charger: {r['name']} · {r.power_kw:,.0f} kW").add_to(m)
+            m.fit_bounds([[g.lat.min(), g.lon.min()], [g.lat.max(), g.lon.max()]], padding=(30, 30))
+            st.iframe(m.get_root().render(), height=560)
+        with scol:
+            ok = lambda km: "meets" if km <= hm["norm_heavy_km"] else "misses"  # noqa: E731
+            st.markdown(side(cor, (
+                f"<div class='srow'><div>Length<small>OpenStreetMap main carriageway</small></div><b>{b['length_km']:,.0f}<small>km</small></b></div>"
+                f"<div class='srow'><div>Stations, 20 km norm<small>{b['stops_20km']} stops × both sides</small></div><b>{b['stations_20km']}</b></div>"
+                f"<div class='srow'><div>Heavy-vehicle fast stations<small>{b['stops_100km']} stops × both sides, 100 km norm</small></div>"
+                f"<b>{b['stations_100km']}</b></div>"
+                f"<div class='srow'><div>Longest stretch without a hub<small>without public money · {ok(gg.gap_before_km)} the 100 km norm</small></div>"
+                f"<b>{gg.gap_before_km:,.0f}<small>km</small></b></div>"
+                f"<div class='srow'><div>With this plan<small>{ok(gg.gap_after_km)} the 100 km norm</small></div><b>{gg.gap_after_km:,.0f}<small>km</small></b></div>"
+                f"<div class='srow'><div>Districts<small>{esc(', '.join(b['districts']))}</small></div><b>{len(b['districts'])}</b></div>")),
+                unsafe_allow_html=True)
+            st.markdown(side("On the map", legend_rows([
+                ("Stop, 20 km norm (white)", INK, len(g[g.norm == 'every 20 km'])), ("Heavy-vehicle fast stop, 100 km norm (ring)", COL["Mandate"],
+                                                                                     len(g[g.norm != 'every 20 km'])),
+                ("Candidate hub: funded", COL.get("Fund", INK), int((cs.site_id.map(vi.action) == "Fund").sum())),
+                ("Candidate hub: invite private bids", COL.get("Invite", "#3f5fbf"), int((cs.site_id.map(vi.action) == "Invite").sum())),
+                ("Candidate hub: other", "#d5d8dd", int((~cs.site_id.map(vi.action).isin(["Fund", "Invite"])).sum()))])),
+                unsafe_allow_html=True)
+        h1, h2 = st.columns([4, 1], vertical_alignment="bottom")
+        h1.markdown(section(f"Stops on the {cor}", f"km from the {esc(str(g.sort_values('km').district.iloc[0]))} end · host town = nearest town for land and power"),
+                    unsafe_allow_html=True)
+        with h2, st.container(horizontal_alignment="right"):
+            st.download_button("All stops, CSV", hs.drop(columns=["stations_for_norm"]).to_csv(index=False), "highway_stops.csv", type="primary")
+        VC = {"Gap": COL["Mandate"], "Charger confirmed within 2 km": "#2e7d32", "Hub within 12.5 km in this plan": "#3f5fbf"}
+        st.markdown(dtable([("km", "r", 1), ("Norm", "t", 1), ("District", "t", 2), ("Host town", "t", 1), ("Nearest known charger", "r", 2),
+                            ("Nearest candidate hub", "t", 2), ("Verdict", "t", 1)],
+                           [[f"<b>{r.km:.0f}</b>", "Heavy-vehicle fast, 100 km" if r.norm != "every 20 km" else "Any charger, 20 km",
+                             esc(str(r.district)), f"<b>{esc(str(r.host_town))}</b><small>{r.host_town_km:.0f} km away</small>",
+                             f"{r.nearest_charger_km:,.0f} km", f"{esc(STATUS.get(r.plan_action, '–'))}<small>{esc(str(r.plan_point))}, {r.plan_km_off:.0f} km</small>",
+                             f"<span class='chip2' style='background:{VC[r.verdict]};color:#fff'>{esc(r.verdict)}</span>"]
+                            for r in g.sort_values(["km", "norm"]).itertuples()], 480,
+                           f"{len(g)} stops · each needs a station on both sides of the road · 'Gap' = no charger confirmed and no hub planned "
+                           "nearby"), unsafe_allow_html=True)
+        st.markdown(section("All expressways against the norms", f"{SCN_NAME[sc]} · ₹{budget} crore plan"), unsafe_allow_html=True)
+        sm = pd.DataFrame(hm["by_corridor"]).merge(gaps[["corridor", "gap_before_km", "gap_after_km"]], on="corridor")
+        cov = hs[hs.norm == "every 20 km"].groupby("corridor").verdict.apply(lambda v: int((v != "Gap").sum()))
+        sm["covered_20"] = sm.corridor.map(cov).fillna(0).astype(int)
+        mk = lambda km: ("<b style='color:#2e7d32'>Meets</b>" if km <= hm["norm_heavy_km"] else f"<b style='color:{COL['Mandate']}'>Gap</b>")  # noqa: E731
+        st.markdown(dtable([("Expressway", "t", 1), ("Length, km", "r", 1), ("Stations, 20 km norm", "r", 1), ("20 km stops covered", "r", 1),
+                            ("Heavy fast stations, 100 km", "r", 2), ("Longest gap without public money", "r", 2), ("With this plan", "r", 1),
+                            ("100 km norm", "t", 1)],
+                           [[f"<b>{esc(r.corridor)}</b>", f"{r.length_km:,.0f}", f"{r.stations_20km}", f"{r.covered_20} of {r.stops_20km}",
+                             f"{r.stations_100km}" if r.stations_100km else "– <small>under 100 km</small>",
+                             f"{r.gap_before_km:,.0f} km", f"{r.gap_after_km:,.0f} km", mk(r.gap_after_km)]
+                            for r in sm.sort_values("length_km", ascending=False).itertuples()], 400,
+                           "Candidate hubs are every 25 km, so a 20 km stop is counted as covered when a funded, private or already-served hub "
+                           "is within 12.5 km. The longest gap counts hubs that are served today or privately viable, then adds the funded ones."),
+                    unsafe_allow_html=True)
+
+    # ================================================================== chargers
+    elif page == "Chargers":
+        tm = F["requirements_types"]
+        yr = st.segmented_control("Year", [2026, 2027, 2030], default=2030, key="ch_year") or 2030
+        ty, sg = RT[sc][str(yr)], tm["segments"][sc][str(yr)]
+        unmet = sum(v["unmet_kwh_day"] for v in sg.values()) / 1000
+        st.markdown(page_head(
+            f"By {yr}: {ty['slow_ac_points']:,} slow AC points and {ty['fast_dc_total']:,} fast DC chargers of public charging are needed.",
+            [("Unmet public charging", f"{unmet:,.0f} MWh/day"),
+             ("Slow AC at profitable sites", f"{ty['slow_ac_points_private']:,} of {ty['slow_ac_points']:,}"),
+             ("Fast DC at profitable sites", f"{ty['fast_dc_private']:,} of {ty['fast_dc_total']:,}")], tm["note"]), unsafe_allow_html=True)
+        st.markdown(
+            "<div class='ctype'>"
+            f"<div><div class='ic'>{charger_icon('ac')}</div><div class='o'>e-scooters, e-bikes, e-rickshaws, e-autos</div><div class='n'>{ty['slow_ac_points']:,}</div>"
+            f"<div class='t'>Slow AC point, 3.3 kW</div><p>Light-EV AC socket (Bharat AC-001 class). About {tm['ac_point_kwh_day']:.0f} kWh a day "
+            f"each, the use the standard hub design assumes. Cheapest to install; most of the need by count.</p></div>"
+            f"<div><div class='ic'>{charger_icon('dc')}</div><div class='o'>e-cars and taxis in towns</div><div class='n'>{ty['fast_dc_town']:,}</div>"
+            f"<div class='t'>Fast DC charger, 60 kW</div><p>CCS2 connector. About {tm['dc_charger_kwh_day']:.0f} kWh a day each. "
+            f"Two of these anchor every standard hub.</p></div>"
+            f"<div><div class='ic'>{charger_icon('hw')}</div><div class='o'>Expressway through-traffic</div><div class='n'>{ty['fast_dc_expressway']:,}</div>"
+            f"<div class='t'>Fast DC charger, 60 kW</div><p>Sized from expressway demand. The MoP 2024 spacing norms are on the "
+            f"Highways page.</p></div>"
+            f"<div class='alt'><div class='ic'>{charger_icon('swap')}</div><div class='o'>Option for e-rickshaw fleets</div><div class='n'>{ty['swap_stations_alternative']:,}</div>"
+            f"<div class='t'>Battery-swap station</div><p>If {A('swap_share_3w', sc):.0%} of e-rickshaw charging moved to swapping, these would "
+            f"replace about {ty['ac_points_replaced_by_swap']:,} slow points. An option, not added to the counts.</p></div>"
+            "</div>", unsafe_allow_html=True)
+        st.markdown(section("The right charger for each vehicle", f"{SCN_NAME[sc]} · public charging only (home charging excluded)"),
+                    unsafe_allow_html=True)
+        ICON = lambda k, txt: f"<span style='display:inline-flex;align-items:center;gap:8px'>{charger_icon(k, 26)}{txt}</span>"  # noqa: E731
+        VEH = [("2w", "e-2W", "scooters, motorcycles", ICON("ac", "Slow AC 3.3 kW")), ("3w", "e-3W", "e-rickshaws, e-autos", ICON("ac", "Slow AC 3.3 kW")),
+               ("4w", "e-car", "cars and taxis", ICON("dc", "Fast DC 60 kW"))]
+        rows = []
+        for k, nm_, sub, chg in VEH:
+            rows.append([f"<b>{nm_}</b><small>{sub}</small>", f"{dd[f'stock_{k}_{sc}'].sum():,.0f}", f"{A(f'km_day_{k}'):g}",
+                         f"{A(f'kwh_km_{k}'):g}", f"{A(f'km_day_{k}') * A(f'kwh_km_{k}'):.1f}",
+                         f"{A(f'public_share_{k}_town', sc):.0%}–{A(f'public_share_{k}_metro', sc):.0%}",
+                         f"{sg[k]['demand_kwh_day'] / 1000:,.0f}", f"{sg[k]['unmet_kwh_day'] / 1000:,.0f}", chg])
+        rows.append(["<b>Expressway traffic</b><small>through-trips</small>", "–", "–", "–", "–", "–",
+                     f"{sg['expressway']['demand_kwh_day'] / 1000:,.1f}", f"{sg['expressway']['unmet_kwh_day'] / 1000:,.1f}", ICON("hw", "Fast DC 60 kW")])
+        st.markdown(dtable([("Vehicle", "t", 1), ("EVs in UP, 2025", "r", 1), ("km a day", "r", 2), ("kWh per km", "r", 2),
+                            ("kWh a day per vehicle", "r", 2), ("Charged in public", "r", 2), (f"Public demand {yr}, MWh/day", "r", 1),
+                            ("Unmet, MWh/day", "r", 1), ("Charger", "t", 1)], rows, 320,
+                           "Public share runs from small towns to metros. Demand counts EVs in candidate towns and their growth to the year shown; "
+                           "rural and dispersed EVs are reported on the Requirements page. Buses and goods vehicles are not modelled yet."),
+                    unsafe_allow_html=True)
+        st.markdown(section("How the need grows", SCN_NAME[sc]), unsafe_allow_html=True)
+        yrs = ["2026", "2027", "2030"]
+        TYPES = [("slow_ac_points", "Slow AC points, 3.3 kW"), ("fast_dc_town", "Fast DC 60 kW, towns"),
+                 ("fast_dc_expressway", "Fast DC 60 kW, expressways"), ("swap_stations_alternative", "Battery-swap stations (option)")]
+        st.markdown(dtable([("Charger type", "t", 1)] + [(y, "r", 1) for y in yrs],
+                           [[f"<b>{lbl}</b>"] + [f"{RT[sc][y][k]:,}" for y in yrs] for k, lbl in TYPES], 260), unsafe_allow_html=True)
+        h1, h2 = st.columns([4, 1], vertical_alignment="bottom")
+        h1.markdown(section("By district", f"{SCN_NAME[sc]} · {yr}"), unsafe_allow_html=True)
+        with h2, st.container(horizontal_alignment="right"):
+            st.download_button("All years, CSV", T["requirements_types"].to_csv(index=False), "requirements_charger_types.csv", type="primary")
+        td = T["requirements_types"].query("scenario == @sc and year == @yr").sort_values("slow_ac_points", ascending=False)
+        amax = float(td.slow_ac_points.max() or 1)
+        st.markdown(dtable([("District", "t", 1), ("Slow AC points", "r", 1), ("of which at profitable sites", "r", 2), ("Fast DC, towns", "r", 1),
+                            ("Fast DC, expressways", "r", 1), ("Fast DC at profitable sites", "r", 2), ("Swap stations (option)", "r", 2)],
+                           [[f"<b>{esc(r.district)}</b>", cbar(r.slow_ac_points, amax, f"{r.slow_ac_points:,}"), f"{r.slow_ac_points_private:,}",
+                             f"{r.fast_dc_town:,}", f"{r.fast_dc_expressway:,}", f"{r.fast_dc_private:,}", f"{r.swap_stations_alternative:,}"]
+                            for r in td.itertuples()], 520, f"{len(td)} districts"), unsafe_allow_html=True)
 
     # ================================================================== site file
     elif page == "Site file":
@@ -690,7 +941,7 @@ with st.container(key="pagebody"):
                 r = si.loc[pick].copy()
                 r["site_id"] = pick
                 v = vi.loc[pick]
-                page_html = site_file_html(r, v, plan, "VAHAN by district" if not proxy else "district split estimated (VAHAN pending)", BID)
+                page_html = site_file_html(r, v, plan, DATA_STATUS, BID)
                 h1, h2 = st.columns([3, 1], vertical_alignment="center")
                 with h1:
                     st.markdown(f"<div class='site-sum'><div><div class='meta'>{pick} · {esc(str(r.district))} district</div><h2>{esc(str(r['name']))}</h2></div>"
@@ -717,6 +968,39 @@ with st.container(key="pagebody"):
              f"{v2['sites_with_mapped_charger']} sites, directional. Population alone {v2['auc_population_only']:.2f}"),
             ("V3 · registrations", f"{v3['ratio']:.2f}×", "implied gross additions vs MoRTH 2024 registrations (378,400)")]), unsafe_allow_html=True)
         st.caption(v1["reading"] + " V2 uses a business case computed without existing supply, so the observation does not enter the prediction.")
+        nm = F["national_meta"]
+        loo = F["ml_validation"].get("leave_one_out", {})
+        VERDICT = {"Matches": "#2e7d32", "Consistent": "#3f5fbf", "Directional": "#6b7079", "Weak": "#f26b1d"}
+        pct = lambda a, b: f"{(a / b - 1) * 100:+.1f}%" if b else "–"  # noqa: E731
+        checks = [
+            ("Public stations, India", f"{nm['stations_sum']:,}", "sum of 36 state rows",
+             f"{nm['stations_total_reported']:,}", "total stated in MoRTH LS USQ 3172", pct(nm["stations_sum"], nm["stations_total_reported"]), "Matches"),
+            ("Public stations, India, second ministry", f"{nm['stations_total_reported']:,}", "MoRTH / BEE, 1 Aug 2025",
+             f"{nm.get('installed_5yr_sum', 0):,}", "MHI LS USQ 2567, installed in 5 years",
+             pct(nm["stations_total_reported"], nm.get("installed_5yr_sum", 0)), "Consistent"),
+            ("Public stations, UP", f"{N_OFF:,}", "sum of 75 district counts (RS USQ 2319)",
+             f"{UP_NAT.public_stations_2025_08_01:,.0f}", "UP total in MoRTH LS USQ 3172", pct(N_OFF, UP_NAT.public_stations_2025_08_01), "Matches"),
+            ("Public stations, UP, second ministry", f"{UP_NAT.public_stations_2025_08_01:,.0f}", "MoRTH / BEE",
+             f"{nm.get('up_installed_5yr', 0):,}", "MHI LS USQ 2567", pct(UP_NAT.public_stations_2025_08_01, nm.get("up_installed_5yr", 0)), "Consistent"),
+            ("UP EV additions, one year", f"{v3['implied_gross_additions']:,.0f}", "implied by our stock and growth",
+             f"{v3['morth_reported_2024']:,}", "registered in 2024 (MoRTH)", pct(v3["implied_gross_additions"], v3["morth_reported_2024"]), "Consistent"),
+            ("District EVs, 12 districts without VAHAN", f"ρ {loo.get('2w', {}).get('model', {}).get('spearman', float('nan')):.2f}",
+             "ridge model, leave-one-out on 63 VAHAN districts (e-2W)",
+             f"ρ {loo.get('2w', {}).get('population_proxy', {}).get('spearman', float('nan')):.2f}", "population split, same test", "–", "Consistent"),
+            ("District EVs vs where stations are", f"ρ {v1['spearman_evs_vs_official_chargers']:.2f}", "our district EVs",
+             f"ρ {v1['spearman_population_vs_official_chargers']:.2f}", "population alone, vs official station counts", "–", "Weak"),
+            ("Where operators actually built", f"AUC {v2['auc_npv_without_supply']:.2f}", f"our business case, {v2['sites_with_mapped_charger']} sites",
+             f"AUC {v2['auc_population_only']:.2f}", "population alone", "–", "Directional"),
+            ("Station locations we can map", f"{int(ch.counts_as_public.sum())}", "public chargers with coordinates",
+             f"{N_OFF:,}", "official UP count", f"{ch.counts_as_public.sum() / N_OFF:.0%} coverage", "Weak"),
+        ]
+        st.markdown(section("Checked against outside sources", "Our number next to an independent one"), unsafe_allow_html=True)
+        st.markdown(dtable([("What", "t", 1), ("Our number", "r", 1), ("Independent source", "r", 1), ("Difference", "r", 2), ("Verdict", "t", 1)],
+                           [[f"<b>{esc(w)}</b>", f"<b>{esc(a)}</b><small>{esc(an)}</small>", f"<b>{esc(b)}</b><small>{esc(bn)}</small>", esc(d),
+                             f"<span class='chip2' style='background:{VERDICT[v]};color:#fff'>{v}</span>"] for w, a, an, b, bn, d, v in checks],
+                           520, "Matches = same figure. Consistent = within a few percent or better than the alternative. Directional = small "
+                                "sample. Weak = no better than a simple rule, or thin data; handled by the verify-first list and official counts."),
+                    unsafe_allow_html=True)
         l, rgt = st.columns(2, gap="medium")
         with l:
             st.markdown(section("Placement tests", "Sites changing class if unmapped official stations are placed differently"), unsafe_allow_html=True)
@@ -749,6 +1033,35 @@ with st.container(key="pagebody"):
             ("Plan", "Integer programme: most new energy and first access within the budget, with expressway spacing, capital-only grants, equity and overrides."),
             ("Robustness", "8 stress cases, 400 joint draws, 26 sensitivity runs, record and placement tests, validation V1–V3."),
         ]), unsafe_allow_html=True)
+        st.markdown(section("The formula, worked for one site", f"Real numbers from the model · {SCN_NAME[sc].lower()}"), unsafe_allow_html=True)
+        towns_ = s[s.kind == "town"]
+        default_ex = p.site_id.iloc[0] if len(p) and p.site_id.iloc[0] in set(towns_.site_id) else towns_.site_id.iloc[0]
+        opts = list(towns_.sort_values("name").site_id)
+        ex_id = st.selectbox("Site", opts, index=opts.index(default_ex), format_func=label, key="m_site")
+        r = si.loc[ex_id]
+        SEGN = {"2w": "e-2W", "3w": "e-3W", "4w": "e-car"}
+        lines = []
+        for g in ("2w", "3w", "4w"):
+            ev, kmd, kwk, shr = r[f"evs_{g}_{sc}"], A(f"km_day_{g}"), A(f"kwh_km_{g}"), A(f"public_share_{g}_{r.area}", sc)
+            lines.append(f"{SEGN[g]}: <code>{ev:,.0f} EVs</code> × <code>{kmd:g} km/day</code> × <code>{kwk:g} kWh/km</code> × "
+                         f"<code>{shr:.0%} charged in public</code> = <span class='res'>{r[f'd_{g}_{sc}']:,.0f} kWh/day</span> (2025)")
+        n_ = r[f"npv_{sc}"]
+        cls_ = r[f"cls_{sc}"]
+        st.markdown(
+            f"<div class='formula'><b>{esc(str(r['name']))}</b>, {esc(str(r.district))} ({esc(str(r.area))})<br>"
+            "<b>1. Public charging demand</b> = EVs nearby × km a day × energy per km × share charged in public<br>"
+            + "<br>".join(lines)
+            + f"<br><b>2. Grown to 2026</b> at each vehicle type's growth rate: <span class='res'>{r[f'demand_{sc}']:,.0f} kWh/day</span>"
+            f"<br><b>3. Unmet</b> = demand − usable existing supply <code>{r.supply_kwh_day:,.0f} kWh/day</code> = "
+            f"<span class='res'>{r[f'gap_{sc}']:,.0f} kWh/day</span>"
+            f"<br><b>4. Business case</b>: {esc(str(r[f'design_{sc}']))} design, sells <code>{r[f'served_{sc}']:,.0f} kWh/day</code> at a margin of "
+            f"<code>₹{A('tariff') - A('energy_cost'):g}/kWh</code> (price ₹{A('tariff'):g} − power ₹{A('energy_cost'):g}), 10 years at "
+            f"{A('discount_rate'):.0%} → operator NPV <span class='res'>₹{n_ / 1e5:,.1f} lakh</span>"
+            f"<br><b>5. Decision</b>: <span class='res' style='color:{COL.get(cls_, INK)}'>{esc(cls_)}</span>"
+            + (f", support needed ₹{r[f'shortfall_{sc}'] / 1e5:,.1f} lakh" if cls_ == "Mandate" else "")
+            + "</div>", unsafe_allow_html=True)
+        st.caption("Change the site above: every number is read from the same results the other pages use. "
+                   "A site is 'needed' when the unmet demand is at least a quarter of a hub, or when nobody nearby has a working charger.")
         l, rgt = st.columns(2, gap="medium")
         with l:
             st.markdown(section("Cleaning the charger data", f"Sources: {', '.join(f'{k} {v:,}' for k, v in funnel['raw_by_source'].items())}"),
@@ -785,5 +1098,5 @@ with st.container(key="pagebody"):
                    "Interface design by Tejas. Data choices, assumptions and validation are Team AIPANDA's responsibility.")
 
 skel_slot.empty()
-st.markdown(footer(F["build"]["built"], "District EVs estimated (VAHAN pending)" if proxy else "VAHAN district data",
+st.markdown(footer(F["build"]["built"], DATA_STATUS,
                    funnel["unique_stations"], N_OFF), unsafe_allow_html=True)

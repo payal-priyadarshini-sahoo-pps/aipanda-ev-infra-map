@@ -60,3 +60,5 @@ small_opex_per_year,100000.0,150000.0,200000.0,INR/year,assumed,"Our estimate (a
 small_ac_pool_kwh_day,132.0,132.0,132.0,kWh/day,derived,4 x 3.3 kW x 10 h,AC part of the small design
 small_dc_pool_kwh_day,120.0,120.0,120.0,kWh/day,derived,1 x 30 kW x 4 h,DC part of the small design
 min_access_demand_kwh_day,30.0,50.0,80.0,kWh/day,assumed,"Policy threshold (our choice): below this a place without a charger is 'Low demand', not a funding case",Minimum 2026 public demand for an access-gap site to count as needed
+swap_share_3w,0.1,0.2,0.3,share,assumed,"MoP Guidelines for EV Charging Infrastructure 2024 include battery swapping; share is a team assumption to verify with e-rickshaw fleet operators",Share of e-rickshaw public energy that battery swapping could take over (shown as an alternative; never added to plug counts)
+swap_station_kwh_day,300.0,400.0,600.0,kWh/day,assumed,"Team assumption (about 60-120 swaps a day of 4-5 kWh e-rickshaw packs); verify with swap operators",Energy one battery-swap station delivers per day

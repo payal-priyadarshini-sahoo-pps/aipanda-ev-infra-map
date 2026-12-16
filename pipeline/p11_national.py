@@ -18,6 +18,8 @@ import pandas as pd
 
 from common import PROC, RAW, write_json
 
+PM_EDRIVE_CR = 2000.0   # PM E-DRIVE allocation for public charging, pan-India (MHI RS USQ 3910, LS USQ 2567)
+
 ALIAS = {"Jammu and Kashmir": "Jammu & Kashmir", "Andaman And Nicobar Islands": "Andaman & Nicobar",
          "Andaman & Nicobar Island": "Andaman & Nicobar", "Jharkand": "Jharkhand",
          "UT of Dadra & Nagar Haveli & Daman & Diu": "Dadra and Nagar Haveli and Daman and Diu",
@@ -87,14 +89,28 @@ def main():
     g = gpd.sjoin(gpd.GeoDataFrame(pts, geometry=gpd.points_from_xy(pts.lon, pts.lat), crs=4326), st, predicate="within")
     df["ocm_listings_sample"] = df.shapeName.map(g.groupby("shapeName").size()).fillna(0).astype(int)
     df["listing_coverage"] = df.ocm_listings_sample / df.public_stations_2025_08_01
+    # Is the money following the need? PM E-DRIVE has Rs 2,000 crore for public charging with NO state-wise allocation
+    # and no release as on 24.03.2026 (MHI, Rajya Sabha USQ 3910). A need-based benchmark: split it by each state's
+    # share of 2024 EV registrations, and compare that share with the state's share of public stations.
+    reg_tot = df.ev_registrations_2024.sum()
+    df["share_registrations_2024"] = df.ev_registrations_2024 / reg_tot
+    df["share_public_stations"] = df.public_stations_2025_08_01 / df.public_stations_2025_08_01.sum()
+    df["station_share_gap_pp"] = (df.share_registrations_2024 - df.share_public_stations) * 100
+    df["pm_edrive_need_share_cr"] = df.share_registrations_2024 * PM_EDRIVE_CR
     df.to_csv(PROC / "national_states.csv", index=False)
     checks = dict(states=int(len(df)), stations_parsed=int(df.public_stations_2025_08_01.notna().sum()),
                   stations_sum=int(df.public_stations_2025_08_01.sum()), stations_total_reported=total,
                   registrations_parsed=int(df.ev_registrations_2024.notna().sum()),
                   up_registrations_2024=int(df.loc[df.shapeName == "Uttar Pradesh", "ev_registrations_2024"].iloc[0]),
-                  fast_slow_parsed=int(df.installed_5yr.notna().sum()))
+                  fast_slow_parsed=int(df.installed_5yr.notna().sum()),
+                  installed_5yr_sum=int(df.installed_5yr.sum()),
+                  up_installed_5yr=int(df.loc[df.shapeName == "Uttar Pradesh", "installed_5yr"].iloc[0]))
     assert checks["stations_sum"] == total, f"station parse mismatch {checks}"
-    write_json("national_meta.json", {**checks, "sources": {
+    write_json("national_meta.json", {**checks, "pm_edrive": {
+        "allocation_cr": PM_EDRIVE_CR, "guidelines": "Operational guidelines for EV public charging issued 26.09.2025",
+        "state_allocation": "None: allocated on a pan-India basis", "released_as_of_2026_03_24_cr": 0,
+        "fame1_stations": 479, "fame2_stations": 9097,
+        "source": "MHI Rajya Sabha USQ 3910 (27.03.2026); MHI Lok Sabha USQ 2567 (16.12.2025)"}, "sources": {
         "registrations_and_stations": "MoRTH Lok Sabha USQ 3172 (07.08.2025), Annexures I and II",
         "fast_slow": "MHI Lok Sabha USQ 2567", "listings": "Open Charge Map export (sample, not a count)"}})
     print(f"national: {checks}")

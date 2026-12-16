@@ -51,7 +51,8 @@ def place_sites():
     return p
 
 
-def corridor_sites():
+def expressway_lines():
+    """{display name: main carriageway as a LineString in the metric projection (EPSG)} for UP's expressways (OSM)."""
     data = json.loads((RAW / "osm_expressways.json").read_text(encoding="utf-8"))
     lines = {}
     for e in data["elements"]:
@@ -61,17 +62,23 @@ def corridor_sites():
             continue
         key = re.sub(r"[^a-z]+", " ", m.group(1).lower()).strip()
         lines.setdefault(key, []).append(LineString([(p["lon"], p["lat"]) for p in e["geometry"]]))
-    spacing = A("corridor_spacing_km") * 1000
-    rows = []
+    out = {}
     for key, ls in lines.items():
         g = gpd.GeoSeries([unary_union(ls)], crs=4326).to_crs(EPSG).iloc[0]
         merged = linemerge(g) if g.geom_type == "MultiLineString" else g
         parts = list(merged.geoms) if merged.geom_type == "MultiLineString" else [merged]
-        main = max(parts, key=lambda x: x.length)  # one carriageway is enough for spacing
+        nice = key.title().replace("Agra Lucknow", "Agra-Lucknow").replace("Delhi Meerut", "Delhi-Meerut").replace("Kanpur Lucknow", "Kanpur-Lucknow")
+        out[nice] = max(parts, key=lambda x: x.length)  # one carriageway is enough for spacing
+    return out
+
+
+def corridor_sites():
+    spacing = A("corridor_spacing_km") * 1000
+    rows = []
+    for nice, main in expressway_lines().items():
         n = int(main.length // spacing)
         for i in range(1, n + 1):
             pt = main.interpolate(i * spacing)
-            nice = key.title().replace("Agra Lucknow", "Agra-Lucknow").replace("Delhi Meerut", "Delhi-Meerut").replace("Kanpur Lucknow", "Kanpur-Lucknow")
             rows.append(dict(name=f"{nice} Expressway km {i * spacing / 1000:.0f}", x=pt.x, y=pt.y,
                              corridor=f"{nice} Expressway", corridor_len_km=main.length / 1000))
     if not rows:

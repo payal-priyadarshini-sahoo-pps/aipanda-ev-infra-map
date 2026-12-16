@@ -30,20 +30,31 @@ header[data-testid="stHeader"], [data-testid="stToolbar"] { display: none !impor
 h1, h2, h3, h4 { color: var(--text); }
 
 /* ---- brand ---- */
-.brand { display:flex; align-items:center; gap:10px; }
+.brand { display:flex; align-items:center; gap:10px; white-space: nowrap; }
 .brand svg { flex:none; }
 .brand b { font-size: 1.02rem; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); display:block; line-height:1.15; }
 .brand span { font-size: .78rem; color: var(--muted); }
 
 /* ---- top navigation (segmented control) ---- */
-.st-key-nav { display:flex; justify-content:center; }
-.st-key-nav [data-testid="stButtonGroup"] { background: transparent; border-radius: 999px; padding: 5px; display:inline-flex; gap: 2px; width:auto; }
-.st-key-nav button { border: 0 !important; border-radius: 999px !important; background: transparent !important; padding: 7px 18px !important;
-                     min-height: 0 !important; height: 38px; box-shadow:none !important; }
-.st-key-nav button p { font-weight: 600 !important; font-size: .88rem !important; color: var(--muted) !important; }
-.st-key-nav button:hover p { color: var(--ink) !important; }
-.st-key-nav button[aria-checked="true"] { background: var(--ink) !important; }
-.st-key-nav button[aria-checked="true"] p { color: #fff !important; }
+.st-key-topbar [data-testid="stHorizontalBlock"] { flex-wrap: nowrap !important; gap: 24px !important; }
+.st-key-topbar [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:first-child { flex: 0 0 auto !important; width: auto !important; min-width: 0 !important; }
+.st-key-topbar [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child { flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; }
+.st-key-nav { display:flex; justify-content:flex-end; padding-right: 20px; min-width: 0; }
+.st-key-nav [data-testid="stButtonGroup"] { background: transparent; border-radius: 999px; padding: 0; display:flex; gap: 0; width: fit-content !important;
+    max-width:100%; min-width:0; margin-left: auto; }
+.st-key-nav [role="radiogroup"] { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.st-key-nav [role="radiogroup"]::-webkit-scrollbar { display: none; }
+.st-key-nav [data-testid="stButtonGroup"] button { border: 0 !important; border-radius: 999px !important; background: transparent !important; padding: 6px 10px !important;
+                     min-height: 0 !important; height: 36px; box-shadow:none !important; flex: none !important; white-space: nowrap; }
+.st-key-nav [data-testid="stButtonGroup"] button p { font-weight: 600 !important; font-size: .85rem !important; color: var(--muted) !important; white-space: nowrap; }
+@media (max-width: 1500px) { .st-key-nav [data-testid="stButtonGroup"] button { padding: 6px 9px !important; } }
+@media (max-width: 1340px) { .st-key-nav [data-testid="stButtonGroup"] button { padding: 6px 7px !important; } .st-key-nav [data-testid="stButtonGroup"] button p { font-size: .82rem !important; }
+                             .st-key-nav { padding-right: 12px; } }
+@media (max-width: 1100px) { .st-key-nav [data-testid="stButtonGroup"] button { padding: 6px 5px !important; }
+                             .st-key-nav [data-testid="stButtonGroup"] button p { font-size: .78rem !important; } .brand span { display: none; } }
+.st-key-nav [data-testid="stButtonGroup"] button:hover p { color: var(--ink) !important; }
+.st-key-nav [data-testid="stButtonGroup"] button[aria-checked="true"] { background: var(--ink) !important; }
+.st-key-nav [data-testid="stButtonGroup"] button[aria-checked="true"] p { color: #fff !important; }
 /* all other segmented controls: soft pill group, black active */
 [data-testid="stButtonGroup"] [role="radiogroup"] { background: #f0f1f3; border-radius: 999px; padding: 4px; gap: 2px; width: fit-content; }
 [data-testid="stButtonGroup"] button { border: 0 !important; border-radius: 999px !important; background: transparent !important; box-shadow:none !important; min-height: 32px; padding: 4px 16px !important; }
@@ -439,6 +450,53 @@ CSS = "\n".join(line for line in _CSS.splitlines() if line.strip())
 LOGO = ("<svg width='34' height='34' viewBox='0 0 34 34' xmlns='http://www.w3.org/2000/svg'>"
         "<rect width='34' height='34' rx='11' fill='#141414'/>"
         "<path d='M18.6 7.5 10.5 19h6l-1.3 7.5L23.5 15h-6.1l1.2-7.5Z' fill='#d7f25c'/></svg>")
+
+
+_IC = ("<svg viewBox='0 0 64 64' width='{s}' height='{s}' fill='none' stroke='#141414' stroke-width='2.2' "
+       "stroke-linecap='round' stroke-linejoin='round' role='img' aria-label='{a}'>{b}</svg>")
+_CHARGER_SVG = {
+    # Slow AC point: IEC 60309 industrial socket face (the connector of Bharat AC-001 boxes), with an AC wave
+    "ac": ("Slow AC socket",
+           "<rect x='14' y='5' width='36' height='54' rx='9'/>"
+           "<circle cx='32' cy='27' r='13' fill='#d7f25c'/>"
+           "<circle cx='32' cy='19.5' r='2.9' fill='#141414' stroke='none'/>"
+           "<circle cx='25.4' cy='31' r='2.2' fill='#141414' stroke='none'/>"
+           "<circle cx='38.6' cy='31' r='2.2' fill='#141414' stroke='none'/>"
+           "<path d='M23 49.5c2.25-3.6 4.5-3.6 6.75 0s4.5 3.6 6.75 0 4.5-3.6 6.75 0'/>"),
+    # Fast DC: CCS2 connector face, Type 2 head (7 pins) above two large DC pins
+    "dc": ("CCS2 fast DC connector",
+           "<path d='M24.5 6.5h15a15.5 15.5 0 1 1-15 0z' fill='#d7f25c'/>"
+           "<circle cx='28.6' cy='12.6' r='1.7' fill='#141414' stroke='none'/><circle cx='35.4' cy='12.6' r='1.7' fill='#141414' stroke='none'/>"
+           "<circle cx='25' cy='20' r='2.1' fill='#141414' stroke='none'/><circle cx='32' cy='20' r='2.1' fill='#141414' stroke='none'/>"
+           "<circle cx='39' cy='20' r='2.1' fill='#141414' stroke='none'/>"
+           "<circle cx='28.6' cy='27.4' r='2.1' fill='#141414' stroke='none'/><circle cx='35.4' cy='27.4' r='2.1' fill='#141414' stroke='none'/>"
+           "<rect x='16' y='40' width='32' height='17' rx='8.5'/>"
+           "<circle cx='25' cy='48.5' r='3.6' fill='#141414' stroke='none'/><circle cx='39' cy='48.5' r='3.6' fill='#141414' stroke='none'/>"),
+    # Expressway: canopy bay with a fast charger and cable, by the road
+    "hw": ("Expressway fast-charging bay",
+           "<rect x='6' y='7' width='52' height='7' rx='2.5' fill='#d7f25c'/>"
+           "<path d='M12 14v38M52 14v38'/>"
+           "<rect x='22' y='22' width='16' height='28' rx='3'/>"
+           "<rect x='25.5' y='26' width='9' height='6' rx='1.2'/>"
+           "<path d='M31.5 36l-3 5h4l-3 5' stroke-width='2'/>"
+           "<path d='M38 30c6 0 8 3 8 8v6'/><rect x='43' y='44' width='6' height='8' rx='1.8'/>"
+           "<path d='M4 52h56'/><path d='M8 58h7M21 58h7M34 58h7M47 58h7' stroke-width='2.6'/>"),
+    # Battery swap: cabinet of packs (charged = lime, one empty slot) and a pack being swapped
+    "swap": ("Battery-swap cabinet",
+             "<rect x='6' y='5' width='30' height='54' rx='4'/>"
+             "<rect x='10.5' y='10' width='9' height='10' rx='1.8' fill='#d7f25c'/><rect x='22.5' y='10' width='9' height='10' rx='1.8' fill='#d7f25c'/>"
+             "<rect x='10.5' y='24' width='9' height='10' rx='1.8' fill='#d7f25c'/><rect x='22.5' y='24' width='9' height='10' rx='1.8'/>"
+             "<rect x='10.5' y='38' width='9' height='10' rx='1.8' fill='#d7f25c'/><rect x='22.5' y='38' width='9' height='10' rx='1.8' stroke-dasharray='2.5 2.5'/>"
+             "<rect x='43' y='30' width='15' height='24' rx='3' fill='#d7f25c'/><path d='M47.5 30v-3h6v3'/>"
+             "<path d='M51.5 35l-3 6h4.2l-3 6' stroke-width='2'/>"
+             "<path d='M39 19c5.5-5 13-4 16.5 2'/><path d='M55.8 15.8l-.3 5.4-5.3-.6'/>"),
+}
+
+
+def charger_icon(kind, size=56):
+    """Inline SVG for a charger type: ac, dc, hw (expressway) or swap."""
+    a, body = _CHARGER_SVG[kind]
+    return _IC.format(s=size, a=a, b=body)
 
 
 def brand():

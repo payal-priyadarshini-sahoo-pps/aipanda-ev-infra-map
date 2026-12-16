@@ -1,0 +1,163 @@
+{
+ "norm_source": "Ministry of Power, Guidelines for Installation and Operation of Electric Vehicle Charging Infrastructure-2024 (17.09.2024)",
+ "norm_any_km": 20,
+ "norm_heavy_km": 100,
+ "near_km": 2.0,
+ "fast_kw": 50,
+ "geometry_source": "OpenStreetMap expressway ways (main carriageway); distances along the line",
+ "caveat": "Known chargers come from open data (OpenStreetMap, Open Charge Map), which lists only a small share of UP's official stations, so 'no known charger' means 'not confirmed', not 'none'.",
+ "by_corridor": [
+  {
+   "corridor": "Agra-Lucknow Expressway",
+   "length_km": 298.9,
+   "stops_20km": 14,
+   "stations_20km": 28,
+   "stops_100km": 2,
+   "stations_100km": 4,
+   "stops_with_known_charger": 1,
+   "stops_with_known_fast": 0,
+   "districts": [
+    "Agra",
+    "Etawah",
+    "Firozabad",
+    "Kannauj",
+    "Kanpur Nagar",
+    "Unnao"
+   ]
+  },
+  {
+   "corridor": "Bundelkhand Expressway",
+   "length_km": 293.3,
+   "stops_20km": 14,
+   "stations_20km": 28,
+   "stops_100km": 2,
+   "stations_100km": 4,
+   "stops_with_known_charger": 0,
+   "stops_with_known_fast": 0,
+   "districts": [
+    "Auraiya",
+    "Banda",
+    "Hamirpur",
+    "Jalaun",
+    "Mahoba"
+   ]
+  },
+  {
+   "corridor": "Delhi-Meerut Expressway",
+   "length_km": 52.3,
+   "stops_20km": 2,
+   "stations_20km": 4,
+   "stops_100km": 0,
+   "stations_100km": 0,
+   "stops_with_known_charger": 0,
+   "stops_with_known_fast": 0,
+   "districts": [
+    "Ghaziabad"
+   ]
+  },
+  {
+   "corridor": "Eastern Peripheral Expressway",
+   "length_km": 87.7,
+   "stops_20km": 4,
+   "stations_20km": 8,
+   "stops_100km": 0,
+   "stations_100km": 0,
+   "stops_with_known_charger": 0,
+   "stops_with_known_fast": 0,
+   "districts": [
+    "Bagpat",
+    "Gautam Buddha Nagar",
+    "Ghaziabad"
+   ]
+  },
+  {
+   "corridor": "Ganga Expressway",
+   "length_km": 590.9,
+   "stops_20km": 29,
+   "stations_20km": 58,
+   "stops_100km": 5,
+   "stations_100km": 10,
+   "stops_with_known_charger": 0,
+   "stops_with_known_fast": 0,
+   "districts": [
+    "Amroha",
+    "Budaun",
+    "Hapur",
+    "Hardoi",
+    "Meerut",
+    "Pratapgarh",
+    "Rae Bareli",
+    "Sambhal",
+    "Shahjahanpur",
+    "Unnao"
+   ]
+  },
+  {
+   "corridor": "Gorakhpur Link Expressway",
+   "length_km": 89.4,
+   "stops_20km": 4,
+   "stations_20km": 8,
+   "stops_100km": 0,
+   "stations_100km": 0,
+   "stops_with_known_charger": 0,
+   "stops_with_known_fast": 0,
+   "districts": [
+    "Ambedkar Nagar",
+    "Azamgarh",
+    "Gorakhpur"
+   ]
+  },
+  {
+   "corridor": "Kanpur-Lucknow Expressway",
+   "length_km": 55.2,
+   "stops_20km": 2,
+   "stations_20km": 4,
+   "stops_100km": 0,
+   "stations_100km": 0,
+   "stops_with_known_charger": 0,
+   "stops_with_known_fast": 0,
+   "districts": [
+    "Unnao"
+   ]
+  },
+  {
+   "corridor": "Purvanchal Expressway",
+   "length_km": 339.0,
+   "stops_20km": 16,
+   "stations_20km": 32,
+   "stops_100km": 3,
+   "stations_100km": 6,
+   "stops_with_known_charger": 0,
+   "stops_with_known_fast": 0,
+   "districts": [
+    "Ambedkar Nagar",
+    "Amethi",
+    "Azamgarh",
+    "Barabanki",
+    "Ghazipur",
+    "Mau",
+    "Sultanpur"
+   ]
+  },
+  {
+   "corridor": "Yamuna Expressway",
+   "length_km": 165.0,
+   "stops_20km": 8,
+   "stations_20km": 16,
+   "stops_100km": 1,
+   "stations_100km": 2,
+   "stops_with_known_charger": 1,
+   "stops_with_known_fast": 1,
+   "districts": [
+    "Agra",
+    "Gautam Buddha Nagar",
+    "Mathura"
+   ]
+  }
+ ],
+ "totals": {
+  "length_km": 1972,
+  "stations_20km": 186,
+  "stations_100km": 26
+ }
+}

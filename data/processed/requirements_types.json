@@ -1,0 +1,279 @@
+{
+ "by_scenario_year": {
+  "low": {
+   "2026": {
+    "slow_ac_points": 6024,
+    "fast_dc_town": 254,
+    "fast_dc_expressway": 24,
+    "slow_ac_points_private": 5287,
+    "fast_dc_private": 204,
+    "swap_stations_alternative": 116,
+    "ac_points_replaced_by_swap": 506,
+    "fast_dc_total": 278
+   },
+   "2027": {
+    "slow_ac_points": 6620,
+    "fast_dc_town": 287,
+    "fast_dc_expressway": 24,
+    "slow_ac_points_private": 5809,
+    "fast_dc_private": 236,
+    "swap_stations_alternative": 121,
+    "ac_points_replaced_by_swap": 558,
+    "fast_dc_total": 311
+   },
+   "2030": {
+    "slow_ac_points": 8766,
+    "fast_dc_town": 421,
+    "fast_dc_expressway": 26,
+    "slow_ac_points_private": 7667,
+    "fast_dc_private": 360,
+    "swap_stations_alternative": 136,
+    "ac_points_replaced_by_swap": 737,
+    "fast_dc_total": 447
+   }
+  },
+  "base": {
+   "2026": {
+    "slow_ac_points": 13675,
+    "fast_dc_town": 385,
+    "fast_dc_expressway": 26,
+    "slow_ac_points_private": 12804,
+    "fast_dc_private": 371,
+    "swap_stations_alternative": 247,
+    "ac_points_replaced_by_swap": 2465,
+    "fast_dc_total": 411
+   },
+   "2027": {
+    "slow_ac_points": 15573,
+    "fast_dc_town": 464,
+    "fast_dc_expressway": 27,
+    "slow_ac_points_private": 14572,
+    "fast_dc_private": 444,
+    "swap_stations_alternative": 274,
+    "ac_points_replaced_by_swap": 2793,
+    "fast_dc_total": 491
+   },
+   "2030": {
+    "slow_ac_points": 22992,
+    "fast_dc_town": 814,
+    "fast_dc_expressway": 32,
+    "slow_ac_points_private": 21443,
+    "fast_dc_private": 790,
+    "swap_stations_alternative": 372,
+    "ac_points_replaced_by_swap": 4043,
+    "fast_dc_total": 846
+   }
+  },
+  "high": {
+   "2026": {
+    "slow_ac_points": 25578,
+    "fast_dc_town": 609,
+    "fast_dc_expressway": 32,
+    "slow_ac_points_private": 25560,
+    "fast_dc_private": 623,
+    "swap_stations_alternative": 424,
+    "ac_points_replaced_by_swap": 7008,
+    "fast_dc_total": 641
+   },
+   "2027": {
+    "slow_ac_points": 30228,
+    "fast_dc_town": 777,
+    "fast_dc_expressway": 43,
+    "slow_ac_points_private": 30187,
+    "fast_dc_private": 801,
+    "swap_stations_alternative": 486,
+    "ac_points_replaced_by_swap": 8209,
+    "fast_dc_total": 820
+   },
+   "2030": {
+    "slow_ac_points": 49903,
+    "fast_dc_town": 1681,
+    "fast_dc_expressway": 82,
+    "slow_ac_points_private": 49692,
+    "fast_dc_private": 1737,
+    "swap_stations_alternative": 759,
+    "ac_points_replaced_by_swap": 13104,
+    "fast_dc_total": 1763
+   }
+  }
+ },
+ "segments": {
+  "low": {
+   "2026": {
+    "2w": {
+     "demand_kwh_day": 21476.680181899916,
+     "unmet_kwh_day": 18252.476103326455
+    },
+    "3w": {
+     "demand_kwh_day": 209587.3717213743,
+     "unmet_kwh_day": 179316.37067563407
+    },
+    "4w": {
+     "demand_kwh_day": 83421.97077926583,
+     "unmet_kwh_day": 71255.29891518826
+    },
+    "expressway": {
+     "demand_kwh_day": 2553.0,
+     "unmet_kwh_day": 1556.4111475409836
+    }
+   },
+   "2027": {
+    "2w": {
+     "demand_kwh_day": 24698.1822091849,
+     "unmet_kwh_day": 21272.71791289486
+    },
+    "3w": {
+     "demand_kwh_day": 226354.36145908426,
+     "unmet_kwh_day": 195926.2152399741
+    },
+    "4w": {
+     "demand_kwh_day": 95935.26639615567,
+     "unmet_kwh_day": 83201.07491380858
+    },
+    "expressway": {
+     "demand_kwh_day": 2935.9500000000007,
+     "unmet_kwh_day": 1794.4611475409838
+    }
+   },
+   "2030": {
+    "2w": {
+     "demand_kwh_day": 37562.84786739408,
+     "unmet_kwh_day": 33501.02282755263
+    },
+    "3w": {
+     "demand_kwh_day": 285141.30538234604,
+     "unmet_kwh_day": 254496.5010336769
+    },
+    "4w": {
+     "demand_kwh_day": 145905.54828025325,
+     "unmet_kwh_day": 131401.49221717444
+    },
+    "expressway": {
+     "demand_kwh_day": 4465.212956249998,
+     "unmet_kwh_day": 2760.5441642076494
+    }
+   }
+  },
+  "base": {
+   "2026": {
+    "2w": {
+     "demand_kwh_day": 40360.11895119563,
+     "unmet_kwh_day": 36780.65210745401
+    },
+    "3w": {
+     "demand_kwh_day": 455867.2650129319,
+     "unmet_kwh_day": 413126.3548376946
+    },
+    "4w": {
+     "demand_kwh_day": 130759.58470065932,
+     "unmet_kwh_day": 119850.92834012149
+    },
+    "expressway": {
+     "demand_kwh_day": 5416.8,
+     "unmet_kwh_day": 3377.78981420765
+    }
+   },
+   "2027": {
+    "2w": {
+     "demand_kwh_day": 49239.34512045866,
+     "unmet_kwh_day": 45361.789624837256
+    },
+    "3w": {
+     "demand_kwh_day": 510571.33681448374,
+     "unmet_kwh_day": 467312.519438787
+    },
+    "4w": {
+     "demand_kwh_day": 159526.69333480435,
+     "unmet_kwh_day": 147908.96448761027
+    },
+    "expressway": {
+     "demand_kwh_day": 6608.495999999999,
+     "unmet_kwh_day": 4165.249450571286
+    }
+   },
+   "2030": {
+    "2w": {
+     "demand_kwh_day": 89411.16635829462,
+     "unmet_kwh_day": 84546.74622144806
+    },
+    "3w": {
+     "demand_kwh_day": 717315.9670880991,
+     "unmet_kwh_day": 672992.4733184223
+    },
+    "4w": {
+     "demand_kwh_day": 289676.2270386178,
+     "unmet_kwh_day": 275849.43003981863
+    },
+    "expressway": {
+     "demand_kwh_day": 12000.024244607997,
+     "unmet_kwh_day": 7821.8270966299515
+    }
+   }
+  },
+  "high": {
+   "2026": {
+    "2w": {
+     "demand_kwh_day": 72066.87810827229,
+     "unmet_kwh_day": 68010.62240013252
+    },
+    "3w": {
+     "demand_kwh_day": 826219.9466362386,
+     "unmet_kwh_day": 774856.4220478556
+    },
+    "4w": {
+     "demand_kwh_day": 212103.42058238035,
+     "unmet_kwh_day": 201249.9083997081
+    },
+    "expressway": {
+     "demand_kwh_day": 11544.0,
+     "unmet_kwh_day": 7507.540117237953
+    }
+   },
+   "2027": {
+    "2w": {
+     "demand_kwh_day": 93686.94154075398,
+     "unmet_kwh_day": 89216.95484025458
+    },
+    "3w": {
+     "demand_kwh_day": 958415.1380980366,
+     "unmet_kwh_day": 906931.2688394659
+    },
+    "4w": {
+     "demand_kwh_day": 275734.44675709447,
+     "unmet_kwh_day": 263984.59815362026
+    },
+    "expressway": {
+     "demand_kwh_day": 15007.199999999997,
+     "unmet_kwh_day": 9932.500117237953
+    }
+   },
+   "2030": {
+    "2w": {
+     "demand_kwh_day": 205830.21056503654,
+     "unmet_kwh_day": 200036.0176216922
+    },
+    "3w": {
+     "demand_kwh_day": 1495986.3553966729,
+     "unmet_kwh_day": 1445647.7175271471
+    },
+    "4w": {
+     "demand_kwh_day": 605788.5795253367,
+     "unmet_kwh_day": 591201.853536259
+    },
+    "expressway": {
+     "demand_kwh_day": 32970.81840000001,
+     "unmet_kwh_day": 23916.340866372993
+    }
+   }
+  }
+ },
+ "ac_point_kwh_day": 33.0,
+ "dc_charger_kwh_day": 360.0,
+ "types": {
+  "slow_ac_points": "Slow AC point, 3.3 kW (LEV AC / Bharat AC-001): e-scooters, e-bikes, e-rickshaws, e-autos",
+  "fast_dc_town": "Fast DC charger, 60 kW (CCS2): e-cars and taxis in towns and cities",
+  "fast_dc_expressway": "Fast DC charger, 60 kW (CCS2): expressway through-traffic",
+  "swap_stations_alternative": "Battery-swap station: alternative for part of e-rickshaw demand (not added to the plug counts)"
+ },
+ "note": "Unmet energy split by vehicle type, divided by what one charger delivers in the hub design (33 kWh/day per 3.3 kW point, 360 kWh/day per 60 kW charger), so these counts and the hub-equivalents describe the same capacity. Swap stations are an option for part of e-rickshaw demand, shown separately. Buses and goods vehicles are not modelled."
+}

@@ -1,0 +1,107 @@
+corridor,km,norm,lat,lon,district,host_town,host_town_site,host_town_km,nearest_charger_km,nearest_charger,known_charger_2km,known_fast_charger_2km,stations_for_norm
+Agra-Lucknow Expressway,100,"every 100 km, heavy vehicles",26.927010137969358,79.8703682227545,Kannauj,Tirwaganj,S-0290,8.7,59.2,Unnamed charger,False,False,2
+Agra-Lucknow Expressway,200,"every 100 km, heavy vehicles",26.965948158755936,79.02448075384213,Etawah,Karhal,S-0070,9.3,75.2,Unnamed charger,False,False,2
+Agra-Lucknow Expressway,20,every 20 km,26.85550754703908,80.62076098399629,Unnao,Mohan,S-0056,9.9,23.2,Tata Power Hotel Elite,False,False,2
+Agra-Lucknow Expressway,40,every 20 km,26.90798809789086,80.43594142460246,Unnao,Sandila,S-0072,18.5,42.2,Tata Power Hotel Elite,False,False,2
+Agra-Lucknow Expressway,60,every 20 km,26.92104114455704,80.2367182807233,Unnao,Bangarmau,S-0173,3.9,45.7,Unnamed charger,False,False,2
+Agra-Lucknow Expressway,80,every 20 km,26.923886221804498,80.04533136112495,Kanpur Nagar,Bilhaur,S-0062,9.3,50.0,Unnamed charger,False,False,2
+Agra-Lucknow Expressway,100,every 20 km,26.927010137969358,79.8703682227545,Kannauj,Tirwaganj,S-0290,8.7,59.2,Unnamed charger,False,False,2
+Agra-Lucknow Expressway,120,every 20 km,27.034947164635284,79.72840475115427,Kannauj,Gursahaiganj,S-0224,9.2,77.4,Unnamed charger,False,False,2
+Agra-Lucknow Expressway,140,every 20 km,27.042897520196213,79.5547810985526,Kannauj,Chhibramau,S-0227,12.9,80.6,Bundelkhand Expressway 188 Km Rest Area,False,False,2
+Agra-Lucknow Expressway,160,every 20 km,26.958041023466908,79.39035040906492,Kannauj,Chhibramau,S-0227,24.0,69.1,Bundelkhand Expressway 188 Km Rest Area,False,False,2
+Agra-Lucknow Expressway,180,every 20 km,26.910949959612697,79.2129256575279,Etawah,Etawah,S-0345,24.0,65.7,Bundelkhand Expressway 188 Km Rest Area,False,False,2
+Agra-Lucknow Expressway,200,every 20 km,26.965948158755936,79.02448075384213,Etawah,Karhal,S-0070,9.3,75.2,Unnamed charger,False,False,2
+Agra-Lucknow Expressway,220,every 20 km,26.985283596032527,78.85996408220763,Etawah,Karhal,S-0070,8.2,58.7,Unnamed charger,False,False,2
+Agra-Lucknow Expressway,240,every 20 km,26.972993572150713,78.66477730085396,Firozabad,Bah,S-0162,13.5,39.9,Unnamed charger,False,False,2
+Agra-Lucknow Expressway,260,every 20 km,27.032676540794125,78.4765837813938,Firozabad,Shikohabad,S-0161,13.6,20.4,Unnamed charger,False,False,2
+Agra-Lucknow Expressway,280,every 20 km,27.050001950007488,78.28143475924995,Agra,Fatehabad,S-0163,3.2,1.2,Unnamed charger,True,False,2
+Bundelkhand Expressway,100,"every 100 km, heavy vehicles",25.58409756060817,79.92679397766841,Mahoba,Kabrai,S-0011,21.7,69.8,Unnamed charger,False,False,2
+Bundelkhand Expressway,200,"every 100 km, heavy vehicles",26.149539428449057,79.27267291049313,Jalaun,Jalaun,S-0220,6.1,23.0,Bundelkhand Expressway 188 Km Rest Area,False,False,2
+Bundelkhand Expressway,20,every 20 km,25.351681511339105,80.63162750538159,Banda,Atarra Buzurg,S-0008,9.1,15.8,Bundelkhand Expressway Chitrakoot Toll,False,False,2
+Bundelkhand Expressway,40,every 20 km,25.477669587295072,80.4924094706839,Banda,Mawai,S-0321,15.4,35.6,Bundelkhand Expressway Chitrakoot Toll,False,False,2
+Bundelkhand Expressway,60,every 20 km,25.54228273493904,80.31269748791887,Banda,Mawai,S-0321,4.1,40.8,Unnamed charger,False,False,2
+Bundelkhand Expressway,80,every 20 km,25.56150841899451,80.12140534698919,Hamirpur,Kabrai,S-0011,21.4,53.7,Unnamed charger,False,False,2
+Bundelkhand Expressway,100,every 20 km,25.58409756060817,79.92679397766841,Mahoba,Kabrai,S-0011,21.7,69.8,Unnamed charger,False,False,2
+Bundelkhand Expressway,120,every 20 km,25.607622623542937,79.73538413612718,Hamirpur,Rath,S-0218,17.0,87.0,Unnamed charger,False,False,2
+Bundelkhand Expressway,140,every 20 km,25.71499031415828,79.57636685537238,Hamirpur,Rath,S-0218,13.5,72.2,Bundelkhand Expressway 188 Km Rest Area,False,False,2
+Bundelkhand Expressway,160,every 20 km,25.85924168641504,79.46150154961137,Jalaun,Orai,S-0031,14.2,53.9,Bundelkhand Expressway 188 Km Rest Area,False,False,2
+Bundelkhand Expressway,180,every 20 km,25.977954061983677,79.32461767713937,Jalaun,Orai,S-0031,12.9,40.2,Bundelkhand Expressway 188 Km Rest Area,False,False,2
+Bundelkhand Expressway,200,every 20 km,26.149539428449057,79.27267291049313,Jalaun,Jalaun,S-0220,6.1,23.0,Bundelkhand Expressway 188 Km Rest Area,False,False,2
+Bundelkhand Expressway,220,every 20 km,26.307950012478557,79.35202185837905,Jalaun,Kuthond,S-0326,8.7,3.7,Bundelkhand Expressway 188 Km Rest Area,False,False,2
+Bundelkhand Expressway,240,every 20 km,26.46732716332282,79.42176079388541,Auraiya,Auraiya,S-0221,8.8,15.4,Bundelkhand Expressway 188 Km Rest Area,False,False,2
+Bundelkhand Expressway,260,every 20 km,26.637430813601068,79.39305420737368,Auraiya,Dibiyapur,S-0051,16.0,33.5,Bundelkhand Expressway 188 Km Rest Area,False,False,2
+Bundelkhand Expressway,280,every 20 km,26.794916044330307,79.32839514395998,Auraiya,Dibiyapur,S-0051,28.9,51.1,Bundelkhand Expressway 188 Km Rest Area,False,False,2
+Delhi-Meerut Expressway,20,every 20 km,28.68123896288935,77.50551061146277,Ghaziabad,Ghaziabad,S-0285,9.2,12.4,FCS -2,False,False,2
+Delhi-Meerut Expressway,40,every 20 km,28.814545969575864,77.6384250984877,Ghaziabad,Modinagar,S-0107,6.3,29.9,FCS -2,False,False,2
+Eastern Peripheral Expressway,20,every 20 km,28.813204940642894,77.39637457458609,Bagpat,Muradnagar,S-0106,11.3,16.0,FCS -2,False,False,2
+Eastern Peripheral Expressway,40,every 20 km,28.684833871911145,77.53217762599525,Ghaziabad,Muradnagar,S-0106,10.2,14.9,BISRAKH FCS,False,False,2
+Eastern Peripheral Expressway,60,every 20 km,28.5228947427476,77.59902694336888,Gautam Buddha Nagar,Dadri,S-0171,5.4,9.1,Omaxe India Trade Centre,False,False,2
+Eastern Peripheral Expressway,80,every 20 km,28.370679207615847,77.53307552618828,Gautam Buddha Nagar,Dankaur,S-0248,3.1,6.0,Unnamed charger,False,False,2
+Ganga Expressway,100,"every 100 km, heavy vehicles",26.12738311042202,81.13179966556595,Rae Bareli,Dalmau,S-0034,9.8,65.4,Unnamed charger,False,False,2
+Ganga Expressway,200,"every 100 km, heavy vehicles",26.724688140698845,80.43442719741363,Unnao,Safipur,S-0053,9.0,29.9,Unnamed charger,False,False,2
+Ganga Expressway,300,"every 100 km, heavy vehicles",27.36391320661407,79.83039677565664,Hardoi,Sandi,S-0130,14.7,103.3,Unnamed charger,False,False,2
+Ganga Expressway,400,"every 100 km, heavy vehicles",28.05888268245924,79.29620255549244,Budaun,Budaun,S-0097,17.1,121.5,ELECTRICITY HOUSE,False,False,2
+Ganga Expressway,500,"every 100 km, heavy vehicles",28.548989404763113,78.49404540899477,Sambhal,Sambhal,S-0183,8.5,70.6,Unnamed charger,False,False,2
+Ganga Expressway,20,every 20 km,25.72043979123232,81.70141269495633,Pratapgarh,Kunda,S-0026,18.8,109.3,Bundelkhand Expressway Chitrakoot Toll,False,False,2
+Ganga Expressway,40,every 20 km,25.84567640487127,81.57571071609352,Pratapgarh,Kunda,S-0026,15.6,100.8,Unnamed charger,False,False,2
+Ganga Expressway,60,every 20 km,25.941919883226785,81.43386686651968,Rae Bareli,Salon,S-0032,9.9,87.5,Unnamed charger,False,False,2
+Ganga Expressway,80,every 20 km,26.028687051121533,81.28891461319401,Rae Bareli,Unchahar,S-0329,13.5,75.4,Unnamed charger,False,False,2
+Ganga Expressway,100,every 20 km,26.12738311042202,81.13179966556595,Rae Bareli,Dalmau,S-0034,9.8,65.4,Unnamed charger,False,False,2
+Ganga Expressway,120,every 20 km,26.206399209167266,80.96014393287439,Rae Bareli,Dalmau,S-0034,17.2,57.5,Unnamed charger,False,False,2
+Ganga Expressway,140,every 20 km,26.33089594898421,80.82560574157164,Unnao,Bachhrawan,S-0267,32.8,53.4,Unnamed charger,False,False,2
+Ganga Expressway,160,every 20 km,26.439897690353295,80.66766987939864,Unnao,Nawab Ganj,S-0303,20.2,35.4,Unnamed charger,False,False,2
+Ganga Expressway,180,every 20 km,26.590104955740028,80.56546754225546,Unnao,Unnao,S-0168,9.4,27.8,Unnamed charger,False,False,2
+Ganga Expressway,200,every 20 km,26.724688140698845,80.43442719741363,Unnao,Safipur,S-0053,9.0,29.9,Unnamed charger,False,False,2
+Ganga Expressway,220,every 20 km,26.890628339736626,80.36317281070896,Unnao,Bangarmau,S-0173,14.7,44.0,Unnamed charger,False,False,2
+Ganga Expressway,240,every 20 km,27.0020569636958,80.21460378194371,Hardoi,Bangarmau,S-0173,12.3,54.8,Unnamed charger,False,False,2
+Ganga Expressway,260,every 20 km,27.119636119201786,80.09039454273832,Hardoi,Bilgram,S-0078,8.4,69.4,Unnamed charger,False,False,2
+Ganga Expressway,280,every 20 km,27.225737369136628,79.95604587326098,Hardoi,Sandi,S-0130,7.1,84.5,Unnamed charger,False,False,2
+Ganga Expressway,300,every 20 km,27.36391320661407,79.83039677565664,Hardoi,Sandi,S-0130,14.7,103.3,Unnamed charger,False,False,2
+Ganga Expressway,320,every 20 km,27.52438591554421,79.75754762567367,Hardoi,Shahabad,S-0175,22.4,122.5,Unnamed charger,False,False,2
+Ganga Expressway,340,every 20 km,27.694808159360058,79.70061675083781,Shahjahanpur,Shahabad,S-0175,24.2,142.2,Unnamed charger,False,False,2
+Ganga Expressway,360,every 20 km,27.83130483908937,79.5918513905231,Shahjahanpur,Tilhar,S-0178,20.5,149.4,ELECTRICITY HOUSE,False,False,2
+Ganga Expressway,380,every 20 km,27.955042360544184,79.45878702643897,Budaun,Tilhar,S-0178,27.4,136.3,ELECTRICITY HOUSE,False,False,2
+Ganga Expressway,400,every 20 km,28.05888268245924,79.29620255549244,Budaun,Budaun,S-0097,17.1,121.5,ELECTRICITY HOUSE,False,False,2
+Ganga Expressway,420,every 20 km,28.155734761393095,79.13594816183587,Budaun,Wazirganj,S-0180,9.9,108.3,ELECTRICITY HOUSE,False,False,2
+Ganga Expressway,440,every 20 km,28.240493039892513,78.97112371678148,Budaun,Wazirganj,S-0180,9.0,96.1,ELECTRICITY HOUSE,False,False,2
+Ganga Expressway,460,every 20 km,28.33327364576239,78.80201697418941,Budaun,Chandausi,S-0181,13.0,86.5,ELECTRICITY HOUSE,False,False,2
+Ganga Expressway,480,every 20 km,28.43259595514807,78.63488974385658,Sambhal,Chandausi,S-0181,14.6,81.3,ELECTRICITY HOUSE,False,False,2
+Ganga Expressway,500,every 20 km,28.548989404763113,78.49404540899477,Sambhal,Sambhal,S-0183,8.5,70.6,Unnamed charger,False,False,2
+Ganga Expressway,520,every 20 km,28.652901801596673,78.33200259913878,Amroha,Hasanpur,S-0190,9.1,55.3,Unnamed charger,False,False,2
+Ganga Expressway,540,every 20 km,28.672772702493276,78.13077008751894,Hapur,Siyana,S-0235,8.5,53.4,Unnamed charger,False,False,2
+Ganga Expressway,560,every 20 km,28.707129131101528,77.95918883015413,Hapur,Babugarh,S-0105,11.1,49.7,Omaxe India Trade Centre,False,False,2
+Ganga Expressway,580,every 20 km,28.813137076903725,77.83782124759337,Meerut,Babugarh,S-0105,10.1,46.6,BISRAKH FCS,False,False,2
+Gorakhpur Link Expressway,20,every 20 km,26.560164649813874,83.20903860392302,Gorakhpur,Sikariganj,S-0283,6.1,143.7,Unnamed charger,False,False,2
+Gorakhpur Link Expressway,40,every 20 km,26.43967619758225,83.1110093641197,Gorakhpur,Sikariganj,S-0283,11.6,129.2,Unnamed charger,False,False,2
+Gorakhpur Link Expressway,60,every 20 km,26.323892164172364,82.97097951219529,Azamgarh,Rajesultanpur,S-0291,11.0,116.0,Unnamed charger,False,False,2
+Gorakhpur Link Expressway,80,every 20 km,26.274638667086723,82.79515898326461,Ambedkar Nagar,Jalalpur,S-0042,7.1,112.4,Unnamed charger,False,False,2
+Kanpur-Lucknow Expressway,20,every 20 km,26.56344571301245,80.75920664686444,Unnao,Nawab Ganj,S-0303,11.2,32.0,Tata Power Hotel Elite,False,False,2
+Kanpur-Lucknow Expressway,40,every 20 km,26.48095038083741,80.58925001831469,Unnao,Unnao,S-0168,12.3,27.3,Unnamed charger,False,False,2
+Purvanchal Expressway,100,"every 100 km, heavy vehicles",26.469442800712255,81.9428544538695,Sultanpur,Musarfirkhana,S-0043,17.4,103.5,GLIDA JANESHWAR MISHRA PARK ,False,False,2
+Purvanchal Expressway,200,"every 100 km, heavy vehicles",26.168780419087952,82.8412618203393,Azamgarh,Jalalpur,S-0042,19.0,100.0,Unnamed charger,False,False,2
+Purvanchal Expressway,300,"every 100 km, heavy vehicles",25.815697968373946,83.61644382877542,Ghazipur,Mau,S-0143,14.4,85.5,Unnamed charger,False,False,2
+Purvanchal Expressway,20,every 20 km,26.678260590759717,81.23013183606975,Barabanki,Amethi,S-0241,11.3,30.0,GLIDA JANESHWAR MISHRA PARK ,False,False,2
+Purvanchal Expressway,40,every 20 km,26.61207986889132,81.39626510543876,Barabanki,Haidargarh,S-0257,3.3,47.8,GLIDA JANESHWAR MISHRA PARK ,False,False,2
+Purvanchal Expressway,60,every 20 km,26.555369109798317,81.57691967926863,Amethi,Inhauna,S-0049,9.2,66.5,GLIDA JANESHWAR MISHRA PARK ,False,False,2
+Purvanchal Expressway,80,every 20 km,26.51275220854559,81.76097606311818,Amethi,Jagdishpur,S-0047,15.4,85.0,GLIDA JANESHWAR MISHRA PARK ,False,False,2
+Purvanchal Expressway,100,every 20 km,26.469442800712255,81.9428544538695,Sultanpur,Musarfirkhana,S-0043,17.4,103.5,GLIDA JANESHWAR MISHRA PARK ,False,False,2
+Purvanchal Expressway,120,every 20 km,26.397620182141587,82.11262659472605,Sultanpur,Kurebhar,S-0045,2.3,122.2,GLIDA JANESHWAR MISHRA PARK ,False,False,2
+Purvanchal Expressway,140,every 20 km,26.33786708256815,82.29458433454768,Sultanpur,Kurebhar,S-0045,18.7,137.2,Unnamed charger,False,False,2
+Purvanchal Expressway,160,every 20 km,26.28311461168294,82.47249627802138,Ambedkar Nagar,Akbarpur,S-0046,16.6,123.4,Unnamed charger,False,False,2
+Purvanchal Expressway,180,every 20 km,26.2254091379598,82.65597360239698,Sultanpur,Jalalpur,S-0042,12.7,110.6,Unnamed charger,False,False,2
+Purvanchal Expressway,200,every 20 km,26.168780419087952,82.8412618203393,Azamgarh,Jalalpur,S-0042,19.0,100.0,Unnamed charger,False,False,2
+Purvanchal Expressway,220,every 20 km,26.106748856821415,83.02528461412248,Azamgarh,Azamgarh,S-0151,16.5,91.8,Unnamed charger,False,False,2
+Purvanchal Expressway,240,every 20 km,26.12414102704149,83.20685793353069,Azamgarh,Azamgarh,S-0151,6.9,95.9,Unnamed charger,False,False,2
+Purvanchal Expressway,260,every 20 km,26.011539038060047,83.32769908555298,Azamgarh,Muhammadabad Gohna,S-0033,5.9,87.4,Unnamed charger,False,False,2
+Purvanchal Expressway,280,every 20 km,25.902727274444768,83.4539348601387,Mau,Aurangabad,S-0358,11.1,82.5,Unnamed charger,False,False,2
+Purvanchal Expressway,300,every 20 km,25.815697968373946,83.61644382877542,Ghazipur,Mau,S-0143,14.4,85.5,Unnamed charger,False,False,2
+Purvanchal Expressway,320,every 20 km,25.73597132573334,83.78035358802917,Ghazipur,Mohammadabad,S-0148,12.5,92.9,Unnamed charger,False,False,2
+Yamuna Expressway,100,"every 100 km, heavy vehicles",27.613989184033986,77.74245560623915,Mathura,Mant,S-0240,3.8,0.2,Tata PowerYamuna Expressway Mathura RHS,True,True,2
+Yamuna Expressway,20,every 20 km,28.2784187982868,77.56521460014629,Gautam Buddha Nagar,Dankaur,S-0248,8.0,4.7,Unnamed charger,False,False,2
+Yamuna Expressway,40,every 20 km,28.099574442571654,77.5724650276781,Gautam Buddha Nagar,Jewar,S-0274,3.0,24.5,Unnamed charger,False,False,2
+Yamuna Expressway,60,every 20 km,27.932379409684938,77.62975892063568,Mathura,Tappal,S-0098,13.1,23.4,Asli Pappu Dhaba (2),False,False,2
+Yamuna Expressway,80,every 20 km,27.789198326582504,77.718911777713,Mathura,Mant,S-0240,17.2,19.8,Tata PowerYamuna Expressway Mathura RHS,False,False,2
+Yamuna Expressway,100,every 20 km,27.613989184033986,77.74245560623915,Mathura,Mant,S-0240,3.8,0.2,Tata PowerYamuna Expressway Mathura RHS,True,True,2
+Yamuna Expressway,120,every 20 km,27.44205852088514,77.77809602567999,Mathura,Gokul,S-0282,5.7,12.2,Unnamed charger,False,False,2
+Yamuna Expressway,140,every 20 km,27.315039450506887,77.90760946928305,Mathura,Bisawar,S-0362,8.7,14.0,Unnamed charger,False,False,2
+Yamuna Expressway,160,every 20 km,27.254980830752658,78.08492721288769,Agra,Etmadpur,S-0080,11.4,4.7,Unnamed charger,False,False,2

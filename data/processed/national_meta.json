@@ -6,6 +6,17 @@
  "registrations_parsed": 35,
  "up_registrations_2024": 378400,
  "fast_slow_parsed": 36,
+ "installed_5yr_sum": 29151,
+ "up_installed_5yr": 2316,
+ "pm_edrive": {
+  "allocation_cr": 2000.0,
+  "guidelines": "Operational guidelines for EV public charging issued 26.09.2025",
+  "state_allocation": "None: allocated on a pan-India basis",
+  "released_as_of_2026_03_24_cr": 0,
+  "fame1_stations": 479,
+  "fame2_stations": 9097,
+  "source": "MHI Rajya Sabha USQ 3910 (27.03.2026); MHI Lok Sabha USQ 2567 (16.12.2025)"
+ },
  "sources": {
   "registrations_and_stations": "MoRTH Lok Sabha USQ 3172 (07.08.2025), Annexures I and II",
   "fast_slow": "MHI Lok Sabha USQ 2567",
