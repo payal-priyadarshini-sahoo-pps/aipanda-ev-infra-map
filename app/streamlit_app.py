@@ -41,6 +41,9 @@ with st.container(key="boot"):
     st.markdown(busy_pill(), unsafe_allow_html=True)
     st.iframe(BUSY_JS, height=1)
 st.html(CSS)
+# Streamlit Cloud adds a header bar that sits over the page navigation and swallows clicks: hide it (kept here, in the
+# main script, so a redeploy applies it even while ui.py is still cached in the running process)
+st.html("<style>header[data-testid=\"stHeader\"], [data-testid=\"stToolbar\"] { display: none !important; }</style>")
 
 SCN = ["low", "base", "high"]
 SCN_NAME = {"low": "Low demand", "base": "Base case", "high": "High demand"}
